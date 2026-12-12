@@ -16,7 +16,6 @@ namespace HamAutoExploreWork {
         internal HashSet<int> Plot;          // orthogonally connected farm field or water paddy when SameFarmField applies
         internal string ThingId;             // harvesting a thing that lies on the map
         internal bool Owned;                 // a wall the player built, or a plant the player sowed
-        internal bool Crime;                 // the first act was already a crime in this zone
         internal string Name;                // localized name of the target for the status line
     }
 
@@ -35,22 +34,21 @@ namespace HamAutoExploreWork {
                 if (mine.mode != TaskMine.Mode.Default || !cell.HasBlock) return null;
                 return new TargetKey {
                     Kind = JobKind.Mine, Block = cell._block, BlockMat = cell._blockMat, Owned = cell.isModified,
-                    Crime = EClass._zone.IsCrime(EClass.pc, act), Name = cell.GetBlockName()
+                    Name = cell.GetBlockName()
                 };
             }
             if (act.GetType() == typeof(TaskHarvest)) {
                 var harvest = (TaskHarvest)act;
                 var cell = harvest.pos.cell;
-                bool crime = EClass._zone.IsCrime(EClass.pc, act);
                 if (harvest.mode == BaseTaskHarvest.HarvestType.Obj && cell.HasObj) {
                     return new TargetKey {
                         Kind = JobKind.Harvest, Obj = cell.obj, Family = Family(cell), Ripe = cell.CanHarvest(), Mature = IsMature(cell),
                         Withered = IsWithered(cell), ReapSeed = IsSeedReaping(harvest, cell), Plot = BuildPlot(harvest.pos, cell),
-                        Owned = EClass._map.TryGetPlant(cell) != null, Crime = crime, Name = cell.GetObjName()
+                        Owned = EClass._map.TryGetPlant(cell) != null, Name = cell.GetObjName()
                     };
                 }
                 if (harvest.mode == BaseTaskHarvest.HarvestType.Thing && harvest.target != null) {
-                    return new TargetKey { Kind = JobKind.Harvest, ThingId = harvest.target.id, Crime = crime, Name = harvest.target.Name };
+                    return new TargetKey { Kind = JobKind.Harvest, ThingId = harvest.target.id, Name = harvest.target.Name };
                 }
             }
             return null;
@@ -294,8 +292,7 @@ namespace HamAutoExploreWork {
                 if (harvest == null || harvest.mode != BaseTaskHarvest.HarvestType.Thing || harvest.target == null || harvest.target.id != key.ThingId) return null;
                 task = harvest;
             }
-            // Never turn a lawful job into a crime because a neighbor belongs to someone.
-            if (!key.Crime && EClass._zone.IsCrime(pc, task)) return null;
+            if (EClass._zone.IsCrime(pc, task)) return null;
             return task;
         }
     }
