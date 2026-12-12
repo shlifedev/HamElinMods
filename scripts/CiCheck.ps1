@@ -130,11 +130,14 @@ foreach ($name in $names) {
         # 6. Guide pages and local asset links
         $guideDir = Join-Path $pkgRoot 'Guide'
         $topicsEn = Join-Path $guideDir 'topics.txt'
-        if (Test-Path -LiteralPath $topicsEn) {
+        if (!(Test-Path -LiteralPath $topicsEn -PathType Leaf)) {
+            if ('Guide' -in $config.PackageFolders) { Add-CheckError $name 'Packaged Guide is missing Guide/topics.txt.' }
+        } else {
             if ('Guide' -notin $config.PackageFolders) {
                 Add-CheckError $name 'package/Guide/topics.txt exists, but Guide is not listed in packageFolders of mod.json.'
             }
-            $enPages = Parse-GuideTopics $topicsEn
+            $enPages = @(Parse-GuideTopics $topicsEn)
+            if (!$enPages.Count) { Add-CheckError $name 'Guide/topics.txt lists no pages.' }
             foreach ($id in $enPages) {
                 if (!(Test-Path -LiteralPath (Join-Path $guideDir "$id.md") -PathType Leaf)) {
                     Add-CheckError $name "Guide/topics.txt references missing page '$id.md'."
@@ -142,7 +145,13 @@ foreach ($name in $names) {
             }
             foreach ($topicFile in Get-ChildItem -LiteralPath $guideDir -Filter 'topics-*.txt' -File) {
                 $code = $topicFile.BaseName.Substring('topics-'.Length)
-                foreach ($id in (Parse-GuideTopics $topicFile.FullName)) {
+                $pages = @(Parse-GuideTopics $topicFile.FullName)
+                if ($config.WorkshopItemId -and $code -in $guideLangs) {
+                    foreach ($id in $enPages) {
+                        if ($id -cnotin $pages) { Add-CheckError $name "Guide/$($topicFile.Name) is missing page '$id' from topics.txt." }
+                    }
+                }
+                foreach ($id in $pages) {
                     if (!(Test-Path -LiteralPath (Join-Path $guideDir "$id.md") -PathType Leaf)) {
                         Add-CheckError $name "Guide/$($topicFile.Name) references page '$id' without base '$id.md'."
                     }
