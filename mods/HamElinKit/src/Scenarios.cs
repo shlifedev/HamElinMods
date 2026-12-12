@@ -55,6 +55,8 @@ namespace HamElinKit {
     public sealed partial class Lab {
         Preferences prefs=new Preferences();
         Scenario draft=new Scenario();
+        Scenario replay;
+        Step[] replayRows; // Original row identities for highlighting while the draft can change.
         readonly List<Scenario> externalScenarios=new List<Scenario>();
         Game originalForReplay;
         static Zone pendingTravelZone, travelOriginZone;
@@ -87,9 +89,10 @@ namespace HamElinKit {
             var b=EClass._map.bounds;
             if(InFlatField) { scenarioAnchor=b.GetCenterPos().Copy(); return; }
             int ax=EClass.pc.pos.x, az=EClass.pc.pos.z;
-            if(draft!=null && draft.Setup && draft.Steps!=null) {
+            var scenario=replay??draft;
+            if(scenario!=null && scenario.Setup && scenario.Steps!=null) {
                 int minX=0,maxX=0,minZ=0,maxZ=0;
-                foreach(var s in draft.Steps) {
+                foreach(var s in scenario.Steps) {
                     if(!s.Relative) continue;
                     if(s.Dx<minX)minX=s.Dx; if(s.Dx>maxX)maxX=s.Dx;
                     if(s.Dz<minZ)minZ=s.Dz; if(s.Dz>maxZ)maxZ=s.Dz;
@@ -232,7 +235,7 @@ namespace HamElinKit {
                 }
                 case "state":
                     return running
-                        ? "running "+(stepIndex+1)+"/"+draft.Steps.Count+" "+ScenarioTitle(draft)
+                        ? "running "+(stepIndex+1)+"/"+replay.Steps.Count+" "+ScenarioTitle(replay)
                         : (lastScenarioPassed?"idle ok ":"idle fail ")+lastScenarioOutcome;
                 default:
                     throw new InvalidOperationException("unknown scenario action "+action);
@@ -330,13 +333,15 @@ namespace HamElinKit {
             if(draft.Steps.Any(s=>!commands.ContainsKey(s.Command))) {Note("현재 설치본에서 찾을 수 없는 작업이 있습니다.");return;}
             if(!CheckScenarioScope(draft.Scope,out var scopeError)) {Note("실패 · "+scopeError);return;}
             void Begin() {
+                replay=CopyScenario(draft);
+                replayRows=draft.Steps.ToArray();
                 originalForReplay=EClass.game; stepIndex=0; recording=false; runSteps.Clear(); running=true;
                 lastScenarioPassed=false; lastScenarioOutcome="";
                 pendingTravelZone=null; travelOriginZone=null;
                 RefreshScenarioAnchor();
                 nextStepFrame=Time.frameCount+1; waitingSince=Time.realtimeSinceStartup;
-                activeReport=draft.Setup?null:Path.Combine(DataDir,"run-"+DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")+"-"+Guid.NewGuid().ToString("N").Substring(0,6)+".json");
-                Note("시나리오 시작  "+ScenarioTitle(draft));
+                activeReport=replay.Setup?null:Path.Combine(DataDir,"run-"+DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")+"-"+Guid.NewGuid().ToString("N").Substring(0,6)+".json");
+                Note("시나리오 시작  "+ScenarioTitle(replay));
             }
             if(draft.Steps.Any(s=>commands[s.Command].Writes)) RequestWrite(Begin); else Begin();
         }
@@ -351,7 +356,7 @@ namespace HamElinKit {
         bool WaitPreviousStep(out string abortReason) {
             abortReason=null;
             if(stepIndex<=0) return false;
-            string prev=draft.Steps[stepIndex-1].Command;
+            string prev=replay.Steps[stepIndex-1].Command;
             bool fieldMove=prev=="cheat.field.enter"||prev=="cheat.field.return"||prev=="scenario.field.ensure";
             bool pending=(prev=="ct.recipe.start" && EClass.pc.ai is AI_UseCrafter && EClass.pc.ai.IsRunning)
                 || (prev=="world.path.walk" && !EClass.pc.HasNoGoal)
@@ -379,10 +384,10 @@ namespace HamElinKit {
                 if(abortReason!=null) FinishRun(abortReason);
                 return;
             }
-            int budget=draft.Setup?256:1;
+            int budget=replay.Setup?256:1;
             for(int ran=0;ran<budget && running;ran++) {
                 if(!ReferenceEquals(scenarioAnchorZone,EClass._zone)) RefreshScenarioAnchor();
-                var step=draft.Steps[stepIndex]; var c=commands[step.Command];
+                var step=replay.Steps[stepIndex]; var c=commands[step.Command];
                 var args=PrepareStepArgs(c,step.Values);
                 try {
                     if(c.Writes && !CanWrite(out var reason))throw new InvalidOperationException(reason);
@@ -400,13 +405,17 @@ namespace HamElinKit {
                     } else {pickedPoint=null; pickedCard=null;}
                     var result=c.Run(args)??"";
                     bool pass=string.IsNullOrEmpty(step.Expect) || Matches(result,step.Expect);
-                    if(!draft.Setup) {
+                    if(!replay.Setup) {
                         runSteps.Add(new {step=stepIndex+1,command=c.Id,input=args,target=step,observed=result,pass});
                         Note((stepIndex+1)+". "+c.Label+"  ·  "+result);
                     }
                     if(!pass){FinishRun("실패 · 기대 문구 불일치");return;}
-                    if(++stepIndex>=draft.Steps.Count){FinishRun("통과");return;}
-                    if(!draft.Setup) {
+                    if(++stepIndex>=replay.Steps.Count) {
+                        if(replay.Setup && WorldReady) EClass._map.RefreshAllTiles();
+                        FinishRun("통과");
+                        return;
+                    }
+                    if(!replay.Setup) {
                         nextStepFrame=Time.frameCount+5;
                         waitingSince=Time.realtimeSinceStartup;
                         return;
@@ -417,7 +426,7 @@ namespace HamElinKit {
                         return;
                     }
                 } catch(Exception ex) {
-                    if(!draft.Setup) runSteps.Add(new{step=stepIndex+1,command=c.Id,input=args,target=step,error=ex.GetBaseException().Message,pass=false});
+                    if(!replay.Setup) runSteps.Add(new{step=stepIndex+1,command=c.Id,input=args,target=step,error=ex.GetBaseException().Message,pass=false});
                     FinishRun("중단 · "+ex.GetBaseException().Message);
                     return;
                 }
@@ -425,19 +434,19 @@ namespace HamElinKit {
             if(running) { nextStepFrame=Time.frameCount+1; waitingSince=Time.realtimeSinceStartup; }
         }
         void FinishRun(string outcome) {
-            running=false;
+            var finished=replay;
+            running=false; replay=null; replayRows=null;
             pendingTravelZone=null;
             travelOriginZone=null;
             lastScenarioPassed=outcome=="통과";
             lastScenarioOutcome=outcome;
-            string title=ScenarioTitle(draft);
-            if(draft.Setup) {
-                if(lastScenarioPassed && WorldReady) EClass._map.RefreshAllTiles();
+            string title=ScenarioTitle(finished);
+            if(finished.Setup) {
                 Note(outcome+"  ·  "+title);
                 return;
             }
             try {
-                var report=new {name=draft.Name,build=EClass.core.version.GetText(),slot=Game.id,modules=ActiveModules(),outcome,steps=runSteps};
+                var report=new {name=finished.Name,build=EClass.core.version.GetText(),slot=Game.id,modules=ActiveModules(),outcome,steps=runSteps};
                 AtomicText(activeReport,JsonConvert.SerializeObject(report,Formatting.Indented));Note(outcome+"   /   "+Path.GetFileName(activeReport));
             }catch(Exception ex){Note(outcome+" · 결과 파일 쓰기 실패 "+ex.Message);}
         }
@@ -544,7 +553,7 @@ namespace HamElinKit {
             GUILayout.EndVertical();
             // steps
             GUILayout.BeginVertical(GUILayout.ExpandWidth(true));
-            SectionLabel("단계 "+draft.Steps.Count+(running?"   ·   실행 중 "+(stepIndex+1)+" / "+draft.Steps.Count:recording?"   ·   기록 중":""));
+            SectionLabel("단계 "+draft.Steps.Count+(running?"   ·   실행 중 "+(stepIndex+1)+" / "+replay.Steps.Count+"  "+ScenarioTitle(replay):recording?"   ·   기록 중":""));
             string draftDesc=ScenarioDescription(draft);
             string draftBadge=ScopeBadge(draft.Scope);
             if(draft.External || !string.IsNullOrEmpty(draftDesc) || !string.IsNullOrEmpty(draftBadge)) {
@@ -567,7 +576,7 @@ namespace HamElinKit {
             for(int i=0;i<draft.Steps.Count;i++) {
                 var s=draft.Steps[i];
                 var r=GUILayoutUtility.GetRect(10,RH+S(3),GUILayout.ExpandWidth(true));
-                if(running&&i==stepIndex)Fill(r,new Color32(52,74,98,255));else if(i%2==1)Fill(r,new Color32(53,53,53,255));
+                if(running&&s==replayRows[stepIndex])Fill(r,new Color32(52,74,98,255));else if(i%2==1)Fill(r,new Color32(53,53,53,255));
                 float w=r.width-S(8),ex=Mathf.Min(S(200),w*0.3f);
                 Text(new Rect(r.x+S(4),r.y+1,S(22),RH),(i+1).ToString(),sRight);
                 string label=commands.TryGetValue(s.Command,out var c)?c.Label:s.Command+" (없는 작업)";
