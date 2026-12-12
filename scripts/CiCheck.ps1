@@ -145,7 +145,13 @@ foreach ($name in $names) {
             }
             foreach ($topicFile in Get-ChildItem -LiteralPath $guideDir -Filter 'topics-*.txt' -File) {
                 $code = $topicFile.BaseName.Substring('topics-'.Length)
-                foreach ($id in (Parse-GuideTopics $topicFile.FullName)) {
+                $pages = @(Parse-GuideTopics $topicFile.FullName)
+                if ($config.WorkshopItemId -and $code -in $guideLangs) {
+                    foreach ($id in $enPages) {
+                        if ($id -cnotin $pages) { Add-CheckError $name "Guide/$($topicFile.Name) is missing page '$id' from topics.txt." }
+                    }
+                }
+                foreach ($id in $pages) {
                     if (!(Test-Path -LiteralPath (Join-Path $guideDir "$id.md") -PathType Leaf)) {
                         Add-CheckError $name "Guide/$($topicFile.Name) references page '$id' without base '$id.md'."
                     }
