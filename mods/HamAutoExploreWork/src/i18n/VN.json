@@ -1,4 +1,7 @@
 {
+ "밭 현황": "Tình trạng ruộng",
+ "밭이나 논의 작물을 가리킨다": "Trỏ vào cây trồng trên ruộng cạn hoặc ruộng nước",
+ "밭 {0}칸 이내 · 수확 가능 {1} · 물 필요 {2} · 내일 수확 예상 {3}": "Ruộng trong {0} ô · {1} đã chín · {2} cần tưới · dự kiến {3} chín ngày mai",
  "물 채우는 중": "đang lấy nước",
  "물을 채울 곳이 없다": "không có nguồn nước để lấy",
  "반복: 켬": "Lặp lại: bật",

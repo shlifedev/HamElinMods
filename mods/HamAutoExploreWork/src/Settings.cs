@@ -160,6 +160,8 @@ namespace HamAutoExploreWork {
             Key(keys, "같은 대상 반복", plugin.HoldKey);
             Key(keys, "영역 지정", plugin.AreaKey);
             Key(keys, "작업 중지 (추가 키)", plugin.StopKey);
+            keys.Header(L("농사"));
+            Key(keys, "밭 현황", plugin.FieldSummaryKey);
         }
 
         // Under the health stop line, only for a character with Mana Body, whose line counts mana as
@@ -211,6 +213,8 @@ namespace HamAutoExploreWork {
             text.Append(Keys.Name(plugin.HoldKey.Value)).Append(" + ").Append(T("채굴·수확")).Append("  ").AppendLine(T("같은 대상 반복"));
             text.Append(Keys.Name(plugin.HoldKey.Value)).Append(" + ").Append(T("털 깎기·빗질")).Append("  ").AppendLine(T("동물 차례로 돌기"));
             text.Append(Keys.Name(plugin.AreaKey.Value)).Append(" + ").Append(T("좌클릭")).Append("  ").AppendLine(T("영역 지정"));
+            if (plugin.FieldSummaryKey.Value.MainKey != KeyCode.None)
+                text.Append(Keys.Name(plugin.FieldSummaryKey.Value)).Append("  ").AppendLine(T("밭 현황"));
             text.Append("Esc > ").Append(HamMenu.Label).Append("  ").AppendLine(HamOptions.Caption());
             text.Append(T("지도 클릭, 이동, Esc로 멈춘다"));
             return text.ToString();

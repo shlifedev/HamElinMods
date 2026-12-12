@@ -1,6 +1,7 @@
 # Ham Auto: the keys page of the settings window and the key dialog.
 # Run with: pwsh scripts/qa/UiShots.ps1 -Script scripts/qa/scenarios/ham-auto-keys.txt -ExtraMod HamAutoExploreWork -OnlyRepoMods -Keep
 load
+language|KR
 wait|25
 call|HamAutoExploreWork.Automation|Run|scripted
 call|HamAutoExploreWork.Automation|Run|hooks
@@ -49,6 +50,23 @@ key|76
 wait|20
 call|HamAutoExploreWork.Automation|Run|expect-keys|L  탐험 시작
 call|HamAutoExploreWork.Automation|Run|keys
+# The field summary starts unassigned. Binding it updates both the row and the key guide.
+call|HamAutoExploreWork.Automation|Run|options|reset
+call|HamAutoExploreWork.Automation|Run|options|expect-row|밭 현황|-
+call|HamAutoExploreWork.Automation|Run|options-scroll|0
+wait|10
+call|HamAutoExploreWork.Automation|Run|options|hit
+call|HamAutoExploreWork.Automation|Run|options|press|밭 현황
+wait|30
+call|HamAutoExploreWork.Automation|Run|held|LeftControl
+call|HamAutoExploreWork.Automation|Run|tap|J
+wait|20
+call|HamAutoExploreWork.Automation|Run|held|off
+call|HamAutoExploreWork.Automation|Run|options|expect-row|밭 현황|Ctrl+J
+call|HamAutoExploreWork.Automation|Run|expect-keys|Ctrl+J  밭 현황
+shot|04-field-summary-key
+call|HamAutoExploreWork.Automation|Run|options|reset
+call|HamAutoExploreWork.Automation|Run|options|expect-row|밭 현황|-
 # The window closes as a window of the game does.
 close-layer
 wait|20

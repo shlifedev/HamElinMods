@@ -68,6 +68,7 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - The targets are highlighted before anything starts, and what you built or sowed is shown as protected.
 
 ### Farming
+- Bind **Field summary** on the **Keys** page and point at a crop to check the connected field for ripe crops, watering needs and tomorrow’s estimated harvest.
 - When the watering can runs dry while watering crops with reachable dry crops still left, the character walks to the nearest reachable water source, refills it and continues watering (**Refill empty watering can and continue**).
 - A plant under the pointer shows its growth stage, the days until harvest and whether it is watered.
 - The examine key on a plant you sowed shows the seed it grew from.

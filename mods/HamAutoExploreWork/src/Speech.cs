@@ -8,8 +8,8 @@ namespace HamAutoExploreWork {
     // bubble over its head: a switch the player flipped with a key, a job that starts, a moment
     // worth noting while it runs (a fight, a chest, a rest), and how it ended. The bubble is the
     // game's (CardRenderer.Say), and rich text colors pick out the headline, the numbers and the
-    // reason. Nothing goes to the message log from here: the reason a job ended goes there from
-    // Auto.Stop, as before.
+    // reason. Auto.Stop logs the reason a job ended. A requested report goes to the log here
+    // when the player has turned off the mod's speech bubbles.
     internal static class Speech {
         internal enum Tone { Head, Good, Warn, Value, Dim }
         enum Kind { Notice, Start, Moment, Stop }
@@ -51,6 +51,12 @@ namespace HamAutoExploreWork {
                 ? text.Substring(0, colon + 2) + Bold(Paint(text.Substring(colon + 2), tone))
                 : Bold(Paint(text, tone));
             Say(Kind.Notice, text, line, 0f);
+        }
+
+        // A report requested by the player is still available when speech bubbles are off.
+        internal static void Report(string text) {
+            if (!Plugin.Instance.ShowStatus.Value) { Msg.SayRaw(text.Replace(" · ", ", ")); return; }
+            Say(Kind.Notice, text, Line(text, Tone.Head, -1, Tone.Head, false), Longer);
         }
 
         // The job has stopped: its summary, with the reason in the color of how it ended.

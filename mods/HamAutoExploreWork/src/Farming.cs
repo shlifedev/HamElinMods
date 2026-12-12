@@ -20,18 +20,41 @@ namespace HamAutoExploreWork {
             // Reading Cell.growth points the game's shared grow system at this cell.
             var growth = cell.growth;
             if (growth == null || growth.stages == null || growth.IsWithered()) return null;
-            int stage = cell.objVal / 30, progress = cell.objVal % 30;
+            int stage = cell.objVal / 30;
             int goal = growth.HarvestStage > 0 ? growth.HarvestStage : growth.StageLength - 1;
             if (goal <= 0) return null;
             var parts = new List<string> { AutoText.T("성장 {0}/{1}", Mathf.Min(stage, goal) + 1, goal + 1) };
-            if (stage < goal && growth.HarvestStage > 0) {
-                // The game adds one step a day, two on watered ground, and a stage takes 30.
-                int step = Mathf.Max(1, growth.Step * (cell.isWatered ? 2 : 1));
-                int days = (30 - progress + step - 1) / step + (goal - stage - 1) * ((30 + step - 1) / step);
-                parts.Add(AutoText.T("수확까지 약 {0}일", days));
-            }
+            int days = DaysToHarvest(cell, growth);
+            if (days > 0) parts.Add(AutoText.T("수확까지 약 {0}일", days));
             if (cell.isWatered) parts.Add(AutoText.T("물 줌"));
             return string.Join(" · ", parts.ToArray());
+        }
+
+        // The game adds one step a day, two on watered ground, and a stage takes 30.
+        static int DaysToHarvest(Cell cell, GrowSystem growth) {
+            int stages = growth.HarvestStage - cell.objVal / 30;
+            if (stages <= 0) return 0;
+            int step = Mathf.Max(1, growth.Step * (cell.isWatered ? 2 : 1));
+            return (30 - cell.objVal % 30 + step - 1) / step + (stages - 1) * ((30 + step - 1) / step);
+        }
+
+        // Scan once on request. A crop may need water and be ready tomorrow.
+        internal static string FieldSummary(Point start) {
+            var plot = start != null && start.cell.isSeen ? Targets.BuildPlot(start, start.cell) : null;
+            if (plot == null) return AutoText.T("밭이나 논의 작물을 가리킨다");
+            int size = EClass._map.Size, ripe = 0, dry = 0, tomorrow = 0;
+            var point = new Point();
+            foreach (int tile in plot) {
+                point.Set(tile % size, tile / size);
+                var cell = point.cell;
+                if (!cell.isSeen || !cell.HasObj) continue;
+                var growth = cell.growth;
+                if (growth == null || growth.stages == null || growth.IsWithered()) continue;
+                if (cell.CanHarvest()) ripe++;
+                else if (DaysToHarvest(cell, growth) == 1) tomorrow++;
+                if (WaterJob.NeedsWater(point)) dry++;
+            }
+            return AutoText.T("밭 {0}칸 이내 · 수확 가능 {1} · 물 필요 {2} · 내일 수확 예상 {3}", Plugin.Instance.Range.Value, ripe, dry, tomorrow);
         }
 
         // The examine key on a sown plant: show the seed it grew from, with its level and traits.

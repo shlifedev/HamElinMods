@@ -1,4 +1,7 @@
 {
+ "밭 현황": "Field summary",
+ "밭이나 논의 작물을 가리킨다": "Point at a crop in a field or paddy",
+ "밭 {0}칸 이내 · 수확 가능 {1} · 물 필요 {2} · 내일 수확 예상 {3}": "Field within {0} tiles · {1} ready · {2} need water · {3} expected tomorrow",
  "물 채우는 중": "refilling water",
  "물을 채울 곳이 없다": "no water source to refill",
  "반복: 켬": "Repeat: on",

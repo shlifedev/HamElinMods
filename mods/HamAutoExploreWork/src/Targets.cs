@@ -45,7 +45,8 @@ namespace HamAutoExploreWork {
                 if (harvest.mode == BaseTaskHarvest.HarvestType.Obj && cell.HasObj) {
                     return new TargetKey {
                         Kind = JobKind.Harvest, Obj = cell.obj, Family = Family(cell), Ripe = cell.CanHarvest(), Mature = IsMature(cell),
-                        Withered = IsWithered(cell), ReapSeed = IsSeedReaping(harvest, cell), Plot = BuildPlot(harvest.pos, cell),
+                        Withered = IsWithered(cell), ReapSeed = IsSeedReaping(harvest, cell),
+                        Plot = Plugin.Instance.SameFarmField.Value ? BuildPlot(harvest.pos, cell) : null,
                         Owned = EClass._map.TryGetPlant(cell) != null, Crime = crime, Name = cell.GetObjName()
                     };
                 }
@@ -104,10 +105,9 @@ namespace HamAutoExploreWork {
             return source != null && (source.tag.Contains("flood") || source.tag.Contains("undersea"));
         }
 
-        // When SameFarmField is on, confine a repeat that starts on a plowed field (or on a water
-        // crop sitting in water) to the 4-connected tiles of that same plot within repeat range.
-        static HashSet<int> BuildPlot(Point start, Cell cell) {
-            if (!Plugin.Instance.SameFarmField.Value || cell.growth == null) return null;
+        // The field summary and SameFarmField repeats use the same four-way connection and range.
+        internal static HashSet<int> BuildPlot(Point start, Cell cell) {
+            if (!cell.HasObj || cell.growth == null) return null;
             bool water = !cell.IsFarmField && IsWaterCrop(cell);
             if (!cell.IsFarmField && !water) return null;
             var map = EClass._map;
