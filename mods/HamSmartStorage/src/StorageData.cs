@@ -892,7 +892,7 @@ namespace HamSmartStorage {
             }
         }
 
-        internal static List<StorageGroup> GroupEntries(List<StorageEntry> entries, bool collapse) {
+        internal static List<StorageGroup> GroupEntries(List<StorageEntry> entries, bool collapse, string sectionKey = null) {
             var groups = new List<StorageGroup>(entries.Count);
             if (!collapse) {
                 for (int i = 0; i < entries.Count; i++) {
@@ -911,7 +911,8 @@ namespace HamSmartStorage {
                 var e = entries[i];
                 string key = e.GroupKey;
                 if (!byKey.TryGetValue(key, out var g)) {
-                    g = new StorageGroup { Key = key, Lead = e };
+                    // The expanded strip looks up one group across all visible sections.
+                    g = new StorageGroup { Key = sectionKey == null ? key : sectionKey + ":" + key, Lead = e };
                     byKey[key] = g;
                     groups.Add(g);
                 }
