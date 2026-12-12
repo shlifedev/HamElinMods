@@ -3,6 +3,7 @@
 # Run with:
 #   pwsh scripts/qa/UiShots.ps1 -Script scripts/qa/scenarios/ham-auto-farm-repeat.txt -ExtraMod HamAutoExploreWork -OnlyRepoMods -Keep -Speed 2
 load
+language|KR
 zone|
 wait|120
 open
@@ -17,6 +18,8 @@ call|HamAutoExploreWork.Automation|Run|hooks
 call|HamAutoExploreWork.Automation|Run|fit
 call|HamAutoExploreWork.Automation|Run|scripted
 # Full dedicated arena layout snapshot (all 7 stations populated at once).
+call|HamAutoExploreWork.Automation|Run|config|General.ShowStatus|true
+call|HamAutoExploreWork.Automation|Run|config|range|20
 call|HamAutoExploreWork.Automation|Run|farm-arena
 wait|20
 shot|01-farm-arena-overview
@@ -25,6 +28,8 @@ shot|01-farm-arena-overview
 # 1a. Refill from pond when charges hit 0 with dry crops left, then finish the remaining row.
 call|HamAutoExploreWork.Automation|Run|farm-station|water-pond
 call|HamAutoExploreWork.Automation|Run|goto-arena|-11|7
+call|HamAutoExploreWork.Automation|Run|field-summary|-11|8
+call|HamAutoExploreWork.Automation|Run|expect-said|물 필요 5
 call|HamAutoExploreWork.Automation|Run|water-start|-11|8|2
 until|HamAutoExploreWork.Automation|Run|state|step=Refill|1200
 call|HamAutoExploreWork.Automation|Run|expect|quiet=False
@@ -152,6 +157,10 @@ call|HamAutoExploreWork.Automation|Run|hold|none
 call|HamAutoExploreWork.Automation|Run|config|range|20
 call|HamAutoExploreWork.Automation|Run|config|Repeat.SameFarmField|true
 call|HamAutoExploreWork.Automation|Run|goto-arena|4|3
+call|HamAutoExploreWork.Automation|Run|field-summary|4|4
+call|HamAutoExploreWork.Automation|Run|expect-said|수확 가능 6
+call|HamAutoExploreWork.Automation|Run|field-summary|2|6
+call|HamAutoExploreWork.Automation|Run|expect-said|수확 가능 2
 call|HamAutoExploreWork.Automation|Run|aim|4|4
 wait|5
 call|HamAutoExploreWork.Automation|Run|expect-aim|대상 6곳
@@ -167,6 +176,9 @@ call|HamAutoExploreWork.Automation|Run|expect-ripe-rect|2|6|2|1|2
 # With SameFarmField off, remaining Plot B (6) and diagonal Plot C (2) are harvested together (stems in A skipped).
 call|HamAutoExploreWork.Automation|Run|config|Repeat.SameFarmField|false
 call|HamAutoExploreWork.Automation|Run|goto-arena|8|3
+# The summary always follows the field boundary, even when the repeat crosses fields.
+call|HamAutoExploreWork.Automation|Run|field-summary|8|4
+call|HamAutoExploreWork.Automation|Run|expect-said|수확 가능 6
 call|HamAutoExploreWork.Automation|Run|aim|8|4
 wait|5
 call|HamAutoExploreWork.Automation|Run|expect-aim|대상 8곳
@@ -184,6 +196,8 @@ call|HamAutoExploreWork.Automation|Run|farm-station|plots-water
 call|HamAutoExploreWork.Automation|Run|fit
 call|HamAutoExploreWork.Automation|Run|hold|none
 call|HamAutoExploreWork.Automation|Run|goto-arena|4|-5
+call|HamAutoExploreWork.Automation|Run|field-summary|4|-4
+call|HamAutoExploreWork.Automation|Run|expect-said|수확 가능 3
 call|HamAutoExploreWork.Automation|Run|aim|4|-4
 wait|5
 call|HamAutoExploreWork.Automation|Run|expect-aim|대상 3곳
@@ -224,6 +238,8 @@ call|HamAutoExploreWork.Automation|Run|farm-station|withered-mix
 call|HamAutoExploreWork.Automation|Run|fit
 call|HamAutoExploreWork.Automation|Run|hold|axe
 call|HamAutoExploreWork.Automation|Run|goto-arena|4|-12
+call|HamAutoExploreWork.Automation|Run|field-summary|4|-11
+call|HamAutoExploreWork.Automation|Run|expect-said|수확 가능 3
 # Start on withered crop at dx=4: preview sees only the 3 withered tiles, leaving 3 ripe + 2 unripe intact.
 call|HamAutoExploreWork.Automation|Run|aim|4|-11
 wait|5
