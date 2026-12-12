@@ -16,6 +16,8 @@ Search, filters and sort work the same way on other base snapshots. Hover an ite
 
 ## Auto-saving and tents
 
-- Snapshots update per save whenever you open the window, save, or leave a base or tent.
+- With snapshots enabled, saving the game or leaving a base or tent updates its record for that save.
+- Closing the window after moving items or renaming a container also updates the record.
 - Inside a ![Tent](icon:tent1) tent, deposit and withdraw work just like a base; outside, only the last visit snapshot is shown.
-- Right-click an unneeded entry on the left and choose **Delete snapshot** to remove it.
+- Right-click an entry on the left and choose **Delete snapshot** to remove the record immediately.
+  The items stay in their containers.

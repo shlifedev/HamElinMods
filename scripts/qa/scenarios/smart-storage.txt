@@ -139,6 +139,7 @@ call|HamSmartStorage.Automation|Run|clear-search-on-close|off
 call|HamSmartStorage.Automation|Run|close
 wait|20
 # Travel to Mysilia and verify read-only snapshot from outside the base.
+call|HamSmartStorage.Automation|Run|snapshot-save|on
 zone|mysilia
 wait|300
 call|HamSmartStorage.Automation|Run|open
@@ -154,3 +155,5 @@ wait|20
 shot|06-snapshot-en
 call|HamSmartStorage.Automation|Run|close
 wait|10
+# Discard the cache immediately after removal as loading another save would.
+call|HamSmartStorage.Automation|Run|test-snapshot-removal

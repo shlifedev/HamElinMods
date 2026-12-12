@@ -317,7 +317,8 @@ Ham Smart Storage steps, each written as `call|HamSmartStorage.Automation|Run|<s
 | `drag-start\|idx`, `drag-cancel`, `shift-withdraw\|idx`, `withdraw\|idx\|amt`, `deposit\|idx\|amt`, `dump`, `dump-mode\|0·1`, `access\|direct·walk` | Test native drag, Shift/direct withdraw and deposit, bulk dump, dump rule mode, or access mode. |
 | `box-config\|idx[\|keep[\|submenu[\|x\|y]]]`, `box-config-close` | Open Elin's native container configuration menu (optionally kept open on a submenu at screen position `x,y`) or close it. |
 | `shift-preview\|idx·off`, `drag-pan\|dy`, `check-dist-shift`, `open-settings`, `close-settings` | Test Shift destination highlighting without scrolling, confirm drag never pans the grid, verify strict Shift distribution checks, or open/close the mod's Ham settings page. |
-| `seed-sample`, `zone-name\|text`, `tooltips\|on·off`, `snapshot-save`, `clear-snaps` | Seed sample containers and items in an isolated base copy, set the current zone's display name (for English clip captures on a Korean save), mute stray hover tooltips during unattended clip captures, capture a snapshot, or clear saved snapshots. |
+| `seed-sample`, `zone-name\|text`, `tooltips\|on·off`, `snapshot-save`, `clear-snaps` | Seed sample containers and items in an isolated base copy, set the current zone's display name (for English clip captures on a Korean save), mute stray hover tooltips during unattended clip captures, capture a snapshot (add `\|on` to enable snapshots first), or clear saved snapshots. |
+| `test-snapshot-removal` | In an isolated copy with one recorded base or tent outside the current map, delete that record and immediately reload the cache to check that it stays deleted. |
 
 ## Run only the mods of this repository
 

@@ -400,8 +400,17 @@ namespace HamSmartStorage {
                     return "tooltips=" + (on ? "on" : "off");
                 }
                 case "snapshot-save":
+                    if (p.Length > 1 && p[1] == "on") Plugin.Instance.SaveSnapshots.Value = true;
                     Snapshots.CaptureCurrentZoneSync();
                     return "saved";
+                case "test-snapshot-removal": {
+                    Snapshots.ResetCache();
+                    var snapshots = Snapshots.ListOtherZones();
+                    if (snapshots.Count != 1) return "ERROR expected one saved snapshot, got " + snapshots.Count;
+                    Snapshots.Remove(snapshots[0].ZoneUid);
+                    Snapshots.ResetCache();
+                    return Snapshots.ListOtherZones().Count == 0 ? "ok snapshot removed" : "ERROR deleted snapshot returned";
+                }
                 case "seed-sample": {
                     // For isolated QA save copies: places sample chests with varied charges/states near the player.
                     var pc = EClass.pc;
