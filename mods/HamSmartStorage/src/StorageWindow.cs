@@ -2705,7 +2705,7 @@ namespace HamSmartStorage {
                     int count = list != null ? list.Count : 0;
                     if (filtering && count == 0) continue;
                     if (!box.Ready && count == 0) continue;
-                    if (count > 0) VisibleGroups.AddRange(StorageData.GroupEntries(list, collapse));
+                    if (count > 0) VisibleGroups.AddRange(StorageData.GroupEntries(list, collapse, box.Key));
                 }
             } else {
                 VisibleGroups = StorageData.GroupEntries(VisibleEntries, collapse);

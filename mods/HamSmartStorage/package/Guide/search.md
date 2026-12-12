@@ -17,5 +17,6 @@ Matches not only item names, but also materials, container names, enchantments, 
 ## Grouping
 
 Turning on **Group** leaves real container slots untouched and collapses items of the same kind, material and identified state into one slot visually. Click a grouped slot to open an individual strip above and pull stacks separately by charges or freshness.
+When the grid is divided into container sections, each group shows only stacks from its own container.
 
 ![Turning on Group to fold matching rods into one slot and expanding the strip to inspect charges|500](clips/group.webm)

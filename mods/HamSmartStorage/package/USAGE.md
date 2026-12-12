@@ -17,7 +17,9 @@ To keep fetching items a matter of walking, turn on **Use containers read-only**
   - `Shift+click` / `Shift+drag` (and right-drag sweep): highlights the active target bag (or Smart Storage when hovering a floating player bag) and transfers clicked or swept stacks identically to vanilla containers. While `Shift` is held over your bags, the destination container is framed in the sidebar and in the grid (and named in a strip at the bottom of the grid when its section is out of view) without moving the list, while items that cannot currently be deposited are shaded in soft red. Once an item is actually deposited in `All` view, the grid scrolls minimally if needed to bring its container section into view. When a specific container or category is selected on the left, `Shift+click` / `Shift+drag` from your inventory ignores items that do not match the target container's vanilla distribution rules (manual drag-and-drop still lets you place any item intentionally). In `All` view, deposits route automatically by existing stack match, vanilla filter priority, matching category, then free space (special containers stay excluded from automatic routing, and important `c_isImportant` items stay protected).
   - `Ctrl+click`: opens Elin's native split slider menu (`Alt+click` drops eligible items).
   - Right-click: menu to withdraw all/half/one, open the original container or walk to it.
-  - Grouped mode: items sharing the same card ID, material, `refVal` and identified state appear in one slot with a bundle count. Clicking a bundled slot opens a horizontal strip above the grid where each real stack can be dragged or quick-moved.
+  - Grouped mode combines items with the same card ID, material, `refVal` and identified state into one slot with a bundle count.
+    Click the slot to drag or quick-move individual stacks from the strip above the grid.
+    In **All**, each container section has its own groups.
 
 ## Snapshots
 
