@@ -135,6 +135,7 @@ Esc that stops a job does not open the game's menu.
 
 - Walls and floors you built, and plants you sowed that are not ripe. An area shows them in red and skips them. A repeat that starts on a natural wall skips walls you built. Start a repeat on a built wall or a sown plant to work on those, or switch **Protect what I made** off.
 - A job never continues with a target that would be a crime.
+  The mining and harvesting preview skips these targets even if your first action would be a crime.
 
 ## Farming help
 

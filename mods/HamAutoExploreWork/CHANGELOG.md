@@ -12,6 +12,7 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - Clamped the repeat preview scan to the map bounds and skipped unnecessary plant-family and harvest checks on non-matching tiles (included since 0.1.12).
 
 ### Fixes
+- Repeating mining or harvesting now skips every target that would be a crime, even if the first action you chose was a crime.
 - Fixed repeat harvesting missing fast adjacent acts (such as sickle seed reaping) or picking up the wrong ripeness state and uprooting stems when the first tick finishes synchronously inside `SetAIImmediate`.
 - With **The stamina rule also ends fishing, watering, cleaning and music** switched off, fishing no longer stops at the stamina line. Before, the switch left watering, cleaning and music alone but still ended fishing.
 - With **Include targets in places not seen yet** switched off, work in a marked area skips tiles the character has not seen. Before, the switch only held for repeating.

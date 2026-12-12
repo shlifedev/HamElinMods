@@ -13,6 +13,7 @@ After mining one wall or felling one tree, continues with matching targets nearb
 - Repeating a harvest on a field or in water stays inside the connected plot.
 - Setting a seed goal stops sickle seed reaping once that many new seeds are collected.
 - Covers up to 30 tiles from the first target.
+- The preview and the repeat skip targets that would be a crime.
 - If an enemy appears during work, fights back and resumes afterward.
 
 To avoid holding <kbd>Shift</kbd>, set **Repeat** to **Toggle with the key** or **Always** in settings.
