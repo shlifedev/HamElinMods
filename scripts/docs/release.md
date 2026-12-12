@@ -112,6 +112,11 @@ An item page shows only the current numbers, so the **Record Workshop stats** wo
 
 The [Workshop dashboard](https://shlifedev.github.io/HamElinMods/) reads the CSV directly from GitHub Raw on `workshop-stats-data`. A new record needs no Pages deployment. The **Deploy Workshop dashboard** workflow (`.github/workflows/workshop-dashboard.yml`) publishes only `scripts/stats/` when files there change on `main` or when run manually from `main`.
 
+The top cards sum the values in each mod's latest record, even if it predates the selected range.
+Each change includes only mods with a value for that metric in both the first and last records in range.
+A single record cannot establish a change.
+When coverage is partial, the card shows how many mods contributed to the total or change.
+
 The table groups rows by `item_id` and uses the newest `mod` name. Each mod starts at its first sample in the selected range. Select a row to highlight the mod in the charts, see its daily, hourly or individual records and compare it with a second mod. The previous period appears when the first readings in both periods and the latest reading are within an hour of their respective boundaries. The table shows the observed times. The **All** range has no previous period.
 
 - **Conversion** divides lifetime subscribers by unique visitors. The table shows changes in percentage points. **New / visitors** divides the increase in lifetime subscribers by the increase in visitors over the same period. Those increases can involve different people. A zero or missing visitor increase leaves the ratio blank.
