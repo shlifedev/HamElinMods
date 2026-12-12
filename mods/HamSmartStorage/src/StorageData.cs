@@ -552,7 +552,7 @@ namespace HamSmartStorage {
 
         internal static void AppendLower(StringBuilder blob, string text) {
             if (string.IsNullOrEmpty(text)) return;
-            blob.Append(text.ToLowerInvariant()).Append(' ');
+            blob.Append(NormalizeSearchText(text)).Append(' ');
         }
 
         internal static void CollectElements(Thing t, List<int> ids, StringBuilder blob, List<string> lines = null) {
@@ -750,7 +750,7 @@ namespace HamSmartStorage {
         }
 
         // Convert CJK full-width ASCII (U+FF01..U+FF5E) and full-width space (U+3000) to ASCII and lowercase.
-        internal static string NormalizeSearchQuery(string query) {
+        static string NormalizeSearchText(string query) {
             if (string.IsNullOrWhiteSpace(query)) return "";
             string trimmed = query.Trim();
             StringBuilder sb = null;
@@ -801,12 +801,12 @@ namespace HamSmartStorage {
         }
 
         internal static bool ContainsSearchText(string haystack, string query) {
-            string norm = NormalizeSearchQuery(query);
-            return ContainsSearchTerm(haystack, norm, NeedsSmartMatch(norm));
+            string norm = NormalizeSearchText(query);
+            return norm.Length == 0 || ContainsSearchTerm(NormalizeSearchText(haystack), norm, NeedsSmartMatch(norm));
         }
 
         static void ParseSearchTerms(string query, out string[] terms, out bool[] negates, out bool[] smart) {
-            string norm = NormalizeSearchQuery(query);
+            string norm = NormalizeSearchText(query);
             if (string.IsNullOrEmpty(norm)) {
                 terms = null;
                 negates = null;

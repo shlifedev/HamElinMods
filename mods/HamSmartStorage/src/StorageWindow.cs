@@ -1892,11 +1892,10 @@ namespace HamSmartStorage {
         List<KeyValuePair<EffectGroup, List<EffectOption>>> GroupEffectsForPopover() {
             var byId = new Dictionary<int, EffectOption>(Effects.Count);
             foreach (var e in Effects) byId[e.Id] = e;
-            string q = StorageData.NormalizeSearchQuery(appliedEffectQuery);
             var buckets = new Dictionary<EffectGroup, List<EffectOption>>();
             foreach (int id in effectDisplayOrder) {
                 if (!byId.TryGetValue(id, out var opt)) continue;
-                if (!string.IsNullOrEmpty(q) && !StorageData.ContainsSearchText(opt.Name.ToLowerInvariant(), q)) continue;
+                if (!StorageData.ContainsSearchText(opt.Name, appliedEffectQuery)) continue;
                 if (!buckets.TryGetValue(opt.Group, out var list)) {
                     list = new List<EffectOption>();
                     buckets[opt.Group] = list;
