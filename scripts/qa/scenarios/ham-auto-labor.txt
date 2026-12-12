@@ -64,6 +64,16 @@ call|HamAutoExploreWork.Automation|Run|expect|running fishing
 call|HamAutoExploreWork.Automation|Run|hold|none
 wait|120
 call|HamAutoExploreWork.Automation|Run|expect|idle
+# Starting below the stamina limit leaves the player's fishing action alone.
+call|HamAutoExploreWork.Automation|Run|config|stamina|10
+call|HamAutoExploreWork.Automation|Run|stamina|5
+call|HamAutoExploreWork.Automation|Run|fish|0|0
+wait|2
+call|HamAutoExploreWork.Automation|Run|expect|idle
+call|HamAutoExploreWork.Automation|Run|expect|ai=AI_Fish hp=
+call|HamAutoExploreWork.Automation|Run|hold|none
+wait|120
+call|HamAutoExploreWork.Automation|Run|fit
 # Shearing with the repeat armed goes round every animal that can be sheared.
 call|HamAutoExploreWork.Automation|Run|animals|-6|-3|3|sheep|1
 call|HamAutoExploreWork.Automation|Run|shear|0

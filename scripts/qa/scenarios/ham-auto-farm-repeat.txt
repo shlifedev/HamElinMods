@@ -86,6 +86,19 @@ call|HamAutoExploreWork.Automation|Run|expect-watered|-11|8|12|1|7
 call|HamAutoExploreWork.Automation|Run|expect-can-charges|eq|0
 call|HamAutoExploreWork.Automation|Run|config|Farming.AutoRefillWater|true
 
+# Starting below the stamina limit leaves watering to the player even with refill enabled.
+call|HamAutoExploreWork.Automation|Run|config|Safety.GuardGameActs|true
+call|HamAutoExploreWork.Automation|Run|config|stamina|10
+call|HamAutoExploreWork.Automation|Run|farm-station|water-watch
+call|HamAutoExploreWork.Automation|Run|goto-arena|-11|7
+call|HamAutoExploreWork.Automation|Run|stamina|5
+call|HamAutoExploreWork.Automation|Run|water-start|-11|8|7
+wait|2
+call|HamAutoExploreWork.Automation|Run|expect|idle
+call|HamAutoExploreWork.Automation|Run|expect|ai=TaskWater hp=
+call|HamAutoExploreWork.Automation|Run|hold|none
+wait|120
+
 # 1g. Dropping stamina below the limit during refill stops watering cleanly when GuardGameActs is on.
 call|HamAutoExploreWork.Automation|Run|fit
 call|HamAutoExploreWork.Automation|Run|farm-station|water-pond
