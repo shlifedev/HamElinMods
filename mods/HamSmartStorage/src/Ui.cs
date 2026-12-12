@@ -1320,7 +1320,7 @@ namespace HamSmartStorage {
 
         public void OnPointerExit(PointerEventData eventData) {
             hovering = false;
-            if (dropHighlighted && OnDragHover != null) OnDragHover(null, this);
+            if (DropTargetBox != null && OnDragHover != null) OnDragHover(null, this);
             ApplyIdle();
         }
 
