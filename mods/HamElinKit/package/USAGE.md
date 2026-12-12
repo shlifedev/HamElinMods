@@ -76,6 +76,9 @@ The **Tools** panel has a category rail on its left: All, Favorites, Home, Items
 
 Click a page to open it in the Inspector. Run an action from its header using the arguments selected in its dropdowns, sliders and toggles. The checklist button adds a scenario step.
 
+The commands `scenario.field.clear`, `scenario.pc.ready` and `scenario.item.ensure` check the hour, hunger and sleepiness levels, and item charges before making changes.
+If a value is invalid, the step stops and changes from earlier steps remain in place.
+
 **Page views**: pages such as Home & residents, Quests, Shops, Factions & faith, Bags & equipment, Feats & conditions and Spells have a view of their own. Click the page and the Inspector shows that view, with the page name on its tab. **Command forms** in the strip above it shows the page's action forms instead, and **Page view** brings the view back. Clicking a character or item inside a view selects it in the Inspector; the back arrow on the Inspector tab returns to the page.
 
 To keep a page open while you use the Inspector for something else, click the window button in that strip, hover a page in the Tools panel and click the button at the right edge of its row, or right-click the row and choose **Open in a window**. A window can be moved by its tab, resized from its lower right corner and docked from the arrow menu in its title bar. Close it with its ×, or click it and press Esc.
