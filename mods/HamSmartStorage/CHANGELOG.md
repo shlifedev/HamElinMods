@@ -2,6 +2,9 @@
 
 ## 0.1
 
+### Transfers
+- Dropping an item onto a locked or unreachable container no longer sends it to another container.
+
 ### Fixes
 - Reduced the hitch when opening Smart Storage on large bases by deferring snapshot saves off the main thread, computing item names, prices, weights, search blobs and effect lists lazily, and caching container pathfinding across reopens.
 - Fixed Unity `InputField` throwing `ArgumentOutOfRangeException` (`startIndex cannot be larger than length of string`) when Korean, Japanese, or Chinese IME composes or commits over selected text (such as after clicking a non-empty search box), and fixed mid-string CJK caret drift.
