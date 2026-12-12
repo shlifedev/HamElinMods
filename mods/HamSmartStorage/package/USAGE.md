@@ -23,6 +23,10 @@ To keep fetching items a matter of walking, turn on **Use containers read-only**
 
 When you open Smart Storage, save the game or leave a player base or tent, a read-only JSON snapshot is written under `%USERPROFILE%/AppData/LocalLow/Lafrontier/Elin/HamSmartStorage/` per save ID. Tents are external zones in Elin (`Zone_Tent`), so standing inside a tent supports live transfers, while viewing a tent from outside uses its latest saved snapshot when enabled.
 
+Right-click a recorded base or tent and choose **Delete snapshot** to save the removal immediately.
+The items stay in their containers.
+Visiting the location again can create a new snapshot.
+
 ## Removing the mod
 
 Remove the mod folder at any time. Items stay in their original containers, unknown elements are ignored by Elin, and hot bar slots are saved under Quick Craft via `HamAbilitySlots`.
