@@ -10,6 +10,7 @@
 - Right-clicking a container in the list on the left opens its menu and no longer closes the window.
 - Taking an item out while the main inventory is full now puts it in a bag with room, as picking it up does, instead of hiding it in the inventory.
 - A magic fridge that is switched off no longer takes items, as in the game's own window.
+- **Count**, **Value**, **Weight** and **Rarity** now follow the selected **Asc** or **Desc** order.
 
 ### Features
 - **Korean chosung search and clear-on-close option**: search (including the Effect filter search) now matches Korean Hangul initial consonants (chosung) and mixed queries in real time during IME composition, and **General** settings adds **Clear search when closing**.
