@@ -145,6 +145,18 @@ public sealed class LabFixture : BaseUnityPlugin {
                 case "checkreset":Cmd("test.bag","torch",initialTorch.ToString());break;
                 case "coin":initialCoin=EClass.pc.GetCurrency();EClass.pc.ModCurrency(37);break;
                 case "checkcoin":if(EClass.pc.GetCurrency()!=initialCoin+37)throw new Exception("Unsaved coins missing");Report("UNSAVED progress preserved");break;
+                case "invalid-ready": {
+                    var pc=EClass.pc;
+                    int hp=pc.hp,mana=pc.mana.value,stamina=pc.stamina.value,hunger=pc.hunger.value,sleep=pc.sleepiness.value;
+                    try {
+                        Cmd("scenario.pc.ready",hunger==0?"1":"0","-1");
+                        throw new Exception("Invalid sleepiness accepted");
+                    } catch(ArgumentException) {
+                        if(pc.hp!=hp||pc.mana.value!=mana||pc.stamina.value!=stamina||pc.hunger.value!=hunger||pc.sleepiness.value!=sleep)
+                            throw new Exception("Rejected scenario.pc.ready changed the character");
+                    }
+                    Report("SCENARIO invalid sleepiness left character unchanged");break;
+                }
                 case "floor":
                     var f=EClass.sources.floors.rows.First(t=>t.id>0 && t.id!=EClass.pc.pos.sourceFloor.id);
                     floorBefore=EClass.pc.pos.sourceFloor.id.ToString();Cmd("world.tile.floor",f.id.ToString(),"","0");
