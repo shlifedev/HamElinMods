@@ -8,6 +8,7 @@ Player-facing changes to Ham Ability Window+, newest first, in one section per `
 - Updated the Workshop thumbnail with an arcane blue double frame, radial highlight, and a wizard-hat hamster peering behind the ability window.
 
 ### Guide
+- Guide pages now open correctly when a numbered list starts with full-width digits.
 - Shortened and tightened the in-game guide text in English, Korean, Japanese, Simplified Chinese, and Traditional Chinese into a plainer, more direct tone, and adjusted the preview clip display width (included since 1.0.10; re-published to replace the generic change note, with no code changes).
 - A short guide in the game shows how to open the window, look up and use an ability and put it on the hot bar, with a clip of it at work. Press **Esc**, open **Ham** and choose **Ham Guide**. It follows the game's language in English, Korean, Japanese and Chinese, and the menu at its top right picks another. With the guides of other Ham mods, it shows them all as cards.
 

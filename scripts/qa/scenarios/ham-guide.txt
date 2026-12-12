@@ -25,6 +25,7 @@ shot|text-1
 call|HamGuide.Automation|Run|scroll|2
 wait|10
 shot|text-2
+call|HamGuide.Automation|Run|test-list-start
 call|HamGuide.Automation|Run|open|lists
 wait|30
 shot|lists-0
