@@ -116,6 +116,9 @@ The table groups rows by `item_id` and uses the newest `mod` name. Each mod star
 
 - **Conversion** divides lifetime subscribers by unique visitors. The table shows changes in percentage points. **New / visitors** divides the increase in lifetime subscribers by the increase in visitors over the same period. Those increases can involve different people. A zero or missing visitor increase leaves the ratio blank.
 - **Inactive** counts lifetime subscribers minus current subscribers. Its change includes returning subscribers, so it can fall. Steam's snapshots cannot identify every unsubscribe event.
+- In **Changes between records**, select a mod to compare its consecutive samples even when the collector missed that mod on an intervening run.
+  **Each day** counts that mod's samples and uses its last reading of the local day.
+  **All mods** counts distinct collection runs.
 - The collector also saves public GitHub release tags and publication times in `releases.json` on the data branch. The dashboard matches tags to current and historical mod names. Dashed lines mark GitHub publication, which follows the Workshop upload. If the release lookup fails, the collector keeps the previous index and still records the statistics.
 
 To switch from branch publishing, allow `main` under **Settings → Environments → github-pages → Deployment branches and tags** and select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. Keep the data branch and the external scheduler in place. If the workflow already reached `main` before the switch, run **Deploy Workshop dashboard** once on `main`. Check that the next record appears on reload without another Pages deployment.
