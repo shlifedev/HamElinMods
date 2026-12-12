@@ -94,6 +94,7 @@ shot|08-contracted
 close-layer
 call|HamSmartTraining.Automation|Run|train-talk
 wait|60
+call|HamSmartTraining.Automation|Run|train-talk-expect|yes|choices:
 call|HamSmartTraining.Automation|Run|train-talk-expect|no|pact
 call|HamSmartTraining.Automation|Run|train-talk-end
 wait|20
