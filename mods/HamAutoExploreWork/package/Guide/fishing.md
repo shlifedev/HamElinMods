@@ -3,6 +3,7 @@
 ## Fishing
 
 Assists automatically while fishing as usual. Eats when hungry, stores heavy loads at your base, fights back when attacked and resumes fishing. Stops before stamina runs out.
+If you start fishing below the stamina limit, the mod does not assist.
 
 ![Fishing|540](clips/fishing.webm)
 

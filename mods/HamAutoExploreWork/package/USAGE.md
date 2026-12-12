@@ -104,7 +104,10 @@ Fish as usual. The game casts again by itself, and the mod looks after the chara
 
 While the character only fishes the mod says nothing, and you stop fishing as you always do. Two switches under **Fishing and animals** turn the return to the water and the eating off.
 
-The stamina limit also ends **watering, cleaning and playing music**, which the game repeats by itself. If you start one of these, or fishing, below the limit, the mod leaves it to you. **The stamina rule also ends fishing, watering, cleaning and music** under **Safety and protection** switches the limit off for all four.
+The stamina limit also ends **watering, cleaning and playing music**, which the game repeats by itself.
+If you start any of these actions or fishing below the limit, the mod leaves the action to you.
+This also disables fishing assistance and automatic refills for that action.
+Turn off **The stamina rule also ends fishing, watering, cleaning and music** under **Safety and protection** to ignore the limit for all four actions.
 
 ## Shearing and brushing
 
