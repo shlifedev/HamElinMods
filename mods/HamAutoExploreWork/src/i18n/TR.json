@@ -1,4 +1,7 @@
 {
+ "밭 현황": "Tarla özeti",
+ "밭이나 논의 작물을 가리킨다": "Tarladaki veya çeltikteki bir ürünü işaretle",
+ "밭 {0}칸 이내 · 수확 가능 {1} · 물 필요 {2} · 내일 수확 예상 {3}": "{0} kare içindeki tarla · {1} hazır · {2} sulanmalı · yarın tahminen {3} olgunlaşacak",
  "물 채우는 중": "su dolduruluyor",
  "물을 채울 곳이 없다": "su doldurulacak kaynak yok",
  "반복: 켬": "Tekrar: açık",

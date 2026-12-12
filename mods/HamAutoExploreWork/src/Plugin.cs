@@ -21,7 +21,7 @@ namespace HamAutoExploreWork {
         internal static List<string> HookFailures { get { return HamHooks.Failures; } }
         internal ConfigEntry<RepeatTrigger> Trigger;
         internal ConfigEntry<KeyCode> HoldKey, StopKey, AreaKey;
-        internal ConfigEntry<KeyboardShortcut> ExploreKey, ExploreModeKey, PickUpKey, StairsDownKey, StairsUpKey;
+        internal ConfigEntry<KeyboardShortcut> ExploreKey, ExploreModeKey, PickUpKey, StairsDownKey, StairsUpKey, FieldSummaryKey;
         internal ConfigEntry<int> Range, SeedReapLimit, StopStaminaPercent, AreaMaxSide, ExploreRestHpPercent, ExploreRestManaPercent, ExploreStopHpPercent, ExploreStopManaPercent;
         internal ConfigEntry<bool> StopOnDanger, StopWhenOverweight, ProtectOwned, ShowStatus, SimilarTargets, SameFarmField, FightBack, UnseenTargets;
         internal ConfigEntry<bool> ExplorePickUp, ExploreAtHome, ExploreFight, ExploreChests, ExploreTraps, ExploreShrines, ExploreGather, ExploreMine, ExploreEat, ExploreDescend;
@@ -96,6 +96,7 @@ namespace HamAutoExploreWork {
             EnemyRange = Config.Bind("Safety", "EnemyRange", 8, new ConfigDescription("How many tiles away a hostile creature in sight counts for a job.", new AcceptableValueRange<int>(2, 12)));
             IgnoreWeakPercent = Config.Bind("Safety", "IgnoreWeakPercent", 0, new ConfigDescription("A hostile creature whose level is below this share of the character's level is left alone until it is after the party or stands next to the character. 0 turns it off.", new AcceptableValueRange<int>(0, 100)));
 
+            FieldSummaryKey = Config.Bind("Farming", "FieldSummaryKey", new KeyboardShortcut(KeyCode.None), "Show harvest and watering counts for the connected field under the pointer within repeat range.");
             GrowthInfo = Config.Bind("Farming", "GrowthInfo", true, "Show the growth stage of a plant and the days to its harvest when the pointer is on it.");
             ExamineCrop = Config.Bind("Farming", "ExamineCrop", true, "The game's examine key on a sown plant shows the seed it grew from.");
             RegrowFruitTrees = Config.Bind("Farming", "FertilizerRegrowsFruit", true, "Fertilizer on a fruit tree that was picked on a field lets it bear fruit again. This changes a rule of the game.");

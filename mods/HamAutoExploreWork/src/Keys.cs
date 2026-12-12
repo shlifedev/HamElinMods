@@ -18,6 +18,10 @@ namespace HamAutoExploreWork {
             if (Down(plugin.PickUpKey)) { Explore.TogglePickUp(); return; }
             if (Down(plugin.StairsDownKey)) { Explore.WalkToStairs(true); return; }
             if (Down(plugin.StairsUpKey)) { Explore.WalkToStairs(false); return; }
+            if (Down(plugin.FieldSummaryKey) && !EClass.ui.isPointerOverUI) {
+                Speech.Report(Farming.FieldSummary(Area.Pointer()));
+                return;
+            }
             if (plugin.ExamineCrop.Value && EInput.action == EAction.Examine && !EClass.ui.isPointerOverUI) Farming.Examine();
         }
 
