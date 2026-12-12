@@ -8,7 +8,7 @@ Run QA on Windows with PowerShell 7, the .NET SDK and Steam running. The harness
 |---|---|---|
 | `scripts/ApiCheck.ps1` | Game references and named integration points in the installed game (2,398 references and 35 named targets in the original baseline) | Every build and after a game update |
 | `scripts/qa/Verify.ps1` | Original-save write blocking, unsaved progress in a clone, spawning, placement, save/reload, character damage, render capture, flooring, terrain height, travel, hidden medals in the active map and in a saved map left behind by travel, checkpoint restore and scenarios | Command or sandbox changes and game updates |
-| `scripts/qa/Verify.ps1 -Suite interface` | Open every page, enumerate every catalog, learn a spell and craft a workbench | Page or catalog registration changes |
+| `scripts/qa/Verify.ps1 -Suite interface` | Open every page, fail with the catalog ID on enumeration errors, learn a spell and craft a workbench | Page or catalog registration changes |
 | `scripts/qa/UiShots.ps1 -Script <file>` | Screenshots, synthetic clicks and diagnostics | UI changes and game updates |
 
 By default the harness copies the most recently written ordinary slot. Use `-SourceSlot <folder>` to select a fixture. The checks assume a character in town with bag space. Travel and crafting outcomes can vary with other saves.
