@@ -11,6 +11,9 @@
 - Taking an item out while the main inventory is full now puts it in a bag with room, as picking it up does, instead of hiding it in the inventory.
 - A magic fridge that is switched off no longer takes items, as in the game's own window.
 
+### Snapshots
+- Deleted records of other bases and tents no longer return when you immediately switch saves.
+
 ### Features
 - **Korean chosung search and clear-on-close option**: search (including the Effect filter search) now matches Korean Hangul initial consonants (chosung) and mixed queries in real time during IME composition, and **General** settings adds **Clear search when closing**.
 - **Read-only containers**: the settings have a new **World balance** group with **Use containers read-only**. With it on, the window only shows where items are: clicking an item walks your character to its container, opens it and marks the item's slot with the game's guide frame (a magic chest turns to the right page). It replaces the access mode setting, and **Walk to container and open** carries over as switched on.
