@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -186,9 +187,14 @@ namespace HamShared {
         static HamMdBlock ParseList(List<string> lines, ref int i) {
             var first = ListItem.Match(lines[i]);
             int indent = first.Groups[1].Length;
-            bool ordered = char.IsDigit(first.Groups[2].Value[0]);
+            string marker = first.Groups[2].Value;
+            bool ordered = char.IsDigit(marker[0]);
             var list = new HamMdBlock { Kind = HamMdBlockKind.List, Ordered = ordered };
-            if (ordered) list.Level = int.Parse(first.Groups[2].Value.TrimEnd('.', ')'));
+            if (ordered) {
+                // ListItem matches up to nine Unicode decimal digits before the final period or parenthesis.
+                for (int j = 0; j < marker.Length - 1; j++)
+                    list.Level = list.Level * 10 + CharUnicodeInfo.GetDecimalDigitValue(marker[j]);
+            }
             while (i < lines.Count) {
                 var m = ListItem.Match(lines[i]);
                 if (!m.Success || m.Groups[1].Length != indent || char.IsDigit(m.Groups[2].Value[0]) != ordered) break;

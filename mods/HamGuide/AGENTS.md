@@ -15,7 +15,7 @@ The renderer and the window are the shared unit `shared/HamMarkdown`, which this
 | File | Contents |
 |---|---|
 | `src/Plugin.cs` | Entry point, the **Ham Guide** entry under Ham in the Esc menu (`HamGuideWindow.Door`), the book (`HamGuideBook`: package id, title, Guide folder) and the words of the window in the language the guide shows |
-| `src/Automation.cs` | Test entry for the QA harness; forwards every step to `HamGuideWindow.Automate` with this mod's book |
+| `src/Automation.cs` | Test entry for the QA harness. `test-list-start` checks that `１２)` starts a two-item list at 12. Other steps call `HamGuideWindow.Automate` with this mod's book. |
 | `shared/HamMarkdown/HamMarkdown.cs` | The unit's entry and how a mod uses it |
 | `shared/HamMarkdown/HamGuideWindow.cs` | The window: a game layer with the sidebar of pages, the menu of the guides of installed mods, the breadcrumb, the language menu, the close button and the scrolling page; the entry in the Esc menu (`Door`); the home with a card per guide and the badge of a guide not seen; the test steps (`hooks`, `fonts`, `open`, `close`, `state`, `expect`, `books`, `book`, `home`, `menu`, `seen`, `doors`, `lang`, `lang-menu`, `scroll`, `clips`, `fold`, `copy`, `link`, `hover`, `dump`) |
 | `shared/HamMarkdown/HamGuidePages.cs` | `HamGuideBook`; `HamGuideLanguage`, the language the guide shows and the file that keeps the player's pick; `HamGuideSeen`, the guides the player has seen; where the pages of a book are in that language: `topics.txt`, page titles and ids |

@@ -18,6 +18,7 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - When the mod turns itself off after repeated errors, it also stops regrowing fruit and no longer adds its growth line to plants.
 
 ### Guide
+- Guide pages now open correctly when a numbered list starts with full-width digits.
 - Shortened and tightened the in-game guide pages in English, Korean, Japanese, Simplified Chinese, and Traditional Chinese into a plainer, more direct tone, and adjusted preview clip display widths (included since 0.1.12).
 - A guide in the game explains every feature with a short clip of it at work. Press **Esc**, open **Ham** and choose **Ham Guide**. It follows the game's language in English, Korean, Japanese and Chinese, and the menu at its top right picks another.
 - When another Ham mod you have brings a guide, the window first shows every guide as a card with the mod's picture and its pages, and the menu at the top left switches between them. A guide you have not seen yet is marked **New**.
