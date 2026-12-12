@@ -13,6 +13,7 @@ Player-facing changes to Ham Smart Crafting, newest first, in one section per `<
 - The switches of the mod are in the game's Esc menu under **Ham > Smart Crafting**: craftable first, the question before a batch that could kill the character, and stopping processing before stamina runs out.
 
 ### Fixes
+- Smart Craft now finds a usable station even when the four closest stations of its kind are blocked or out of fuel.
 - After the mod is removed, a hot bar slot that held Smart Craft becomes a Quick Craft slot. Before, that slot showed **???** and made the character hurt itself when pressed. A save gets the fix the next time you save it with this version, so load and save once before you remove the mod.
 - **Craft** checks the station the window really uses. After a search that found nothing and a click on another station, a recipe could be crafted at a station with no path to it.
 - A search or a sidebar row kept from the last time no longer opens an empty window, in which **Craft** did nothing.

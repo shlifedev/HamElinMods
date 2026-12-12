@@ -7,4 +7,5 @@ Open it with **Smart Craft** next to **Quick Craft** in the ability list. You ca
 ![Smart Craft opens one window with the stations on the left and their recipes in one list|540](clips/smart-craft.webm)
 
 - Only stations your character can walk to work from where you stand.
+- If a station is blocked or out of fuel, Smart Craft looks for another of the same kind.
 - Processing stations such as the sawmill open from the same list.

@@ -26,7 +26,9 @@ Favorites are shared by all your saves. On a map that has neither the station no
 
 ## Stations
 
-You craft from where you stand. The mod uses a station when your character could walk to it, however far away it is. The sidebar shows the walking distance in tiles. When the map has several stations that make a recipe, the nearest one you can reach is used. A station that has run out of fuel gives way to a farther one that still has some.
+You craft from where you stand. The mod uses a station when your character could walk to it, however far away it is. The sidebar shows the walking distance in tiles.
+For each kind of station, Smart Craft checks from near to far until it finds one you can reach with enough fuel for one craft.
+If every reachable station of that kind is out of fuel, it shows the nearest reachable one so you can refuel it.
 
 | Sidebar status | Meaning |
 |---|---|
