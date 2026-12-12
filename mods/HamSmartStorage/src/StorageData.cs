@@ -876,12 +876,12 @@ namespace HamSmartStorage {
         static int CompareEntries(StorageEntry a, StorageEntry b, SortKind sort) {
             switch (sort) {
                 case SortKind.Name: return StringComparer.CurrentCultureIgnoreCase.Compare(a.Name, b.Name);
-                case SortKind.Count: return b.Num.CompareTo(a.Num);
-                case SortKind.Value: return b.TotalValue.CompareTo(a.TotalValue);
-                case SortKind.Weight: return b.Weight.CompareTo(a.Weight);
+                case SortKind.Count: return a.Num.CompareTo(b.Num);
+                case SortKind.Value: return a.TotalValue.CompareTo(b.TotalValue);
+                case SortKind.Weight: return a.Weight.CompareTo(b.Weight);
                 case SortKind.Quality: {
-                    int q = b.Quality.CompareTo(a.Quality);
-                    return q != 0 ? q : b.EncLv.CompareTo(a.EncLv);
+                    int q = a.Quality.CompareTo(b.Quality);
+                    return q != 0 ? q : a.EncLv.CompareTo(b.EncLv);
                 }
                 case SortKind.Freshness: {
                     if (a.HasDecay != b.HasDecay) return a.HasDecay ? -1 : 1;
