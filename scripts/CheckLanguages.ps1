@@ -1,11 +1,10 @@
 param([string]$Mod = 'HamElinKit')
 # Korean literals are also used by old scenario files. Verify their translations at build time.
-# Mods without src/i18n/EN.json have no translation catalog and are skipped.
+# A mod can omit catalogs when it has no Korean literals to translate.
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/Common.ps1"
 $config = Get-ModConfig $Mod
 $i18n = Join-Path $config.Root 'src/i18n'
-if (!(Test-Path -LiteralPath (Join-Path $i18n 'EN.json'))) { Write-Output "$($config.Name) · no translation catalog"; return }
 Add-Type -Path (Join-Path $PSHOME 'Microsoft.CodeAnalysis.CSharp.dll')
 $sources = @(Get-ChildItem -LiteralPath (Join-Path $config.Root 'src') -Filter *.cs -File -Recurse)
 foreach ($folder in $config.Shared) { $sources += @(Get-ChildItem -LiteralPath (Join-Path (Get-RepoRoot) "shared/$folder") -Filter *.cs -File -Recurse) }
@@ -18,7 +17,13 @@ foreach ($file in $sources) {
         }
     }
 }
-$english = Get-Content -Raw -LiteralPath (Join-Path $i18n 'EN.json') | ConvertFrom-Json -AsHashtable
+$englishPath = Join-Path $i18n 'EN.json'
+if (!(Test-Path -LiteralPath $englishPath -PathType Leaf)) {
+    if ($keys.Count -or (Test-Path -Path (Join-Path $i18n '*.json') -PathType Leaf)) { throw "Missing translation catalog: $englishPath" }
+    Write-Output "$($config.Name) · no translation catalog"
+    return
+}
+$english = Get-Content -Raw -LiteralPath $englishPath | ConvertFrom-Json -AsHashtable
 foreach ($key in $keys) { if (!$english.ContainsKey($key)) { throw "Missing EN translation: $key" } }
 $catalogs = @(Get-ChildItem -LiteralPath $i18n -Filter *.json -File)
 foreach ($catalog in $catalogs) {
