@@ -275,9 +275,8 @@ namespace HamAutoExploreWork {
                     }
                     return "burden " + load.id + " x" + load.Num + " phase=" + pc.burden.GetPhase() + " heavy=" + Carry.Heavy();
                 }
-                // dump-chest|dx|dz: a container of the base whose rule takes what it already holds, with one of the
-                // burden step's items in it. The game's dump command puts the rest of them there. The tool in hand is
-                // marked as important, so that no container of the save's own base takes it.
+                // dump-chest|dx|dz[|hold]: a chest that accepts the burden. Normally the tool in hand is
+                // marked important. With hold, take the burden in hand and leave it eligible for the dump.
                 case "dump-chest": {
                     if (load == null || load.isDestroyed) return "ERROR no burden to put away";
                     var chest = ThingGen.Create("chest3");
@@ -286,8 +285,12 @@ namespace HamAutoExploreWork {
                     chest.AddThing(load.Duplicate(1), false);
                     chest.c_windowSaveData = new Window.SaveData { autodump = AutodumpFlag.existing };
                     EClass._zone.AddCard(chest, Near(p[1], p[2])).Install();
-                    if (pc.Tool != null) pc.Tool.c_isImportant = true;
-                    return "dump chest at " + chest.pos + " takes=" + new TaskDump().ListThingsToPut(chest).Count + " can=" + Carry.CanDump(pc.Tool)
+                    bool hold = p.Length > 3 && p[3] == "hold";
+                    if (hold) EClass.player.SetCurrentHotItem(new HotItemHeld(load));
+                    else if (pc.Tool != null) pc.Tool.c_isImportant = true;
+                    var takes = new TaskDump().ListThingsToPut(chest);
+                    if (hold && (!ReferenceEquals(pc.Tool, load) || !takes.Contains(load))) return "ERROR expected a dumpable stack in hand";
+                    return "dump chest at " + chest.pos + " takes=" + takes.Count + " can=" + Carry.CanDump(pc.Tool)
                         + " home=" + EClass._zone.IsPCFactionOrTent;
                 }
                 // expect-unloaded: the burden is no longer in the character's bag.
