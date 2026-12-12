@@ -812,10 +812,10 @@
     return h >= 24 ? `${Math.floor(h / 24)}d ${h % 24}h` : h ? `${h}h ${m % 60}m` : `${m}m`;
   }
 
-  function checkpoints() {
-    if (historyGroup === 'run') return times.map(t => ({ t, count: 1 }));
+  function checkpoints(runTimes) {
+    if (historyGroup === 'run') return runTimes.map(t => ({ t, count: 1 }));
     const days = [];
-    for (const t of times) {
+    for (const t of runTimes) {
       const last = days[days.length - 1];
       if (last && sameDay(last.t, t)) { last.t = t; last.count++; } else days.push({ t, first: t, count: 1 });
     }
@@ -835,11 +835,12 @@
     }
     const select = $('history-mod');
     select.replaceChildren(el('option', { value: 'all', text: 'All mods' }), ...mods.map(m => el('option', { value: m.id, text: m.name })));
-    if (historyMod !== 'all' && !mods.some(m => m.id === historyMod)) historyMod = 'all';
+    const selectedMod = mods.find(m => m.id === historyMod);
+    if (!selectedMod) historyMod = 'all';
     select.value = historyMod;
     select.onchange = () => { historyMod = select.value; historyAll = false; renderHistory(rangeStart()); };
 
-    const chosen = historyMod === 'all' ? mods : mods.filter(m => m.id === historyMod);
+    const chosen = selectedMod ? [selectedMod] : mods;
     const columns = [
       { column: 'subscribers', title: 'Subscribers' },
       { column: 'visitors', title: 'Unique visitors' },
@@ -864,12 +865,11 @@
       return { total: seen ? total : null, change: compared ? change : null };
     };
 
-    const cps = checkpoints();
+    const cps = checkpoints(selectedMod ? times.filter(t => selectedMod.byTime.has(t)) : times);
     const rows = [];
     for (let i = cps.length - 1; i >= 0; i--) {
       const cp = cps[i], prev = cps[i - 1];
       if (cp.t < from) break;
-      if (!chosen.some(m => m.byTime.has(cp.t))) continue;
       rows.push({ cp, prev, cells: columns.map(c => measure(cp, prev, c.column)) });
     }
     const table = $('history'); table.replaceChildren();
