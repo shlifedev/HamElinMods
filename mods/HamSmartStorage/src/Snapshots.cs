@@ -220,7 +220,8 @@ namespace HamSmartStorage {
 
         internal static void Remove(int zoneUid) {
             var store = Load();
-            if (store.Zones.Remove(zoneUid.ToString())) Save(store, false);
+            // A save switch can invalidate a queued deletion before it reaches disk.
+            if (store.Zones.Remove(zoneUid.ToString())) Save(store, true);
         }
 
         internal static int CountVisibleItems(ZoneSnapshot snap) {
