@@ -9,7 +9,7 @@ call|HamGuide.Automation|Run|fonts
 call|HamGuide.Automation|Run|lang|game
 call|HamGuide.Automation|Run|open|overview
 wait|40
-call|HamGuide.Automation|Run|state
+call|HamGuide.Automation|Run|expect|page=overview lang=KR file=overview-KR.md
 call|HamGuide.Automation|Run|dump|overview|14
 shot|overview-0
 call|HamGuide.Automation|Run|link|6
