@@ -12,6 +12,7 @@
 - A magic fridge that is switched off no longer takes items, as in the game's own window.
 
 ### Features
+- Search now matches full-width letters and digits in stored names and effects even when you type half-width characters.
 - **Korean chosung search and clear-on-close option**: search (including the Effect filter search) now matches Korean Hangul initial consonants (chosung) and mixed queries in real time during IME composition, and **General** settings adds **Clear search when closing**.
 - **Read-only containers**: the settings have a new **World balance** group with **Use containers read-only**. With it on, the window only shows where items are: clicking an item walks your character to its container, opens it and marks the item's slot with the game's guide frame (a magic chest turns to the right page). It replaces the access mode setting, and **Walk to container and open** carries over as switched on.
 - **Walk from the container list**: hovering a container in the list on the left shows **Walk** next to the gear, which walks your character to that container.
