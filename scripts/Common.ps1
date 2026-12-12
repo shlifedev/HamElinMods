@@ -139,7 +139,7 @@ function Get-NextVersion([string]$Mod = 'HamElinKit') {
 # reach players as the change note of a release that something else caused.
 function Get-ModInputs([string]$Mod) {
     @("mods/$Mod/", 'scripts/Build.ps1') + @((Get-ModConfig $Mod).Shared | ForEach-Object { "shared/$_/" }) +
-        @('steamworks/', 'AGENTS.md', 'CLAUDE.md', 'touchpoints.json', 'CHANGELOG.md' | ForEach-Object { ":(exclude)mods/$Mod/$_" })
+        @('steamworks/', 'scenarios/', 'AGENTS.md', 'CLAUDE.md', 'touchpoints.json', 'CHANGELOG.md' | ForEach-Object { ":(exclude)mods/$Mod/$_" })
 }
 
 # The release plan and the change notes are read from git. Without a repository every git call returns
