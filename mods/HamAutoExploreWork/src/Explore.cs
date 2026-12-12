@@ -28,6 +28,16 @@ namespace HamAutoExploreWork {
         static readonly HashSet<int> noted = new HashSet<int>();
         static Game notedWorld;
 
+        // Remember a stop, never a candidate from a scan. Keep no live card or map references.
+        sealed class Stop {
+            internal int Uid;
+            internal Point At;
+            internal string Name, Why, Detail;
+        }
+        static readonly List<Stop> passed = new List<Stop>();
+        static int passedZone;
+        Stop returning;
+
         internal static bool ForceFog, ForceAway;            // set by the QA entry: treat the map as one with fog, or as one away from home
         internal int Picked, Opened, Floors;
         internal bool ChangingZone;                          // the job itself is taking the stairs
@@ -206,6 +216,7 @@ namespace HamAutoExploreWork {
                 return;
             } else if (plugin.StopWhenOverweight.Value) { Auto.Stop("짐이 너무 무겁다"); return; }
             if (RestIfLow() || EatIfHungry()) return;
+            if (returning != null) { WalkBack(); return; }
             // Gathering and mining cost stamina, and below zero they cost health. A tired character only explores.
             bool tired = Safety.LowStamina();
             Find found;
@@ -273,6 +284,7 @@ namespace HamAutoExploreWork {
                     // Something the player will want to see. Exploring walks up to it and stops, once.
                     if (gap > 1) { Go(Step.Notice, at, 1, index); return; }
                     noted.Add(found.Thing.uid);
+                    if (plugin.ReviewBeforeDescent.Value) Remember(found);
                     Auto.Stop(found.Why, found.Thing.Name);
                     return;
                 case Step.Gather:
@@ -401,12 +413,120 @@ namespace HamAutoExploreWork {
             return true;
         }
 
+        // ---- stops left on this floor ----
+
+        internal static void ForgetOtherFloors() {
+            if (passed.Count != 0 && (!ReferenceEquals(notedWorld, EClass.game) || EClass._zone == null
+                || EClass._zone.uid != passedZone || !Plugin.Instance.ReviewBeforeDescent.Value)) passed.Clear();
+        }
+
+        void Remember(Find found) {
+            var thing = found.Thing;
+            string detail = found.Why;
+            if (found.Why == "희귀한 아이템을 발견했다") {
+                if (!Plugin.Instance.ExplorePickUp.Value) detail = "아이템 줍기: 끔";
+                else if (light && Carry.WouldOverload(thing)) detail = "주우면 너무 무겁다";
+                else if (!PickupFilterAllows(thing)) detail = "줍기 필터에서 제외했다";
+                else detail = "가방에 넣을 수 없다";
+            }
+            passedZone = EClass._zone.uid;
+            passed.Add(new Stop { Uid = thing.uid, At = thing.pos.Copy(), Name = thing.Name, Why = found.Why, Detail = detail });
+        }
+
+        // Only check the recorded tile. A moved item is not tracked into unexplored territory.
+        Thing Remaining(Stop stop) {
+            if (!EClass._map.bounds.Contains(stop.At.x, stop.At.z)) return null;
+            var cell = stop.At.cell;
+            if (!cell.isSeen) return null;
+            var things = cell.Things;
+            if (things == null) return null;
+            for (int i = 0; i < things.Count; i++) {
+                var t = things[i];
+                if (t == null || t.uid != stop.Uid || t.isDestroyed || t.isHidden) continue;
+                switch (stop.Why) {
+                    case "열 수 없는 자물쇠를 발견했다":
+                        return t.trait is TraitContainer && Openable(t) && t.c_lockLv > 0 && LockSkill(EClass.pc) <= t.c_lockLv ? t : null;
+                    case "선택이 필요한 제단을 발견했다":
+                        var shrine = t.trait as TraitShrine;
+                        return t.IsInstalled && shrine != null && !Safe(shrine) && shrine.CanUse(EClass.pc) ? t : null;
+                    default:
+                        return t.placeState == PlaceState.roaming && !t.isMasked && Rare(t) ? t : null;
+                }
+            }
+            return null;
+        }
+
+        internal int StopsLeft() {
+            ForgetOtherFloors();
+            if (passed.Count == 0) return 0;
+            ReadExcluded();
+            passed.RemoveAll(stop => Remaining(stop) == null);
+            return passed.Count;
+        }
+
+        // The normal stop releases the job, so cancelling the dialog never starts a walk.
+        internal bool Review(int page) {
+            int count = StopsLeft();
+            if (count == 0) return false;
+            if (Auto.Active == this) Auto.Stop("놓고 온 것들");
+            int index = page % count;
+            var stop = passed[index];
+            string prompt = AutoText.T("놓고 온 것들") + "  " + (index + 1) + "/" + count
+                + "\n" + stop.Name + "\n" + AutoText.T(stop.Detail)
+                + "\n" + AutoText.T("위치 ({0}, {1}) / 거리 {2}칸", stop.At.x, stop.At.z, EClass.pc.pos.Distance(stop.At));
+            Dialog window = null;
+            bool chosen = false;
+            void Pick(System.Action action) {
+                if (chosen) return;
+                chosen = true;
+                EClass.core.actionsNextFrame.Add(() => Plugin.Guard("Review stop", () => {
+                    if (window) window.Close();
+                    if (!Auto.Ready() || !ReferenceEquals(World, EClass.game) || ZoneUid != EClass._zone.uid
+                        || Auto.Active != null || EClass.pc.isDead || Plugin.Instance.Off) return;
+                    action();
+                }));
+            }
+            window = Dialog.Choice(prompt, d => {
+                d.AddButton(AutoText.T("이곳으로 돌아가기"), () => Pick(() => Auto.Start(new ExploreJob { returning = stop })), false);
+                if (count > 1) {
+                    d.AddButton(AutoText.T("다음 항목"), () => Pick(() => Review(index + 1)), false);
+                    d.AddButton(AutoText.T("이 항목만 제외"), () => Pick(() => {
+                        passed.Remove(stop);
+                        Review(index);
+                    }), false);
+                }
+                d.AddButton(AutoText.T("모두 두고 내려가기"), () => Pick(() => {
+                    passed.Clear();
+                    // Resume the scan and recheck the stairs, boss and safety rules on the next tick.
+                    Current = null;
+                    step = Step.None;
+                    ChangingZone = false;
+                    Auto.Start(this);
+                }), false);
+                d.AddButton(Lang.Get("cancel"));
+            });
+            return true;
+        }
+
+        // The usual scheduler still handles threats, low health, the stop key and zone changes.
+        void WalkBack() {
+            ReadExcluded();
+            var thing = Remaining(returning);
+            if (thing == null) { Auto.Stop("남은 대상이 없다"); return; }
+            var at = returning.At;
+            if (EClass.pc.pos.Distance(at) <= 1) { Auto.Stop(returning.Why, thing.Name); return; }
+            int index = Index(at);
+            if (!Safety.Reachable(at, 1, false) || Bump(index)) { Auto.Stop("갈 수 없는 대상만 남았다"); return; }
+            Start(Step.Notice, index, new AI_Goto(at.Copy(), 1));
+        }
+
         // ---- stairs ----
 
         // Takes the stairs down: walks there first, and the game enters them when the walk ends on them.
         bool GoDown() {
             var stairs = WayDown();
             if (stairs == null) return false;
+            if (Plugin.Instance.ReviewBeforeDescent.Value && Review(0)) return true;
             int index = Index(stairs.pos);
             if (Index(EClass.pc.pos) != index) {
                 if (Bump(index)) return false;
@@ -586,11 +706,15 @@ namespace HamAutoExploreWork {
             if (want.Items && Wanted(t)) return Step.Item;
             // A find the player would not want to walk past, which exploring leaves on the floor:
             // pickup is off, the game's filter keeps it out, or it is too heavy.
-            if (want.RareItems && t.rarity >= Rarity.Legendary && t.IsIdentified && !t.isNPCProperty && !t.ignoreAutoPick && !Excluded(t) && !Noted(t.uid)) {
+            if (want.RareItems && Rare(t) && !Noted(t.uid)) {
                 why = "희귀한 아이템을 발견했다";
                 return Step.Notice;
             }
             return Step.None;
+        }
+
+        bool Rare(Thing t) {
+            return t.rarity >= Rarity.Legendary && t.IsIdentified && !t.isNPCProperty && !t.ignoreAutoPick && !Excluded(t);
         }
 
         // A shrine that asks for a choice, or that calls a fight, is left to the player.

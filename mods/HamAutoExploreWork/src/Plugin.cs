@@ -24,7 +24,7 @@ namespace HamAutoExploreWork {
         internal ConfigEntry<KeyboardShortcut> ExploreKey, ExploreModeKey, PickUpKey, StairsDownKey, StairsUpKey;
         internal ConfigEntry<int> Range, SeedReapLimit, StopStaminaPercent, AreaMaxSide, ExploreRestHpPercent, ExploreRestManaPercent, ExploreStopHpPercent, ExploreStopManaPercent;
         internal ConfigEntry<bool> StopOnDanger, StopWhenOverweight, ProtectOwned, ShowStatus, SimilarTargets, SameFarmField, FightBack, UnseenTargets;
-        internal ConfigEntry<bool> ExplorePickUp, ExploreAtHome, ExploreFight, ExploreChests, ExploreTraps, ExploreShrines, ExploreGather, ExploreMine, ExploreEat, ExploreDescend;
+        internal ConfigEntry<bool> ExplorePickUp, ExploreAtHome, ExploreFight, ExploreChests, ExploreTraps, ExploreShrines, ExploreGather, ExploreMine, ExploreEat, ExploreDescend, ReviewBeforeDescent;
         internal ConfigEntry<bool> GrowthInfo, ExamineCrop, RegrowFruitTrees, WaterRefill;
         internal ConfigEntry<string> ExploreIgnore;
         internal ConfigEntry<bool> DumpWhenOverweight, GuardGameActs, StopForAllies, IgnoreDamageOverTime, NextStack;
@@ -72,6 +72,7 @@ namespace HamAutoExploreWork {
             ExploreMine = Config.Bind("Explore", "MineVeins", false, "Mine ore, gem and crystal veins on the way with the tool in hand.");
             ExploreEat = Config.Bind("Explore", "Eat", true, "Eat prepared food from the bag when hungry. Food marked as important is never eaten.");
             ExploreDescend = Config.Bind("Explore", "Descend", false, "When a floor is explored, take the stairs down and continue there.");
+            ReviewBeforeDescent = Config.Bind("Explore", "ReviewBeforeDescent", false, "Before going down automatically, review the rare items, choice shrines and hard locks exploring stopped beside on this floor.");
             ExploreRestHpPercent = Config.Bind("Explore", "RestHpPercent", 50, new ConfigDescription("Rest when no enemy is near and health is below this share of its maximum. 0 turns it off.", new AcceptableValueRange<int>(0, 100)));
             ExploreRestManaPercent = Config.Bind("Explore", "RestManaPercent", 0, new ConfigDescription("Rest when no enemy is near and mana is below this share of its maximum. 0 turns it off.", new AcceptableValueRange<int>(0, 100)));
             ExploreStopHpPercent = Config.Bind("Explore", "StopHpPercent", 25, new ConfigDescription("Stop exploring when health falls below this share of its maximum. 0 turns it off. With the Mana Body feat, which takes a hit on mana once health is gone, health and mana count together, as in the game's own rule for a critical wound.", new AcceptableValueRange<int>(0, 90)));

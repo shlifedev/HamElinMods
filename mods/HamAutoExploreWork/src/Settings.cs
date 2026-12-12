@@ -74,6 +74,7 @@ namespace HamAutoExploreWork {
                 .Toggle(L("광맥을 캐며 탐험"), plugin.ExploreMine)
                 .Toggle(L("배고프면 식사"), plugin.ExploreEat)
                 .Toggle(L("다 보면 아래층으로"), plugin.ExploreDescend)
+                .Toggle(L("내려가기 전 놓고 온 것들 확인"), plugin.ReviewBeforeDescent).When(() => plugin.ExploreDescend.Value)
                 .Header(L("아이템"))
                 .Toggle(L("아이템 줍기"), plugin.ExplorePickUp)
                 .Toggle(L("내 땅에서도 줍기"), plugin.ExploreAtHome).When(() => plugin.ExplorePickUp.Value)

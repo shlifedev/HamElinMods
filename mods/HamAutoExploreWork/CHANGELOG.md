@@ -34,6 +34,7 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - Hold **Left Shift** while you shear or brush an animal, and the character goes round every animal in range: all that can be sheared, or all of your own that want brushing.
 
 ### Explore
+- Turn on **Review things left behind before descending** to revisit a rare item, choice shrine or hard lock before exploring takes the stairs down.
 - Exploring can also stop when mana runs low. The limit is on the **Explore** page of the settings and is off at first.
 - A character with **Mana Body** lives on its mana once health is gone, so the health limit for exploring counts health and mana together, as the game's own rules for a critical wound do. A hit that lands on mana alone now counts as damage too.
 - Exploring stops once for things you will want to decide yourself: a boss or an enemy far above your level, a legendary item it does not pick up, and a shrine that asks for a choice. A lock the character cannot open can stop it too. Each has a switch. Press **L** again to go on.

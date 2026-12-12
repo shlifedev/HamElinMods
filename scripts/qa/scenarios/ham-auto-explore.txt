@@ -165,16 +165,32 @@ call|HamAutoExploreWork.Automation|Run|ally-leave
 call|HamAutoExploreWork.Automation|Run|fog|off
 # Away from home: a legendary item that exploring does not pick up stops it once, beside the item.
 call|HamAutoExploreWork.Automation|Run|away|1
+call|HamAutoExploreWork.Automation|Run|config|Explore.ReviewBeforeDescent|true
+call|HamAutoExploreWork.Automation|Run|config|Explore.StopAtRareItem|true
+call|HamAutoExploreWork.Automation|Run|expect-passed|0
 call|HamAutoExploreWork.Automation|Run|config|Explore.PickUp|false
 call|HamAutoExploreWork.Automation|Run|drop|3|2|casino_coin|1|rare
+call|HamAutoExploreWork.Automation|Run|expect-passed|0
 call|HamAutoExploreWork.Automation|Run|explore
 wait|200
 call|HamAutoExploreWork.Automation|Run|expect|last=희귀한 아이템을 발견했다
+call|HamAutoExploreWork.Automation|Run|expect-passed|1
+call|HamAutoExploreWork.Automation|Run|review-passed
+wait|15
+call|HamAutoExploreWork.Automation|Run|expect-ui|top=Dialog
+shot|04b-left-behind
+close-layer
+wait|15
+call|HamAutoExploreWork.Automation|Run|expect|idle
 call|HamAutoExploreWork.Automation|Run|summary
 call|HamAutoExploreWork.Automation|Run|explore
 wait|80
 call|HamAutoExploreWork.Automation|Run|expect|last=더 탐험할 곳이 없다
+call|HamAutoExploreWork.Automation|Run|expect-passed|1
 call|HamAutoExploreWork.Automation|Run|config|Explore.PickUp|true
+call|HamAutoExploreWork.Automation|Run|explore
+until|HamAutoExploreWork.Automation|Run|state|idle|600
+call|HamAutoExploreWork.Automation|Run|expect-passed|0
 # A lock beyond the character's skill does the same when the player asked for it.
 call|HamAutoExploreWork.Automation|Run|config|Explore.StopAtHardLock|true
 call|HamAutoExploreWork.Automation|Run|chest|-3|-3|figure3|999
@@ -187,6 +203,9 @@ wait|40
 call|HamAutoExploreWork.Automation|Run|state
 wait|400
 call|HamAutoExploreWork.Automation|Run|expect|last=더 탐험할 곳이 없다
+call|HamAutoExploreWork.Automation|Run|expect-passed|1
+call|HamAutoExploreWork.Automation|Run|config|Explore.ReviewBeforeDescent|false
+call|HamAutoExploreWork.Automation|Run|expect-passed|0
 call|HamAutoExploreWork.Automation|Run|config|Explore.StopAtHardLock|false
 call|HamAutoExploreWork.Automation|Run|away|0
 # The ignore list: an item put on it from its menu in the bag stays on the floor, and is picked up again when taken off.

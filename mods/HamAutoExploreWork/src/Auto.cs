@@ -42,6 +42,7 @@ namespace HamAutoExploreWork {
         }
 
         internal static void Tick() {
+            ExploreJob.ForgetOtherFloors();
             if (!ReferenceEquals(EClass.game, lastWorld)) {
                 lastWorld = EClass.game;
                 Repeat.ResetToggle();

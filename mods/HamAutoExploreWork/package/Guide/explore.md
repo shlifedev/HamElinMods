@@ -20,3 +20,10 @@ Pauses once before a strong enemy, a rare item left behind, or a shrine requirin
 ## Stairs
 
 <kbd>,</kbd> goes to the stairs down and <kbd>.</kbd> goes to the stairs up. Turn on **Go down when the floor is explored** in settings to descend automatically when finished.
+
+### Things left behind
+
+Turn on **Review things left behind before descending** to see the location, distance and reason for each stop before automatic descent.
+The list covers rare items, choice shrines and hard locks still there.
+Choose **Walk back here** to stop beside one or **Leave everything and descend** to continue.
+The stair keys skip the review.

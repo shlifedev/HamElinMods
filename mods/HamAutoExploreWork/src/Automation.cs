@@ -688,6 +688,16 @@ namespace HamAutoExploreWork {
                     return count.ToString() == p[2] ? "ok " + count : "ERROR living " + p[1] + " " + count + ", expected " + p[2];
                 }
                 case "explore": Explore.Toggle(); return State();
+                // Inspect the real list and dialog without needing working stairs on a base map.
+                case "expect-passed": {
+                    int count = new ExploreJob().StopsLeft();
+                    return count.ToString() == p[1] ? "ok " + count : "ERROR stops left " + count + ", expected " + p[1];
+                }
+                case "review-passed": {
+                    if (Auto.Active != null) return "ERROR stop exploring first";
+                    var review = new ExploreJob { World = EClass.game, ZoneUid = EClass._zone.uid };
+                    return review.Review(0) ? "review open" : "ERROR no stops left";
+                }
                 case "explore-mode": Explore.CycleMode(); return "gather=" + Plugin.Instance.ExploreGather.Value + " mine=" + Plugin.Instance.ExploreMine.Value;
                 case "pickup": Explore.TogglePickUp(); return "pickup=" + Plugin.Instance.ExplorePickUp.Value;
                 case "stairs": Explore.WalkToStairs(p.Length < 2 || p[1] != "up"); return State();

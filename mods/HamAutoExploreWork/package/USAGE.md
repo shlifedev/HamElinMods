@@ -45,6 +45,27 @@ Some things are yours to decide. Away from home, exploring walks up to them, sto
 - **A shrine that asks for a choice** or calls a fight, which exploring never uses itself.
 - **A lock the character cannot open.** This one is off at first.
 
+### Things left behind
+
+On the **Explore** page, turn on **Go down when the floor is explored** and **Review things left behind before descending**.
+The review is off by default.
+It lists only rare items, choice shrines and hard locks that exploring actually stopped beside on this floor.
+Enable the stops you want under **Stop once when found**.
+
+Before automatic descent, the game shows each name, the reason for the stop, the last coordinates and the distance in tiles.
+
+- **Walk back here** walks to the target and stops beside it so you can decide what to do.
+  Press **L** again to resume exploring.
+- **Next entry** cycles through the list.
+  **Dismiss this entry** removes the displayed stop when there is more than one.
+- **Leave everything and descend** clears the list and resumes exploring.
+  The usual rules for taking the stairs still apply.
+- Cancel to stay here without clearing the list.
+
+The review skips items no longer at the recorded location, used shrines and locks you opened or can now pick.
+Leaving the floor, loading a save or switching off the review clears the list.
+The stair keys always work directly.
+
 ### Items it never picks up
 
 Right-click an item in your bag and choose **Do not pick up while exploring**. Exploring then leaves every item of that kind on the floor. The same entry takes it off the list again, and **Never picked up** in the settings window shows the list. The entry in the item menu can be switched off.
