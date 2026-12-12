@@ -25,3 +25,6 @@
 - **Settings**: toggle access mode (direct transfer or walk and open), grid slot size (`36 / 40 / 44 px`), visual grouping, dump rule, snapshot storage, optional hotkey and special container categories in the shared Ham settings window (accessible directly from the window's header gear button).
 - **In-game guide**: added a five-language guide (English, Korean, Japanese, Simplified Chinese, Traditional Chinese) with recorded clips under **Esc → Ham → Ham Guide**.
 - **Workshop thumbnail**: updated the thumbnail frame and accents to purple with the hamster peering from behind the storage window.
+
+### Guide
+- Guide pages now open correctly when a numbered list starts with full-width digits.

@@ -37,6 +37,7 @@ Player-facing changes to Elin Kit, newest first, in one section per `<major>.<mi
 - Quick value buttons in number rows are hidden rather than cut off in narrow docks.
 
 ### Guide
+- Guide pages now open correctly when a numbered list starts with full-width digits.
 - A short guide in the game shows how to open the kit, spawn, edit and paint, and how your save stays safe, each with a clip. Press **Esc**, open **Ham** and choose **Ham Guide**. It follows the game's language in English, Korean, Japanese and Chinese, and the menu at its top right picks another. With other Ham mods that bring a guide, the window first shows every guide as a card.
 
 ### Settings
