@@ -199,7 +199,7 @@ namespace HamAutoExploreWork {
             var pc = EClass.pc;
             var plugin = Plugin.Instance;
             if (!Carry.Heavy()) dumped = false;
-            else if (!dumped && Carry.CanDump(null)) {
+            else if (!dumped && Carry.CanDump(pc.Tool)) {
                 // At home the character first puts things away with the game's dump command, once.
                 dumped = true;
                 Start(Step.Unload, -1, new TaskDump());
