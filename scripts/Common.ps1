@@ -152,7 +152,7 @@ function Assert-RepoGit {
 # since their last release tag. 'all' selects every mod. Anything else is a comma-separated list of names.
 function Get-ReleasePlan([string]$Selection = 'changed') {
     Assert-RepoGit
-    $names =if ($Selection -in 'changed', 'all') { @(Get-ModNames) } else { @($Selection -split '[,\s]+' | Where-Object { $_ }) }
+    $names = if ($Selection -in 'changed', 'all') { @(Get-ModNames) } else { @($Selection -split '[,\s]+' | Where-Object { $_ } | Select-Object -Unique) }
     foreach ($name in $names) {
         $config = Get-ModConfig $name
         $last = Get-LastRelease $name

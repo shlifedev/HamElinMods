@@ -59,6 +59,7 @@ Each push to `main` triggers **Publish to Steam Workshop**:
 The change note lists the CHANGELOG entries added since the previous release, followed by the short commit SHA; see [Release notes](#release-notes). The workflow preserves the existing Workshop title, tags, description and visibility. A mod that ships `preview.jpg` gets it as the item's thumbnail with every release, so change the thumbnail by rendering `mods/<Mod>/package/preview.jpg` again with `scripts/WorkshopPreview.ps1`; the file must stay under 1 MB. Titles, descriptions in each language and gallery pictures are kept in `mods/<Mod>/steamworks/` and go on the item page by hand; see [Workshop listing](workshop-listing.md). Local builds and pushes to `dev` do not publish.
 
 To publish without a change, for example after a game update, use **Actions → Publish to Steam Workshop → Run workflow → main** and set **mods** to `all` or to a list such as `HamElinKit`. The default, `changed`, retries whatever has not been published yet. A run whose commit is no longer the tip of `main` skips publishing, because the newer run behind it publishes the same changes.
+If a manual list repeats a mod, the planner keeps only its first occurrence.
 
 ### Add a mod
 
