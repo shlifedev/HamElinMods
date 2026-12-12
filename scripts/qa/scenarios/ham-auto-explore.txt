@@ -209,9 +209,17 @@ call|HamAutoExploreWork.Automation|Run|expect-ignored|casino_coin|0
 call|HamAutoExploreWork.Automation|Run|explore
 wait|300
 call|HamAutoExploreWork.Automation|Run|expect-things|0|0|1|1|casino_coin|0
-# Overweight at home: the character puts things away with the game's dump command and goes on.
+# The chest would take the stack in hand. Exploring stops before starting the dump.
+call|HamAutoExploreWork.Automation|Run|config|Safety.DumpWhenOverweight|true
+call|HamAutoExploreWork.Automation|Run|config|Safety.StopWhenOverweight|true
 call|HamAutoExploreWork.Automation|Run|burden|log
-call|HamAutoExploreWork.Automation|Run|dump-chest|-2|2
+call|HamAutoExploreWork.Automation|Run|dump-chest|-2|2|hold
+call|HamAutoExploreWork.Automation|Run|explore
+wait|30
+call|HamAutoExploreWork.Automation|Run|expect|idle last=짐이 너무 무겁다
+call|HamAutoExploreWork.Automation|Run|expect-have|log|1
+# With the hand empty, the same chest takes the burden and exploring goes on.
+call|HamAutoExploreWork.Automation|Run|hold|none
 call|HamAutoExploreWork.Automation|Run|site|4|3
 call|HamAutoExploreWork.Automation|Run|drop|4|3|casino_coin|1
 call|HamAutoExploreWork.Automation|Run|explore
