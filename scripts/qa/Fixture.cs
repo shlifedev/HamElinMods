@@ -81,7 +81,7 @@ public sealed class LabFixture : BaseUnityPlugin {
                 foreach(DictionaryEntry item in catalogs)try{
                     var rows=(IEnumerable)((Delegate)item.Value).DynamicInvoke();
                     Report("INDEX "+item.Key+" "+rows.Cast<object>().Count());
-                }catch(Exception e){Report("INDEX FAILED "+item.Key+" "+e.GetBaseException());}
+                }catch(Exception e){throw new InvalidOperationException("INDEX FAILED "+item.Key,e);}
             }
             var pages=(IList)Field("pages");
             if(pageScan>=pages.Count){Call("Go","content.items");Next();return;}
