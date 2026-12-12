@@ -17,6 +17,7 @@ A page can use what GitHub shows:
 
 - Headings `#` to `######`, paragraphs, `**bold**`, `*italic*`, `~~struck~~`, `` `code` ``, `==highlight==`, and the HTML tags `<b>`, `<i>`, `<u>`, `<s>`, `<sub>`, `<sup>`, `<mark>`, `<kbd>` and `<br>`.
 - Lists with `-`, `*`, `+` or numbers, nested by indentation, and tasks `- [ ]` and `- [x]`.
+  Full-width digits work too, so `１２)` starts a list at 12.
 - Quotes with `>`, GitHub's alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) and the callouts of Obsidian (`> [!info] Title`). A `+` or `-` after the kind makes a callout fold; click its title to open or close it.
 - Code blocks with ```` ``` ```` or `~~~`. A language after the fence, such as `csharp`, `json`, `python` or `diff`, colors the code. The copy button in the corner copies it.
 - Tables with `|` and alignment, and rules with `---`.
