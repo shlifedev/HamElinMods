@@ -12,6 +12,7 @@ Each press of <kbd>Shift</kbd> + <kbd>L</kbd> cycles the mode: exploring only â†
 
 - <kbd>Ctrl</kbd> + <kbd>L</kbd> toggles pickup on and off.
 - Right-click a bag item and select **Do not pick up while exploring** to ignore that kind.
+- At your base or in your tent, auto explore skips putting things away if a container would take the item in your hand.
 
 ## Stop conditions
 
