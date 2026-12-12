@@ -44,7 +44,7 @@ namespace HamAutoExploreWork {
             } catch { return true; }
         }
 
-        static Point Pointer() {
+        internal static Point Pointer() {
             var hit = EClass.scene.mouseTarget;
             if (hit == null || !hit.isValid || hit.pos == null || !EClass._map.bounds.Contains(hit.pos.x, hit.pos.z)) return null;
             return hit.pos;

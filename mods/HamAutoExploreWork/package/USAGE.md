@@ -15,6 +15,7 @@ The mod always shows what it is about to do and what it is doing, in the places 
 | **.** (period) | Walk to the stairs up |
 | **Left Shift** + mine or harvest | Repeat on the same kind of target |
 | **Left Alt** + left-click | Mark an area |
+| **Field summary** (unassigned) | Point at a crop and press the assigned key to check its field |
 | **Esc**, then **Ham** and its first entry | Open the settings window |
 | **Esc**, then **Ham** and **Ham Guide** | Open the guide |
 
@@ -140,6 +141,11 @@ Esc that stops a job does not open the game's menu.
 
 - **Auto-refill watering can.** When the watering can runs dry while watering crops and reachable dry crops remain, the character walks to the nearest reachable water source, refills the can and resumes watering near where it left off. Can be switched off on the **Farming** page in settings.
 - **Growth information.** Point at a plant to see its growth stage, about how many days remain until harvest, and whether it is watered.
+- **Field summary.** Assign a shortcut on the **Keys** page and press it while pointing at a crop.
+  The character reports how many crops are ready, how many need water and how many are likely to ripen tomorrow at the current growth rate.
+  The count covers seen crops within repeat range on the same connected field or paddy, even when repeats can cross fields.
+  Corners do not connect fields.
+  If you disable status messages on the **General** page, the report goes to the message log.
 - **Examine a crop.** The game's examine key on a plant you sowed shows the seed it grew from.
 - **Fruit trees bear again.** A fruit tree on a field stays bare once it is picked. With this mod, fertilizer sets it one stage back so it grows fruit again. This changes a rule of the game and can be switched off.
 

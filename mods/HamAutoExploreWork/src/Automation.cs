@@ -770,6 +770,8 @@ namespace HamAutoExploreWork {
                     string keys = Settings.KeyHelp().Replace("\n", " / ").Replace("\r", "");
                     return keys.Contains(p[1]) ? "ok " + keys : "ERROR expected " + p[1] + " in: " + keys;
                 }
+                // field-summary|dx|dz: request the same field report as the hotkey.
+                case "field-summary": Speech.Report(Farming.FieldSummary(At(p[1], p[2]))); return Said();
                 // growth|dx|dz: the growth text for a tile of the site.
                 case "growth": return Farming.Growth(At(p[1], p[2]).cell) ?? "(none)";
                 case "hooks": return Plugin.HookFailures.Count == 0 ? "ok all hooks applied" : "ERROR failed hooks: " + string.Join(", ", Plugin.HookFailures.ToArray());

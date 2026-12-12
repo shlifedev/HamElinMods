@@ -1,4 +1,7 @@
 {
+ "밭 현황": "État du champ",
+ "밭이나 논의 작물을 가리킨다": "Pointez une plante dans un champ ou une rizière",
+ "밭 {0}칸 이내 · 수확 가능 {1} · 물 필요 {2} · 내일 수확 예상 {3}": "Champ à {0} cases · {1} à récolter · {2} à arroser · {3} prévus demain",
  "물 채우는 중": "remplissage d'eau",
  "물을 채울 곳이 없다": "aucune source d'eau pour remplir",
  "반복: 켬": "Répétition : activée",

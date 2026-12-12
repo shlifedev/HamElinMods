@@ -183,7 +183,7 @@ namespace HamAutoExploreWork {
         }
 
         // Ignore burning tiles so farm irrigation never keeps refilling over a distant fire.
-        static bool NeedsWater(Point p) {
+        internal static bool NeedsWater(Point p) {
             return !p.cell.HasFire && TaskWater.ShouldWater(p);
         }
 

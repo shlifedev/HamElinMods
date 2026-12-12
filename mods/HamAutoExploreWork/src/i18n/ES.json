@@ -1,4 +1,7 @@
 {
+ "밭 현황": "Resumen del campo",
+ "밭이나 논의 작물을 가리킨다": "Señala un cultivo en un campo o arrozal",
+ "밭 {0}칸 이내 · 수확 가능 {1} · 물 필요 {2} · 내일 수확 예상 {3}": "Campo a {0} casillas · {1} listos · {2} por regar · {3} previstos para mañana",
  "물 채우는 중": "rellenando agua",
  "물을 채울 곳이 없다": "no hay fuente de agua para rellenar",
  "반복: 켬": "Repetir: sí",
