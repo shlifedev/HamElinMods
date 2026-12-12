@@ -6,6 +6,7 @@ language|KR
 wait|60
 call|HamGuide.Automation|Run|hooks
 call|HamGuide.Automation|Run|fonts
+call|HamGuide.Automation|Run|lang|game
 call|HamGuide.Automation|Run|open|overview
 wait|40
 call|HamGuide.Automation|Run|state
