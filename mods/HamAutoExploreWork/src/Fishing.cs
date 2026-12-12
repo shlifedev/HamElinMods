@@ -10,7 +10,7 @@ namespace HamAutoExploreWork {
         readonly Point water;
         readonly Thing rod;
         readonly string act;
-        readonly bool guardStamina;             // the stamina line applies: GuardGameActs is on and the fishing started above the line
+        readonly bool guardStamina;
         Phase phase;
         Thing left;                             // a catch that was too heavy to pick up and lies on the floor
         bool fetched;
@@ -21,7 +21,7 @@ namespace HamAutoExploreWork {
             rod = pc.Tool;
             act = fishing.GetText();
             Current = fishing;
-            guardStamina = Plugin.Instance.GuardGameActs.Value && !Safety.LowStamina();
+            guardStamina = Plugin.Instance.GuardGameActs.Value;
         }
 
         // Fishing itself is the player's act. The job is seen and stopped only while it does something else.

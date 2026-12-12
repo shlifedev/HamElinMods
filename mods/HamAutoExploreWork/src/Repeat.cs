@@ -222,12 +222,12 @@ namespace HamAutoExploreWork {
             });
         }
 
-        // An act the game repeats by itself gets a job that watches it, whatever the repeat key
-        // does: fishing its own, the others one that only knows the stamina line. The stamina
-        // line applies to all of them only while GuardGameActs is on, in FishJob too. A player
-        // who starts such an act below the line has decided to, and is left alone.
+        // Leave a manual act alone if it starts below the player's stamina limit.
         static bool Guard(AIAct ai) {
+            if (!WatchJob.Covers(ai)) return false;
             var plugin = Plugin.Instance;
+            bool guardStamina = plugin.GuardGameActs.Value && plugin.StopStaminaPercent.Value > 0;
+            if (guardStamina && Safety.LowStamina()) return true;
             var fishing = ai as AI_Fish;
             if (fishing != null && fishing.pos != null && plugin.FishingContinue.Value) { Auto.Start(new FishJob(fishing)); return true; }
             var watering = ai as TaskWater;
@@ -236,8 +236,7 @@ namespace HamAutoExploreWork {
                 var canThing = can != null ? can.owner as Thing : null;
                 if (canThing != null) { Auto.Start(new WaterJob(watering, canThing, can)); return true; }
             }
-            if (!WatchJob.Covers(ai)) return false;
-            if (plugin.GuardGameActs.Value && plugin.StopStaminaPercent.Value > 0 && !Safety.LowStamina()) Auto.Start(new WatchJob(ai));
+            if (guardStamina) Auto.Start(new WatchJob(ai));
             return true;
         }
     }

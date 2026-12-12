@@ -11,7 +11,7 @@ namespace HamAutoExploreWork {
         readonly Thing can;
         readonly TraitToolWaterCan trait;
         readonly string act;
-        readonly bool guardStamina;             // the stamina line applies: GuardGameActs is on and watering started above the line
+        readonly bool guardStamina;
         readonly Point lastPos;
         readonly HashSet<int> skipSources = new HashSet<int>();
         Phase phase;
@@ -25,7 +25,7 @@ namespace HamAutoExploreWork {
             act = watering.GetText();
             lastPos = watering.dest.Copy();
             Current = watering;
-            guardStamina = Plugin.Instance.GuardGameActs.Value && !Safety.LowStamina();
+            guardStamina = Plugin.Instance.GuardGameActs.Value;
         }
 
         // Watering itself stays the player's act. The job speaks and owns input while stepping in.
