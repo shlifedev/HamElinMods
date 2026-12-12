@@ -26,7 +26,6 @@ namespace HamSmartCrafting {
 
     internal static class Stations {
         internal const string HandKey = "self";
-        const int CandidatesPerKind = 4;
 
         // Stations are used from where the player stands, but only when a walking path leads to them.
         internal static List<Station> Scan() {
@@ -50,11 +49,11 @@ namespace HamSmartCrafting {
                 var station = new Station { Key = group.Key, Thing = things[0], State = StationState.Blocked, Distance = pc.pos.Distance(things[0].pos) };
                 // The nearest one the character can walk to. One that has run out of fuel gives way
                 // to a farther one that has some.
-                foreach (var thing in things.Take(CandidatesPerKind)) {
-                    int steps = Steps(thing);
-                    if (steps < 0) continue;
+                foreach (var thing in things) {
                     bool fuel = HasFuel(thing);
                     if (station.Ready && !fuel) continue;
+                    int steps = Steps(thing);
+                    if (steps < 0) continue;
                     station.Thing = thing; station.State = StationState.Ready; station.Distance = steps;
                     if (fuel) break;
                 }
