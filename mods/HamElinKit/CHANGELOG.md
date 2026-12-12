@@ -35,6 +35,8 @@ Player-facing changes to Elin Kit, newest first, in one section per `<major>.<mi
 - Many action names and result lines showed garbled text in languages other than Korean, such as "Strength and strength." for changing a faction relation.
 - Remove from favorites and the favorites hint showed wrong text in every language other than Korean.
 - Quick value buttons in number rows are hidden rather than cut off in narrow docks.
+- Locking the original save again stops the damage meter and its healing.
+  Restarting the meter on the same character no longer leaves that character invulnerable after measurement ends.
 
 ### Guide
 - A short guide in the game shows how to open the kit, spawn, edit and paint, and how your save stays safe, each with a clip. Press **Esc**, open **Ham** and choose **Ham Guide**. It follows the game's language in English, Korean, Japanese and Chinese, and the menu at its top right picks another. With other Ham mods that bring a guide, the window first shows every guide as a card.
