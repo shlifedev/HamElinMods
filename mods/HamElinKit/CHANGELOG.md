@@ -11,6 +11,7 @@ Player-facing changes to Elin Kit, newest first, in one section per `<major>.<mi
 - Updated the Workshop thumbnail with an emerald double frame, radial highlight, and a pixel-art dev wombat mascot perched on the editor preview card.
 
 ### Fixes
+- Editing or switching scenarios during a run no longer changes the steps being executed or the name in the report.
 - The kit's text was checked again in every language other than Korean and corrected: wrong words, labels that said something else than the button does, and brackets and spaces lost inside sentences.
 - The four mode buttons of the picture comparison follow the game's language. They stayed Korean before.
 - Test copies of saves work again on the game's nightly branch (EA 23.365), where a change to the game's online functions had turned them off.
