@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 namespace HamElinKit {
@@ -12,7 +13,8 @@ namespace HamElinKit {
         Game meterGame;
         long meterTotal;
         int meterHits,meterMax,meterLast,meterStartTurn,meterBase;
-        bool meterAddedShield,meterDummy;
+        ConInvulnerable meterShield;
+        bool meterDummy;
 
         void RegisterCheatMeter() {
             const string page=CheatCombatPage;
@@ -59,7 +61,6 @@ namespace HamElinKit {
         void StartMeter(Chara c,bool dummy) {
             if(meterTarget!=null&&meterTarget!=c)StopMeter();
             meterTarget=c;meterGame=EClass.game;meterDummy=dummy;
-            meterAddedShield=!c.HasCondition<ConInvulnerable>();
             c.hp=meterBase=c.MaxHP;
             ClearMeter();
         }
@@ -67,10 +68,14 @@ namespace HamElinKit {
             meterTotal=0;meterHits=meterMax=meterLast=0;
             meterStartTurn=EClass.player.stats.turns;
         }
+        bool MeterCanWrite=>WorldReady&&ReferenceEquals(meterGame,EClass.game)&&!meterGame.isKilling&&
+            (SandboxOriginalAllowed||SandboxGuard.Active(meterGame))&&
+            !meterTarget.isDestroyed&&!meterTarget.isDead&&meterTarget.currentZone==EClass._zone;
         void StopMeter() {
-            var c=meterTarget;
-            meterTarget=null;meterGame=null;
-            if(c!=null&&meterAddedShield&&!c.isDestroyed&&c.HasCondition<ConInvulnerable>())c.RemoveCondition<ConInvulnerable>();
+            var shield=meterShield;
+            bool remove=shield!=null&&MeterCanWrite&&meterTarget.conditions.Any(con=>ReferenceEquals(con,shield));
+            meterTarget=null;meterGame=null;meterShield=null;
+            if(remove)shield.Kill();
         }
         int MeterTurns=>meterTarget==null?0:Mathf.Max(0,EClass.player.stats.turns-meterStartTurn);
         string MeterAverage=>MeterTurns>0?(meterTotal/(double)MeterTurns).ToString("#,0.0"):"-";
@@ -83,12 +88,15 @@ namespace HamElinKit {
         void MeterTick() {
             var c=meterTarget;
             if(c==null)return;
-            if(!WorldReady||!ReferenceEquals(meterGame,EClass.game)||c.isDestroyed||c.isDead||c.currentZone!=EClass._zone) {
-                meterTarget=null;meterGame=null;
+            if(!MeterCanWrite) {
+                StopMeter();
                 Log("피해 측정을 멈췄습니다. 대상이 지도를 떠났거나 사라졌습니다.",1);
                 return;
             }
-            if(!c.HasCondition<ConInvulnerable>())c.AddCondition<ConInvulnerable>(100,true);
+            if(!c.HasCondition<ConInvulnerable>()) {
+                c.AddCondition<ConInvulnerable>(100,true);
+                meterShield=c.conditions.OfType<ConInvulnerable>().FirstOrDefault();
+            }
             // Measure against the HP we refilled to last time. If max HP moved since (level, buff, gear),
             // the lower of the two is the baseline, so the change itself is not counted as damage.
             int max=c.MaxHP,baseline=Mathf.Min(meterBase,max);
