@@ -30,15 +30,14 @@ namespace HamElinKit {
                 var map = EClass._map;
                 var floor = ScFloor(string.IsNullOrWhiteSpace(a[0]) ? "40" : a[0]);
                 int mat = floor.DefaultMaterial.id;
+                int? hour = ScOptionalNumber(a[1], "시각", 23);
                 if (!string.IsNullOrWhiteSpace(a[2])) {
                     if (!Enum.TryParse(a[2].Trim(), true, out Weather.Condition cond) || !Enum.IsDefined(typeof(Weather.Condition), cond) || cond == Weather.Condition.None)
                         throw new ArgumentException("목록에서 날씨를 선택하세요.");
                     EClass.world.weather.SetCondition(cond);
                     EClass.screen?.RefreshWeather();
                 }
-                if (!string.IsNullOrWhiteSpace(a[1])) {
-                    EClass.world.date.hour = WNumber(a[1].Trim(), "시각", 0, 23);
-                }
+                if (hour.HasValue) EClass.world.date.hour = hour.Value;
                 for (int i = map.things.Count - 1; i >= 0; i--) map.things[i].Destroy();
                 for (int i = map.charas.Count - 1; i >= 0; i--) {
                     var ch = map.charas[i];
@@ -65,11 +64,13 @@ namespace HamElinKit {
 
             Cmd("scenarios", "scenario.pc.ready", "플레이어 상태 준비", "체력·마나·스태미나를 최대로 채우고 배고픔과 졸림을 맞춥니다.", true, a => {
                 var pc = EClass.pc;
+                int? hunger = ScOptionalNumber(a[0], "배고픔", pc.hunger.max);
+                int? sleepiness = ScOptionalNumber(a[1], "졸림", pc.sleepiness.max);
                 pc.hp = pc.MaxHP;
                 pc.mana.value = pc.mana.max;
                 pc.stamina.value = pc.stamina.max;
-                if (!string.IsNullOrWhiteSpace(a[0])) pc.hunger.value = WNumber(a[0].Trim(), "배고픔", 0, pc.hunger.max);
-                if (!string.IsNullOrWhiteSpace(a[1])) pc.sleepiness.value = WNumber(a[1].Trim(), "졸림", 0, pc.sleepiness.max);
+                if (hunger.HasValue) pc.hunger.value = hunger.Value;
+                if (sleepiness.HasValue) pc.sleepiness.value = sleepiness.Value;
                 return "플레이어 상태 준비 완료";
             }, new Arg("배고픔", "30"), new Arg("졸림", "0"));
 
@@ -234,6 +235,7 @@ namespace HamElinKit {
             Cmd("scenarios", "scenario.item.ensure", "소지품 보충", "가방에 부족한 수량만 채워 넣고 필요하면 충전량·장착·인챈트 정리를 적용합니다.", true, a => {
                 string spec = (a[0] ?? "").Trim();
                 int minCount = string.IsNullOrWhiteSpace(a[1]) ? 1 : WNumber(a[1].Trim(), "최소 수량", 1, 9999);
+                int? charge = ScOptionalNumber(a[2], "충전", 99999);
                 var opts = ParseOptions(a[3]);
                 var pc = EClass.pc;
                 Thing target;
@@ -261,7 +263,7 @@ namespace HamElinKit {
                     }
                 }
                 if (target != null) {
-                    if (!string.IsNullOrWhiteSpace(a[2])) ScApplyCharge(target, WNumber(a[2].Trim(), "충전", 0, 99999));
+                    if (charge.HasValue) ScApplyCharge(target, charge.Value);
                     if (opts.Contains("hold")) EClass.player.SetCurrentHotItem(new HotItemHeld(target));
                     if (opts.Contains("bait")) EClass.player.eqBait = target;
                 }
@@ -298,6 +300,11 @@ namespace HamElinKit {
             if (p.x + w - 1 > b.maxX || p.z + d - 1 > b.maxZ)
                 throw new InvalidOperationException("사각 범위가 현재 지도 경계를 벗어납니다.");
             return p;
+        }
+
+        static int? ScOptionalNumber(string text, string label, int max) {
+            if (string.IsNullOrWhiteSpace(text)) return null;
+            return WNumber(text.Trim(), label, 0, max);
         }
 
         static bool ScBool(string text, bool fallback) {
