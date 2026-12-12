@@ -2,6 +2,7 @@
 
 - When the watering can runs dry while watering crops, refills at the nearest water source or well and continues.
 - Hover over a crop to see its growth stage, days until harvest and watered state.
+- Assign **Field summary** on the **Keys** page and press the key over a crop to check the connected field or paddy within repeat range for ripe crops, watering needs and tomorrow’s estimated harvest.
 - Examine a crop you planted to see which seed it grew from.
 - Fertilizing a harvested fruit tree lets it bear fruit again. Can be disabled on the **Farming** page in settings.
 
