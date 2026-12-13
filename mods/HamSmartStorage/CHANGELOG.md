@@ -2,6 +2,9 @@
 
 ## 0.1
 
+### Transfers
+- Dropping an item onto a locked or unreachable container no longer sends it to another container.
+
 ### Fixes
 - In **All**, opening a group shows only the stacks in the container you clicked, even when another container has the same items.
 - Reduced the hitch when opening Smart Storage on large bases by deferring snapshot saves off the main thread, computing item names, prices, weights, search blobs and effect lists lazily, and caching container pathfinding across reopens.

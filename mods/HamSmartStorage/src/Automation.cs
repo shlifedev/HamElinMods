@@ -142,6 +142,9 @@ namespace HamSmartStorage {
                 case "drag-start":
                     if (!StorageWindow.Instance) return "ERROR not open";
                     return StorageWindow.Instance.StartDragAt(p.Length > 1 ? int.Parse(p[1]) : 0);
+                case "check-blocked-drop":
+                    if (!StorageWindow.Instance) return "ERROR not open";
+                    return StorageWindow.Instance.CheckBlockedDropForTest();
                 case "drag-cancel":
                     if (!EClass.ui || !EClass.ui.IsDragging) return "ERROR not dragging";
                     EClass.ui.EndDrag(true);
