@@ -187,10 +187,10 @@ namespace HamAutoExploreWork {
             task = null;
             var cell = map.cells[x, z];
             var pc = EClass.pc;
-            bool protect = Plugin.Instance.ProtectOwned.Value;
+            var plugin = Plugin.Instance;
             // With UnseenTargets off a tile the character has not seen is no target, whatever the
             // tool. A wall counts as seen by the rule a repeat uses.
-            if (!Plugin.Instance.UnseenTargets.Value && !(cell.HasBlock ? Targets.Known(map, x, z) : cell.isSeen)) return 0;
+            if (!plugin.UnseenTargets.Value && !(cell.HasBlock ? Targets.Known(map, x, z) : cell.isSeen)) return 0;
             var point = new Point(x, z);
             switch (kind) {
                 case Mode.Plow: {
@@ -207,7 +207,7 @@ namespace HamAutoExploreWork {
                     if (cell.HasBlock) return 0;
                     var dig = new TaskDig { pos = point, mode = TaskDig.Mode.RemoveFloor };
                     if (dig.GetHitResult() != HitResult.Valid) return 0;
-                    if (protect && (cell.isModified || cell.IsFarmField)) return Guarded;
+                    if (plugin.ProtectFloors.Value && (cell.isModified || cell.IsFarmField)) return Guarded;
                     dig.SetTarget(pc);
                     if (dig.IsTooHard || EClass._zone.IsCrime(pc, dig)) return 0;
                     task = dig;
@@ -225,7 +225,8 @@ namespace HamAutoExploreWork {
                     } else {
                         // Anything else covers or replaces what is on the tile. The game only warns
                         // about a plant in the way and then removes it, and a floor replaces a field.
-                        if (protect && (map.TryGetPlant(cell) != null || (cell.IsFarmField && !recipe.IsThing))) return Guarded;
+                        if (plugin.ProtectCrops.Value && map.TryGetPlant(cell) != null) return Guarded;
+                        if (plugin.ProtectFloors.Value && cell.IsFarmField && !recipe.IsThing) return Guarded;
                         if (cell.HasObj) return 0;
                     }
                     // The game's checks for a held item read the owner of the task, which a click sets before it asks.
@@ -238,7 +239,7 @@ namespace HamAutoExploreWork {
             }
             if (cell.HasBlock) {
                 if (!TaskMine.CanMine(point, pc.Tool)) return 0;
-                if (protect && cell.isModified) return Guarded;
+                if (plugin.ProtectWalls.Value && cell.isModified) return Guarded;
                 var mine = new TaskMine { pos = point };
                 mine.SetTarget(pc);
                 if (mine.IsTooHard || EClass._zone.IsCrime(pc, mine)) return 0;
@@ -250,7 +251,7 @@ namespace HamAutoExploreWork {
             if (harvest == null || harvest.mode != BaseTaskHarvest.HarvestType.Obj) return 0;
             // A crop the player sowed counts as a target once it can be harvested, and not before.
             // Only the plant record tells a sown crop from a wild one: digging next to a wild plant also marks its tile as changed.
-            if (protect && map.TryGetPlant(cell) != null && !cell.CanHarvest()) return Guarded;
+            if (plugin.ProtectCrops.Value && map.TryGetPlant(cell) != null && !cell.CanHarvest()) return Guarded;
             harvest.SetTarget(pc);
             if (harvest.IsTooHard || EClass._zone.IsCrime(pc, harvest)) return 0;
             task = harvest;

@@ -24,6 +24,7 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - When another Ham mod you have brings a guide, the window first shows every guide as a card with the mod's picture and its pages, and the menu at the top left switches between them. A guide you have not seen yet is marked **New**.
 
 ### Settings
+- Split **Protect what I made** into three switches for walls, floors and fields, and crops. You can now remove your flooring with a shovel while keeping walls and crops protected. All three default to on and inherit your previous setting when you upgrade.
 - The settings have a window of their own that looks like the game's settings. Press **Esc**, open **Ham** and choose its first entry. The Ham mods you have stand on the left with their pages, and the switches, limits and keys of a page are in the middle.
 - A row that needs another switch is faded while that switch is off, and a button under the window puts a page back to its defaults.
 - Every key can be changed on the **Keys** page. The keys that start something take a combination such as **Shift+L**, and the key dialog has buttons to clear the key and to cancel.
@@ -35,6 +36,8 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - Hold **Left Shift** while you shear or brush an animal, and the character goes round every animal in range: all that can be sheared, or all of your own that want brushing.
 
 ### Explore
+- Added a dedicated **Manage ignore list** popup opened from **Explore → Ignore list** in the settings window or directly from a bag item's context menu (**Do not pick up while exploring (Manage)**, which focuses and scrolls to that item with quick item/category ignore buttons): search and toggle bag items, a collapsible category tree, all game items, and gatherable plants/objects in one two-pane window with live counts, category-coverage indicators, and clear-all confirmation.
+- Category ignore entries now walk the entire parent category chain (so mid-level categories work cleanly alongside root and leaf categories) and use `cat:` / `obj:` prefixes to prevent cross-table ID collisions while remaining compatible with existing config files.
 - Exploring can also stop when mana runs low. The limit is on the **Explore** page of the settings and is off at first.
 - A character with **Mana Body** lives on its mana once health is gone, so the health limit for exploring counts health and mana together, as the game's own rules for a critical wound do. A hit that lands on mana alone now counts as damage too.
 - Exploring stops once for things you will want to decide yourself: a boss or an enemy far above your level, a legendary item it does not pick up, and a shrine that asks for a choice. A lock the character cannot open can stop it too. Each has a switch. Press **L** again to go on.

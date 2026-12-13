@@ -12,7 +12,8 @@ These rules apply to `mods/HamAutoExploreWork/` and add to the repository instru
 | `src/Work.cs` | `LaborJob`: what the jobs that do work share, which is the fight and the return to work, the dump of a heavy bag and the stamina line. `WorkJob`: works through targets one after another, for a repeat and for an area |
 | `src/Animals.cs` | `AnimalJob`: goes round the animals after the player sheared or brushed one with the repeat armed |
 | `src/Fishing.cs` | `FishJob`: watches fishing the player started and steps in to eat, fight and put the catch away. `WatchJob`: the stamina line for the acts the game repeats by itself |
-| `src/Ignore.cs` | The list of what exploring never picks up, and the entry in the menu of an item in the bag that edits it |
+| `src/Ignore.cs` | The list of what exploring never picks up or gathers (`Explore / Ignore`, with `cat:` and `obj:` prefixes and full category-chain matching), and the entry in the menu of an item in the bag that edits it |
+| `src/IgnoreWindow.cs` | The dedicated parchment popup opened from Settings (`Explore → Ignore list`) to search and toggle bag items, category trees, all items and gatherables with virtualized lists and CJK IME-safe search |
 | `src/Repeat.cs` | Watches the act the player starts and turns it into a job: a `WorkJob` or an `AnimalJob` when the repeat is armed, a `FishJob` or a `WatchJob` whatever the key does. `Preview` lists what a repeat would take from the act under the pointer |
 | `src/Targets.cs` | What "the same kind of target" means, and the flood search for the next target |
 | `src/Area.cs` | Marking an area with the pointer, the preview, and the target rules for each held tool or item |

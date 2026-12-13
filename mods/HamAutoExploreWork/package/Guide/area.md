@@ -8,7 +8,7 @@ Works across a chosen rectangle at once. The action depends on the tool or item 
 
 ![Area work|540](clips/area.webm)
 
-Red tiles are things you built or planted and are left untouched.
+Area work skips protected tiles marked in red. **Safety and protection** has separate switches for walls, floors and fields, and crops. To remove your flooring with a shovel, turn off only **Protect my floors and fields**.
 
 | In hand | Action |
 |---|---|

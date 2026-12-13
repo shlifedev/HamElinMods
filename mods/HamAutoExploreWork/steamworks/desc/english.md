@@ -10,7 +10,7 @@ A friendly automation mod for Elin. It explores the map for you and takes over t
 - Picks up items, fights, opens chests, disarms traps, uses shrines, rests and eats along the way
 - Can gather and mine veins as it goes, or walk straight to the stairs
 - Stops once for a boss, a rare item or a shrine that needs your choice, so you decide
-- Right-click an item in your bag to tell it never to pick that kind up
+- Open an item's context menu in your bag (right-click or middle-click) or **Ignore list** in Settings to open the filter popup and manage items, collapsible categories and gatherables
 - Each of these has its own on/off switch
 
 ### Repeat

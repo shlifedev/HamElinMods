@@ -188,7 +188,7 @@ namespace HamAutoExploreWork {
                 if (job.Skip.Contains(x + z * size)) failed++;
                 else if (key.Plot != null && !key.Plot.Contains(x + z * size)) plot++;
                 else if (!SameState(key, cell)) state++;
-                else if (plugin.ProtectOwned.Value && (map.TryGetPlant(cell) != null) != key.Owned) owned++;
+                else if (plugin.ProtectCrops.Value && (map.TryGetPlant(cell) != null) != key.Owned) owned++;
                 else if (!cell.isSeen && !plugin.UnseenTargets.Value) unseen++;
             }
             return "Left in range " + plugin.Range.Value + ": same family " + family + ", other field " + plot + ", other growth state " + state + ", protected " + owned + ", unseen " + unseen + ", failed " + failed;
@@ -262,11 +262,11 @@ namespace HamAutoExploreWork {
         internal static TaskPoint Candidate(TargetKey key, Map map, int x, int z) {
             var cell = map.cells[x, z];
             var pc = EClass.pc;
-            bool protect = Plugin.Instance.ProtectOwned.Value;
+            var plugin = Plugin.Instance;
             TaskPoint task;
             if (key.Kind == JobKind.Mine) {
                 if (cell._block != key.Block || cell._blockMat != key.BlockMat || !Known(map, x, z)) return null;
-                if (protect && cell.isModified != key.Owned) return null;
+                if (plugin.ProtectWalls.Value && cell.isModified != key.Owned) return null;
                 var point = new Point(x, z);
                 if (!TaskMine.CanMine(point, pc.Tool)) return null;
                 task = new TaskMine { pos = point };
@@ -278,7 +278,7 @@ namespace HamAutoExploreWork {
                 System.Type family = key.Family != null && Plugin.Instance.SimilarTargets.Value ? Family(cell) : null;
                 if (!SameObj(key, cell.obj, family)) return null;
                 if (!SameState(key, cell)) return null;
-                if (protect && (map.TryGetPlant(cell) != null) != key.Owned) return null;
+                if (plugin.ProtectCrops.Value && (map.TryGetPlant(cell) != null) != key.Owned) return null;
                 var harvest = TaskHarvest.TryGetAct(pc, new Point(x, z));
                 if (harvest == null || harvest.mode != BaseTaskHarvest.HarvestType.Obj) return null;
                 task = harvest;

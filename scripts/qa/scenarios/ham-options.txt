@@ -48,9 +48,26 @@ call|HamAutoExploreWork.Automation|Run|options|hit
 call|HamAutoExploreWork.Automation|Run|options|reset
 call|HamAutoExploreWork.Automation|Run|expect-config|Repeat.Trigger|Hold
 call|HamAutoExploreWork.Automation|Run|options|select|ham.auto/safety
+call|HamAutoExploreWork.Automation|Run|options|reset
+call|HamAutoExploreWork.Automation|Run|options|expect-row|내가 지은 벽 보호|on
+call|HamAutoExploreWork.Automation|Run|options|expect-row|내가 깐 바닥과 밭 보호|on
+call|HamAutoExploreWork.Automation|Run|options|expect-row|내가 심은 작물 보호|on
+call|HamAutoExploreWork.Automation|Run|options|press|내가 깐 바닥과 밭 보호
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectFloors|false
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectWalls|true
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectCrops|true
 wait|10
 shot|07-safety
 call|HamAutoExploreWork.Automation|Run|options|hit
+call|HamAutoExploreWork.Automation|Run|options|press|내가 지은 벽 보호
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectWalls|false
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectCrops|true
+call|HamAutoExploreWork.Automation|Run|options|press|내가 심은 작물 보호
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectCrops|false
+call|HamAutoExploreWork.Automation|Run|options|reset
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectFloors|true
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectWalls|true
+call|HamAutoExploreWork.Automation|Run|expect-config|Safety.ProtectCrops|true
 # A key row opens the key dialog over the window, and the row shows the key that was pressed.
 call|HamAutoExploreWork.Automation|Run|options|select|ham.auto/keys
 call|HamAutoExploreWork.Automation|Run|options|reset

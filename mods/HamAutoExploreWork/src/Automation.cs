@@ -55,6 +55,10 @@ namespace HamAutoExploreWork {
                 // open[|path], close, state, rows, parts, select|path, fold|modId, press|label, slide|label|value, reset,
                 // reset-ask, expect|text and expect-row|label|value.
                 case "options": return HamShared.HamOptions.Automate(p.Length < 2 ? "state" : step.Substring(step.IndexOf('|') + 1));
+                // ignore-ui|step: the test entry of the explore ignore filter popup (IgnoreWindow.Automate):
+                // open, close, state, expect|text, tab|<bag|cat|item|obj>, search|<query>, toggle|<idOrName>,
+                // toggle-cat-of|<thingId>[|root], toggle-weed, remove|<entry>, clear, clear-ask, hit, ime-test.
+                case "ignore-ui": return IgnoreWindow.Automate(p.Length < 2 ? "state" : step.Substring(step.IndexOf('|') + 1));
                 // options-scroll|position: scroll the page of the open settings window, 1 at the top and 0 at the bottom.
                 case "options-scroll": {
                     var window = GameObject.Find("HamOptionsWindow");
@@ -792,7 +796,9 @@ namespace HamAutoExploreWork {
                     switch (p[1]) {
                         case "range": plugin.Range.Value = int.Parse(p[2]); return "range=" + p[2];
                         case "stamina": plugin.StopStaminaPercent.Value = int.Parse(p[2]); return "stamina=" + p[2];
-                        case "protect": plugin.ProtectOwned.Value = p[2] == "1"; return "protect=" + p[2];
+                        case "protect":
+                            plugin.ProtectWalls.Value = plugin.ProtectFloors.Value = plugin.ProtectCrops.Value = p[2] == "1";
+                            return "protect=" + p[2];
                         case "danger": plugin.StopOnDanger.Value = p[2] == "1"; return "danger=" + p[2];
                     }
                     foreach (var definition in plugin.Config.Keys) {

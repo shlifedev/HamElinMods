@@ -41,7 +41,9 @@ namespace HamAutoExploreWork {
         readonly HashSet<int> skip = new HashSet<int>();     // tiles this job gave up on
         readonly HashSet<int> outOfReach = new HashSet<int>(); // hostiles a fight could not hurt
         readonly Dictionary<int, int> tries = new Dictionary<int, int>();
-        HashSet<string> excluded;                            // ids from the Ignore setting
+        readonly HashSet<string> excludedItems = new HashSet<string>(System.StringComparer.Ordinal);
+        readonly HashSet<string> excludedCategories = new HashSet<string>(System.StringComparer.Ordinal);
+        readonly HashSet<string> excludedObjs = new HashSet<string>(System.StringComparer.Ordinal);
         string excludedText;
 
         internal override string Status() {
@@ -450,7 +452,7 @@ namespace HamAutoExploreWork {
 
         // What one scan looks for, read from the settings and the zone once.
         struct Interest {
-            internal bool Unseen, Items, Containers, Traps, Shrines, Plants, Veins, OwnLand, Protect;
+            internal bool Unseen, Items, Containers, Traps, Shrines, Plants, Veins, OwnLand, ProtectWalls, ProtectCrops;
             internal bool RareItems, ChoiceShrines, HardLocks;   // what exploring stops beside, once
             internal bool OnTiles { get { return Items || Containers || Traps || Shrines || RareItems || ChoiceShrines || HardLocks; } }
         }
@@ -470,7 +472,8 @@ namespace HamAutoExploreWork {
                 Plants = plugin.ExploreGather.Value && work,
                 Veins = plugin.ExploreMine.Value && work,
                 OwnLand = home,
-                Protect = plugin.ProtectOwned.Value,
+                ProtectWalls = plugin.ProtectWalls.Value,
+                ProtectCrops = plugin.ProtectCrops.Value,
                 RareItems = plugin.StopAtRareItem.Value && !home,
                 ChoiceShrines = plugin.StopAtChoiceShrine.Value && !home,
                 HardLocks = plugin.StopAtHardLock.Value && !home
@@ -533,7 +536,7 @@ namespace HamAutoExploreWork {
             if (want.OnTiles && OnTile(cell, ref want, ref found)) return true;
             TaskPoint work = null;
             if (want.Plants && cell.HasObj && !cell.HasBlock) work = WildPlant(map, cell, x, z, ref want);
-            if (work == null && want.Veins && cell.HasBlock) work = Vein(cell, x, z, want.Protect);
+            if (work == null && want.Veins && cell.HasBlock) work = Vein(cell, x, z, want.ProtectWalls);
             if (work == null) return false;
             found.Step = Step.Gather;
             found.Task = work;
@@ -601,8 +604,8 @@ namespace HamAutoExploreWork {
 
         // A plant to gather. On the player's land only wild ones count: nothing sown, nothing on a field.
         TaskPoint WildPlant(Map map, Cell cell, int x, int z, ref Interest want) {
-            if (want.OwnLand && want.Protect && Tended(map, cell)) return null;
-            if (excluded.Count > 0 && cell.sourceObj != null && excluded.Contains(cell.sourceObj.alias)) return null;
+            if (want.OwnLand && want.ProtectCrops && Tended(map, cell)) return null;
+            if (Ignore.MatchesObj(cell.sourceObj, excludedObjs)) return null;
             var harvest = TaskHarvest.TryGetAct(EClass.pc, new Point(x, z));
             if (harvest == null || harvest.mode != BaseTaskHarvest.HarvestType.Obj) return null;
             harvest.SetTarget(EClass.pc);
@@ -664,9 +667,8 @@ namespace HamAutoExploreWork {
         }
 
         bool Excluded(Thing t) {
-            if (excluded.Count == 0) return false;
-            var category = t.category;
-            return excluded.Contains(t.id) || excluded.Contains(category.id) || excluded.Contains(category.GetRoot().id);
+            if (excludedItems.Count > 0 && excludedItems.Contains(t.id)) return true;
+            return Ignore.CoveringCategory(t.category, excludedCategories, true) != null;
         }
 
         // The filter of the game's automatic pickup, as Chara applies it to the items on the tile
@@ -707,9 +709,9 @@ namespace HamAutoExploreWork {
 
         void ReadExcluded() {
             string text = Plugin.Instance.ExploreIgnore.Value ?? "";
-            if (excluded != null && text == excludedText) return;
+            if (excludedText == text) return;
             excludedText = text;
-            excluded = new HashSet<string>(text.Split(',').Select(s => s.Trim()).Where(s => s.Length > 0));
+            Ignore.FillSets(text, excludedItems, excludedCategories, excludedObjs);
         }
     }
 

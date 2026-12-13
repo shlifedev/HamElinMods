@@ -196,7 +196,13 @@ call|HamAutoExploreWork.Automation|Run|bag|1
 wait|30
 call|HamAutoExploreWork.Automation|Run|item-menu|casino_coin
 call|HamAutoExploreWork.Automation|Run|item-menu|casino_coin|탐험 중 줍지 않기
+wait|15
+call|HamAutoExploreWork.Automation|Run|expect-ui|top=IgnoreWindow
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|focus=casino_coin
+call|HamAutoExploreWork.Automation|Run|ignore-ui|toggle|casino_coin
 call|HamAutoExploreWork.Automation|Run|expect-ignored|casino_coin|1
+close-layer
+wait|10
 call|HamAutoExploreWork.Automation|Run|bag|0
 call|HamAutoExploreWork.Automation|Run|site|3|-2
 call|HamAutoExploreWork.Automation|Run|drop|3|-2|casino_coin|2

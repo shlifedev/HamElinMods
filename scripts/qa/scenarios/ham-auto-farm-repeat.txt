@@ -21,6 +21,24 @@ call|HamAutoExploreWork.Automation|Run|farm-arena
 wait|20
 shot|01-farm-arena-overview
 
+# Turning off floor protection still protects sown crops until they ripen.
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectFloors|false
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectCrops|true
+call|HamAutoExploreWork.Automation|Run|hold|axe
+call|HamAutoExploreWork.Automation|Run|area|-11|8|-7|8
+call|HamAutoExploreWork.Automation|Run|expect-area|0|5
+call|HamAutoExploreWork.Automation|Run|area-cancel
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectCrops|false
+call|HamAutoExploreWork.Automation|Run|area|-11|8|-7|8
+call|HamAutoExploreWork.Automation|Run|expect-area|5|0
+call|HamAutoExploreWork.Automation|Run|area-cancel
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectCrops|true
+call|HamAutoExploreWork.Automation|Run|hold|none
+call|HamAutoExploreWork.Automation|Run|area|4|4|6|5
+call|HamAutoExploreWork.Automation|Run|expect-area|6|0
+call|HamAutoExploreWork.Automation|Run|area-cancel
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectFloors|true
+
 # === 1. Watering can auto-refill ===
 # 1a. Refill from pond when charges hit 0 with dry crops left, then finish the remaining row.
 call|HamAutoExploreWork.Automation|Run|farm-station|water-pond

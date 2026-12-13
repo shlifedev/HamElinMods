@@ -48,7 +48,9 @@ Some things are yours to decide. Away from home, exploring walks up to them, sto
 
 ### Items it never picks up
 
-Right-click an item in your bag and choose **Do not pick up while exploring**. Exploring then leaves every item of that kind on the floor. The same entry takes it off the list again, and **Never picked up** in the settings window shows the list. The entry in the item menu can be switched off.
+Open an item's context menu in your bag (right-click or middle-click depending on your key binds) and choose **Do not pick up while exploring (Manage)**. The ignore manager popup opens directly focused on that item with quick buttons to ignore either the item itself or its category, while also scrolling straight to it in the bag list. The entry in the item menu can be switched off.
+
+You can also open the same window by clicking **Manage** beside **Ignore list** on the **Explore** page of the settings window. The popup lets you search and toggle items in your bag, a collapsible tree of item categories (whole branches at once), all items in the game, and gatherable plants/objects, and clear the list whenever you want.
 
 Maps above ground are already known to the character, so there is nothing to uncover there. Exploring still picks up items and does the rest.
 
@@ -74,7 +76,7 @@ A target that fails, for example because a creature stands in the way, is set as
 
 1. Hold the tool or the item to use.
 2. Hold **Left Alt** and left-click the first corner.
-3. Move the pointer. The targets in the rectangle are highlighted, and the cue beside the pointer counts them. What you built or sowed is shown in red and counted as protected.
+3. Move the pointer. The targets in the rectangle are highlighted, and the cue beside the pointer counts them. Protected tiles appear in red and are counted separately.
 4. Left-click to start. Right-click or Esc cancels.
 
 What happens depends on what you hold:
@@ -134,8 +136,13 @@ Esc that stops a job does not open the game's menu.
 
 ## What it leaves alone
 
-- Walls and floors you built, and plants you sowed that are not ripe. An area shows them in red and skips them. A repeat that starts on a natural wall skips walls you built. Start a repeat on a built wall or a sown plant to work on those, or switch **Protect what I made** off.
-- A job never continues with a target that would be a crime.
+- **Protect walls I built** keeps area work and vein mining from breaking your walls. A repeat that starts on a natural wall skips built walls and vice versa.
+- **Protect my floors and fields** keeps a shovel from digging up modified ground and fields, and prevents flooring from replacing fields. Turn off just this switch to remove your flooring while keeping walls and crops protected.
+- **Protect crops I planted** keeps area work from harvesting your crops before they ripen. Repeat harvesting keeps wild and planted crops separate. Exploring skips tended plants on your land.
+
+All three switches are under **Safety and protection** and default to on. When you upgrade, they inherit your previous **Protect what I made** setting.
+
+A job never continues with a target that would be a crime, regardless of these settings.
 
 ## Farming help
 
@@ -168,7 +175,7 @@ The same settings are in `BepInEx/config/ham.elin.auto.cfg`. One of them takes m
 
 | Setting | Meaning |
 |---|---|
-| `Explore` / `Ignore` | The list of what exploring never picks up or gathers, separated by commas. The item menu adds item ids. By hand you can also add item category ids and plant aliases. |
+| `Explore` / `Ignore` | The list of what exploring never picks up or gathers, separated by commas: item ids (`rock`), prefixed category ids (`cat:junk`) and prefixed gatherable aliases (`obj:grass`). Managed from the bag item menu or the **Ignore list** popup in settings; legacy bare category and plant ids also remain supported. |
 
 ## Other mods
 

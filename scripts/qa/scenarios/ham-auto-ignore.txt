@@ -1,0 +1,153 @@
+# Ham Auto Explore & Work: dedicated ignore filter popup (IgnoreWindow) and runtime filtering
+# for individual items, categories (including parent chain) and gatherable plants/objects.
+# Run with: pwsh scripts/qa/UiShots.ps1 -Script scripts/qa/scenarios/ham-auto-ignore.txt -ExtraMod HamAutoExploreWork -OnlyRepoMods -Keep
+load
+wait|90
+zone|
+wait|300
+call|HamAutoExploreWork.Automation|Run|hooks
+call|HamAutoExploreWork.Automation|Run|center
+call|HamAutoExploreWork.Automation|Run|fit
+call|HamAutoExploreWork.Automation|Run|scripted
+call|HamAutoExploreWork.Automation|Run|tidy
+wait|20
+call|HamAutoExploreWork.Automation|Run|config|Explore.Ignore|
+call|HamAutoExploreWork.Automation|Run|config|Explore.PickUp|true
+call|HamAutoExploreWork.Automation|Run|config|Explore.PickUpAtHome|true
+call|HamAutoExploreWork.Automation|Run|config|Explore.Gather|false
+call|HamAutoExploreWork.Automation|Run|config|Explore.MineVeins|false
+# Ensure the character carries casino_coin and crystal_earth to show in the Bag tab.
+call|HamAutoExploreWork.Automation|Run|drop|1|0|casino_coin|2
+call|HamAutoExploreWork.Automation|Run|drop|2|0|crystal_earth|2
+call|HamAutoExploreWork.Automation|Run|explore
+wait|300
+call|HamAutoExploreWork.Automation|Run|expect-have|casino_coin|2
+call|HamAutoExploreWork.Automation|Run|expect-have|crystal_earth|2
+# Open Settings -> Explore, scroll to Items section, and launch IgnoreWindow via its button.
+call|HamAutoExploreWork.Automation|Run|options|open|ham.auto/explore
+wait|20
+call|HamAutoExploreWork.Automation|Run|options-scroll|0.55
+wait|10
+call|HamAutoExploreWork.Automation|Run|options|expect-row|줍지 않는 목록|관리 (0)
+shot|01-settings-explore
+call|HamAutoExploreWork.Automation|Run|options|press|줍지 않는 목록
+wait|20
+call|HamAutoExploreWork.Automation|Run|expect-ui|top=IgnoreWindow
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|tab=Bag
+call|HamAutoExploreWork.Automation|Run|ignore-ui|hit
+call|HamAutoExploreWork.Automation|Run|ignore-ui|ime-test
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|query=[]
+shot|02-popup-bag-empty
+# Bag tab: toggle casino_coin, check right list + hit test.
+call|HamAutoExploreWork.Automation|Run|ignore-ui|toggle|casino_coin
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|active=1
+call|HamAutoExploreWork.Automation|Run|expect-ignored|casino_coin|1
+call|HamAutoExploreWork.Automation|Run|ignore-ui|hit
+shot|03-popup-bag-toggled
+# Category tab: starts folded to root categories, expands to toggle crystal_earth's category,
+# then folds again to verify the "하위 1개 제외" indicator.
+call|HamAutoExploreWork.Automation|Run|ignore-ui|tab|cat
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|expanded=0
+call|HamAutoExploreWork.Automation|Run|ignore-ui|hit
+shot|04a-cats-collapsed
+call|HamAutoExploreWork.Automation|Run|ignore-ui|toggle-cat-of|crystal_earth
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|active=2
+call|HamAutoExploreWork.Automation|Run|ignore-ui|hit
+shot|04b-cats-expanded
+call|HamAutoExploreWork.Automation|Run|ignore-ui|collapse-all
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|expanded=0
+shot|04c-cats-folded-badge
+call|HamAutoExploreWork.Automation|Run|ignore-ui|tab|bag
+wait|10
+shot|05-popup-bag-cat-covered
+# All items tab + search: filter by crystal_earth and verify hit test + results.
+call|HamAutoExploreWork.Automation|Run|ignore-ui|tab|item
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|search|crystal_earth
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|shown=1
+call|HamAutoExploreWork.Automation|Run|ignore-ui|hit
+shot|06-popup-items-search
+call|HamAutoExploreWork.Automation|Run|ignore-ui|search|
+wait|10
+# Gatherables tab: toggle weed (empty-alias SourceObj keyed by id) so gathering skips it.
+call|HamAutoExploreWork.Automation|Run|ignore-ui|tab|obj
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|hit
+call|HamAutoExploreWork.Automation|Run|ignore-ui|toggle-weed
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|active=3
+shot|07-popup-gatherables
+# Close popup -> returns cleanly to HamOptionsWindow with live count "관리 (3)".
+close-layer
+wait|15
+call|HamAutoExploreWork.Automation|Run|expect-ui|top=HamOptionsWindow
+call|HamAutoExploreWork.Automation|Run|options|expect-row|줍지 않는 목록|관리 (3)
+shot|08-settings-count-updated
+close-layer
+wait|15
+# Runtime verification A: item ignore (casino_coin) + category ignore (crystal_earth).
+call|HamAutoExploreWork.Automation|Run|site|3|0
+call|HamAutoExploreWork.Automation|Run|drop|3|0|casino_coin|1
+call|HamAutoExploreWork.Automation|Run|drop|3|1|crystal_earth|1
+call|HamAutoExploreWork.Automation|Run|explore
+wait|180
+call|HamAutoExploreWork.Automation|Run|expect|last=더 탐험할 곳이 없다
+call|HamAutoExploreWork.Automation|Run|expect-things|0|0|1|1|casino_coin|1
+call|HamAutoExploreWork.Automation|Run|expect-things|0|1|1|1|crystal_earth|1
+# Runtime verification B: gatherable ignore (weed) leaves newly placed weeds untouched right beside pc.
+call|HamAutoExploreWork.Automation|Run|config|Explore.Gather|true
+call|HamAutoExploreWork.Automation|Run|hold|none
+call|HamAutoExploreWork.Automation|Run|plants|1|1|2
+call|HamAutoExploreWork.Automation|Run|explore
+wait|80
+call|HamAutoExploreWork.Automation|Run|expect|last=더 탐험할 곳이 없다
+call|HamAutoExploreWork.Automation|Run|expect-plants|2|2
+# Re-open popup, ask clear-all dialog, then clear all and verify explore picks up items and gathers weeds.
+call|HamAutoExploreWork.Automation|Run|options|open|ham.auto/explore
+wait|15
+call|HamAutoExploreWork.Automation|Run|options|press|줍지 않는 목록
+wait|15
+call|HamAutoExploreWork.Automation|Run|ignore-ui|clear-ask
+wait|15
+call|HamAutoExploreWork.Automation|Run|expect-ui|top=Dialog
+shot|09-clear-confirm
+close-layer
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|clear
+wait|10
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|active=0
+close-layer
+wait|10
+call|HamAutoExploreWork.Automation|Run|options|expect-row|줍지 않는 목록|관리 (0)
+close-layer
+wait|15
+# After clearing: first verify items are picked up (Gather off), then weeds right beside pc are gathered (Gather on).
+call|HamAutoExploreWork.Automation|Run|config|Explore.Gather|false
+call|HamAutoExploreWork.Automation|Run|explore
+wait|400
+call|HamAutoExploreWork.Automation|Run|expect|last=더 탐험할 곳이 없다
+call|HamAutoExploreWork.Automation|Run|expect-have|crystal_earth|3
+call|HamAutoExploreWork.Automation|Run|config|Explore.Gather|true
+call|HamAutoExploreWork.Automation|Run|explore
+wait|240
+call|HamAutoExploreWork.Automation|Run|expect|last=더 탐험할 곳이 없다
+call|HamAutoExploreWork.Automation|Run|expect-plants|2|0
+call|HamAutoExploreWork.Automation|Run|config|Explore.Gather|false
+# Bag context menu entry opens IgnoreWindow focused directly on casino_coin with quick item/category buttons.
+call|HamAutoExploreWork.Automation|Run|bag|1
+wait|25
+call|HamAutoExploreWork.Automation|Run|item-menu|casino_coin
+call|HamAutoExploreWork.Automation|Run|item-menu|casino_coin|탐험 중 줍지 않기 (관리)
+wait|20
+call|HamAutoExploreWork.Automation|Run|expect-ui|top=IgnoreWindow
+call|HamAutoExploreWork.Automation|Run|ignore-ui|expect|focus=casino_coin
+call|HamAutoExploreWork.Automation|Run|ignore-ui|hit
+shot|10-popup-focused-from-bag
+close-layer
+wait|10
+call|HamAutoExploreWork.Automation|Run|bag|0

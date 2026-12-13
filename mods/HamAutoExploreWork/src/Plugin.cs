@@ -23,7 +23,8 @@ namespace HamAutoExploreWork {
         internal ConfigEntry<KeyCode> HoldKey, StopKey, AreaKey;
         internal ConfigEntry<KeyboardShortcut> ExploreKey, ExploreModeKey, PickUpKey, StairsDownKey, StairsUpKey;
         internal ConfigEntry<int> Range, SeedReapLimit, StopStaminaPercent, AreaMaxSide, ExploreRestHpPercent, ExploreRestManaPercent, ExploreStopHpPercent, ExploreStopManaPercent;
-        internal ConfigEntry<bool> StopOnDanger, StopWhenOverweight, ProtectOwned, ShowStatus, SimilarTargets, SameFarmField, FightBack, UnseenTargets;
+        internal ConfigEntry<bool> StopOnDanger, StopWhenOverweight, ShowStatus, SimilarTargets, SameFarmField, FightBack, UnseenTargets;
+        internal ConfigEntry<bool> ProtectWalls, ProtectFloors, ProtectCrops;
         internal ConfigEntry<bool> ExplorePickUp, ExploreAtHome, ExploreFight, ExploreChests, ExploreTraps, ExploreShrines, ExploreGather, ExploreMine, ExploreEat, ExploreDescend;
         internal ConfigEntry<bool> GrowthInfo, ExamineCrop, RegrowFruitTrees, WaterRefill;
         internal ConfigEntry<string> ExploreIgnore;
@@ -88,7 +89,13 @@ namespace HamAutoExploreWork {
             FightBack = Config.Bind("Safety", "FightBack", true, "When a hostile creature that is after the party comes into view during repeating or area work, fight it with the game's auto combat and then go on with the work. The work stops instead when health is below Explore / StopHpPercent.");
             StopOnDanger = Config.Bind("Safety", "StopOnDanger", true, "Stop repeating or area work when the character is hurt or a hostile creature that is after the party comes into view. With FightBack on this applies only to damage without an enemy in sight and to an enemy the character cannot reach.");
             StopWhenOverweight = Config.Bind("Safety", "StopWhenOverweight", true, "Stop before the next target when the character is overweight.");
-            ProtectOwned = Config.Bind("Safety", "ProtectOwned", true, "Leave alone what you made: walls and floors you built and plants you sowed that are not ripe. A repeat that starts on one of those works on them.");
+            ProtectWalls = Config.Bind("Safety", "ProtectWalls", true, "Protect walls you built from area work, exploring and repeats started on natural walls.");
+            ProtectFloors = Config.Bind("Safety", "ProtectFloors", true, "Skip modified ground and fields when digging and keep new flooring from replacing fields.");
+            ProtectCrops = Config.Bind("Safety", "ProtectCrops", true, "Protect crops you sowed from premature harvesting and replacement. Keep sown and wild plants separate during repeat harvesting.");
+            // Migrate the old switch once. Resetting the page must always restore all three protections.
+            var oldProtection = Config.Bind("Safety", "ProtectOwned", true);
+            if (!oldProtection.Value) ProtectWalls.Value = ProtectFloors.Value = ProtectCrops.Value = false;
+            Config.Remove(oldProtection.Definition);
             DumpWhenOverweight = Config.Bind("Safety", "DumpWhenOverweight", true, "On your own land or in your tent, an overweight character first puts things away with the game's own dump command, which follows the rules of each container, and then goes on with the job.");
             GuardGameActs = Config.Bind("Safety", "GuardGameActs", true, "The stamina rule also ends the acts the game repeats by itself: fishing, watering, cleaning and playing music.");
             StopForAllies = Config.Bind("Safety", "StopForAllies", true, "Stop the job when a member of the party becomes critically wounded or falls.");
