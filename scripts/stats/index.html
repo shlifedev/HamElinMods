@@ -342,22 +342,25 @@
 
   function renderTiles(from) {
     const box = $('tiles'); box.replaceChildren();
-    const sum = (pick, column) => mods.reduce((s, m) => {
-      const r = pick(window_(m, from)); return r && r[column] != null ? s + r[column] : s;
-    }, 0);
-    const tiles = [
-      { label: 'Subscribers, all mods', column: 'subscribers', hero: true },
-      { label: 'Unique visitors, all mods', column: 'visitors' },
-      { label: 'Favorites, all mods', column: 'favorites' },
-    ];
-    for (const t of tiles) {
-      const now = sum(w => w.last, t.column);
-      const before = sum(w => w.first, t.column);
-      const hasBefore = mods.some(m => { const w = window_(m, from); return w.first && w.first !== w.last; });
-      box.append(el('div', { class: `card tile${t.hero ? ' hero' : ''}` },
-        el('div', { class: 'label', text: t.label }),
-        el('div', { class: 'value', text: nf.format(now) }),
-        hasBefore ? el('div', {}, deltaNode(now - before), el('span', { class: 'sub', text: ` in ${range.id === 'all' ? 'total' : 'the last ' + range.label}` })) : null));
+    const windows = mods.map(mod => window_(mod, from));
+    const period = range.id === 'all' ? 'in total' : 'in the last ' + range.label;
+    for (const { column, title } of CHARTS) {
+      let total = 0, change = 0, seen = 0, compared = 0;
+      for (const { first, last } of windows) {
+        if (last[column] == null) continue;
+        total += last[column];
+        seen++;
+        const d = delta(last, first, column);
+        if (d == null) continue;
+        change += d;
+        compared++;
+      }
+      const scope = seen === mods.length ? 'all mods' : `${seen}/${mods.length} mods`;
+      const coverage = compared === mods.length ? '' : ` · ${compared}/${mods.length} mods`;
+      box.append(el('div', { class: `card tile${column === 'subscribers' ? ' hero' : ''}` },
+        el('div', { class: 'label', text: `${title}, ${scope}` }),
+        el('div', { class: 'value', text: seen ? nf.format(total) : '–' }),
+        compared ? el('div', {}, deltaNode(change), el('span', { class: 'sub', text: ' ' + period + coverage })) : null));
     }
   }
 
