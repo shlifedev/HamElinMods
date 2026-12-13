@@ -312,6 +312,7 @@ Ham Smart Storage steps, each written as `call|HamSmartStorage.Automation|Run|<s
 | `ability`, `icon` | Check that the Smart Storage ability is registered and known, or that it uses its custom blue chest icon. |
 | `open`, `use`, `close`, `state` | Open the window directly or through the ability, close it, or log live state, scope, counts, size, active filters and drag state. |
 | `select\|key`, `select-box\|idx`, `select-snap\|idx`, `star\|idx`, `clear-favorites` | Pick a sidebar node (`all`, `box:<uid>`, `cat:<id>`), pick a container or snapshot by index, toggle a container's favorite star, or clear favorites. |
+| `test-chosung` | Check Hangul initials, Japanese kana, Chinese terms and full-width item, container and effect names, including exclusions. |
 | `search\|text`, `popover\|status·effect·sort·close`, `status\|kind`, `toggle-cat\|idx`, `toggle-effect\|idx`, `sort\|kind\|asc·desc`, `clear-filters` | Filter and sort the grid or open/close toolbar popovers. |
 | `group\|on·off`, `expand\|idx`, `expand-first`, `slot-size\|0·1·2`, `resize\|w\|h`, `rename\|text` | Toggle visual grouping, expand a grouped bundle strip, change slot size, resize the window, or rename the selected container. |
 | `drag-start\|idx`, `drag-cancel`, `shift-withdraw\|idx`, `withdraw\|idx\|amt`, `deposit\|idx\|amt`, `dump`, `dump-mode\|0·1`, `access\|direct·walk` | Test native drag, Shift/direct withdraw and deposit, bulk dump, dump rule mode, or access mode. |
