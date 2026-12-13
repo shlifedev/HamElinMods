@@ -2,10 +2,9 @@
 
 ## 0.1
 
-### Transfers
-- Dropping an item onto a locked or unreachable container no longer sends it to another container.
-
 ### Fixes
+- Dropping an item onto a locked or unreachable container no longer sends it to another container.
+- Search now matches full-width letters and digits in stored names and effects even when you type half-width characters.
 - In **All**, opening a group shows only the stacks in the container you clicked, even when another container has the same items.
 - Reduced the hitch when opening Smart Storage on large bases by deferring snapshot saves off the main thread, computing item names, prices, weights, search blobs and effect lists lazily, and caching container pathfinding across reopens.
 - Fixed Unity `InputField` throwing `ArgumentOutOfRangeException` (`startIndex cannot be larger than length of string`) when Korean, Japanese, or Chinese IME composes or commits over selected text (such as after clicking a non-empty search box), and fixed mid-string CJK caret drift.
@@ -16,7 +15,6 @@
 - A magic fridge that is switched off no longer takes items, as in the game's own window.
 
 ### Features
-- Search now matches full-width letters and digits in stored names and effects even when you type half-width characters.
 - **Korean chosung search and clear-on-close option**: search (including the Effect filter search) now matches Korean Hangul initial consonants (chosung) and mixed queries in real time during IME composition, and **General** settings adds **Clear search when closing**.
 - **Read-only containers**: the settings have a new **World balance** group with **Use containers read-only**. With it on, the window only shows where items are: clicking an item walks your character to its container, opens it and marks the item's slot with the game's guide frame (a magic chest turns to the right page). It replaces the access mode setting, and **Walk to container and open** carries over as switched on.
 - **Walk from the container list**: hovering a container in the list on the left shows **Walk** next to the gear, which walks your character to that container.
