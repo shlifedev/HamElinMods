@@ -1,4 +1,12 @@
 {
+ "클릭·휠로 단계 변경 (1~4)": "Cliquer ou molette pour changer (1-4)",
+ "갈증의 항아리 수심 선택 표시": "Afficher le sélecteur de profondeur du pot sans fond",
+ "갈증의 항아리를 들면 핫바 위에 1~4단계 수심 상한을 고르는 막대를 띄운다": "Affiche une barre de limite de profondeur 1-4 au-dessus de la barre rapide en tenant un pot sans fond",
+ "갈증의 항아리 최대 수심": "Profondeur max. (Pot sans fond)",
+ "{0}단계 - {1}": "Niveau {0} - {1}",
+ "이 수심에 닿으면 물 붓기를 멈춘다": "Arrête de verser une fois cette profondeur atteinte",
+ "기본 동작 (깊은 물까지 붓는다)": "Comportement par défaut (verse jusqu'à l'eau profonde)",
+ "항아리에 물이 없다": "Le pot n'a plus d'eau",
  "모두 접기": "Tout replier",
  "모두 펼치기": "Tout déplier",
  "아이템 제외": "Ignorer l'objet",

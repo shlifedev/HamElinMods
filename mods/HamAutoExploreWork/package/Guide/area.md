@@ -14,6 +14,7 @@ Area work skips protected tiles marked in red. **Safety and protection** has sep
 |---|---|
 | ![Hoe](icon:hoe) Hoe | Plow |
 | ![Shovel](icon:shovel) Shovel | Dig |
+| ![Bottomless Pot](icon:waterPot) Bottomless Pot | Pour water up to the selected depth |
 | ![Seed](icon:seed) Seeds | Sow on plowed tiles |
 | ![Fertilizer](icon:fertilizer) Fertilizer | Fertilize growing crops |
 | Floor, block, furniture | Place on each tile |

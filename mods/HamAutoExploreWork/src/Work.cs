@@ -222,6 +222,10 @@ namespace HamAutoExploreWork {
                 bool used = Tool != null && (Tool.isDestroyed || Tool.Num <= 0 || Tool.GetRootCard() != pc);
                 if (!used || !Refill()) { Auto.Stop(used ? "손에 든 것을 다 썼다" : "도구가 바뀌었다"); return; }
             }
+            if (Tool != null && Tool.trait is TraitToolWaterPot && Tool.c_charges <= 0) {
+                Auto.Stop("항아리에 물이 없다");
+                return;
+            }
             if (Tired() || TooHeavy(Tool)) return;
             TaskPoint task = null;
             for (int probes = 0; probes < ProbesPerFrame; probes++) {

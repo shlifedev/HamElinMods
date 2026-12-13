@@ -128,6 +128,67 @@ namespace HamAutoExploreWork {
                     site = new Point(arena.x + int.Parse(p[1]), arena.z + int.Parse(p[2]));
                     return "site " + site;
                 }
+                // waterpot|sub|...: test and setup helper for the Bottomless Pot depth limit bar.
+                //   give|charges   : give and hold a filled Bottomless Pot with this many charges
+                //   soil|dx|dz|w|d : clear a bare soil patch at site+(dx,dz) (or pc.pos if site is null)
+                //   set|level      : select depth limit 1..4
+                //   hover|level    : force the hover tooltip immediately at level 1..4
+                //   pour|dx|dz     : start a vanilla TaskPourWater at site+(dx,dz)
+                //   depth|dx|dz    : report water depth stage (0..4) at site+(dx,dz)
+                //   status         : report bar visibility, limit, tooltip state
+                case "waterpot": {
+                    string sub = p.Length > 1 ? p[1] : "status";
+                    if (sub == "give") {
+                        int charges = p.Length > 2 ? int.Parse(p[2]) : 20;
+                        var pot = EnsureTool("trait:ToolWaterPot");
+                        if (pot == null) return "ERROR no bottomless pot in game data";
+                        pot.elements.SetBase(770, 0);
+                        pot.Dye(MATERIAL.sourceWaterSea);
+                        pot.SetCharge(charges);
+                        EClass.player.SetCurrentHotItem(new HotItemHeld(pot));
+                        return "pot charges=" + pot.c_charges + "/" + ((TraitToolWaterPot)pot.trait).MaxCharge;
+                    }
+                    if (sub == "soil") {
+                        if (site == null) site = pc.pos.Copy();
+                        int x0 = site.x + int.Parse(p[2]), z0 = site.z + int.Parse(p[3]), w = int.Parse(p[4]), d = int.Parse(p[5]);
+                        var dirt = EClass.sources.floors.alias["floor_raw3"];
+                        for (int x = 0; x < w; x++) for (int z = 0; z < d; z++) {
+                            int cx = x0 + x, cz = z0 + z;
+                            if (!map.bounds.Contains(cx, cz)) continue;
+                            if (map.cells[cx, cz].HasBlock) map.SetBlock(cx, cz);
+                            if (map.cells[cx, cz].HasObj) map.SetObj(cx, cz, 0);
+                            map.SetFloor(cx, cz, dirt.DefaultMaterial.id, dirt.id);
+                            map.cells[cx, cz].isClearSnow = true;
+                            map.cells[cx, cz].isModified = false;
+                            map.cells[cx, cz].isSeen = true;
+                        }
+                        map.RefreshAllTiles();
+                        return "soil " + w + "x" + d + " at " + x0 + "," + z0;
+                    }
+                    if (sub == "set") {
+                        WaterPot.SetDepth(int.Parse(p[2]));
+                        return "limit=" + WaterPot.Limit;
+                    }
+                    if (sub == "hover") {
+                        bool shown = WaterPot.ShowTipNow(int.Parse(p[2]));
+                        return shown ? "tip=" + WaterPot.TipText.Replace("\n", " / ") : "ERROR tip not shown";
+                    }
+                    if (sub == "pour") {
+                        if (site == null) site = pc.pos.Copy();
+                        var pot = pc.Tool != null ? pc.Tool.trait as TraitToolWaterPot : null;
+                        if (pot == null) return "ERROR not holding a bottomless pot";
+                        var target = At(p[2], p[3]);
+                        var task = new TaskPourWater { pos = target.Copy(), pot = pot };
+                        pc.SetAIImmediate(task);
+                        return task.IsRunning ? "pouring at " + target : "ERROR refused to pour at " + target;
+                    }
+                    if (sub == "depth") {
+                        if (site == null) site = pc.pos.Copy();
+                        var target = At(p[2], p[3]);
+                        return "depth=" + WaterPot.DepthOf(target.cell) + " floor=" + target.cell.sourceSurface.alias;
+                    }
+                    return "bar=" + WaterPot.BarVisible + " limit=" + WaterPot.Limit + " tip=" + WaterPot.TipVisible;
+                }
                 // water-start|dx|dz|charges: hold a plain watering can with this charge count and start TaskWater at site+(dx,dz).
                 case "water-start": {
                     var can = EnsureWaterCan(int.Parse(p[3]));

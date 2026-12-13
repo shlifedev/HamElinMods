@@ -6,7 +6,7 @@ namespace HamAutoExploreWork {
     // again. Every target in the rectangle is shown before anything happens, and what the player
     // made is shown as protected. The work is then one WorkJob over those tiles.
     internal static class Area {
-        enum Mode { Work, Plow, Dig, Build }
+        enum Mode { Work, Plow, Dig, Build, PourWater }
 
         internal const int Target = 1, Guarded = 2;
         internal static bool Selecting;
@@ -22,6 +22,10 @@ namespace HamAutoExploreWork {
         internal static void Cancel() {
             Selecting = false;
             marks.Clear();
+        }
+
+        internal static void RefreshIfSelecting() {
+            if (Selecting) Refresh();
         }
 
         static bool Usable() {
@@ -147,13 +151,18 @@ namespace HamAutoExploreWork {
             var used = mode;
             bool fields = sowFields;
             Cancel();
-            if (targets == 0) { Indicator.Flash(AutoText.T("영역 안에 대상이 없다"), Speech.Tone.Warn); return "nothing to do"; }
+            if (targets == 0) {
+                var emptyPot = used == Mode.PourWater && EClass.pc.Tool != null && EClass.pc.Tool.trait is TraitToolWaterPot && EClass.pc.Tool.c_charges <= 0;
+                Indicator.Flash(AutoText.T(emptyPot ? "항아리에 물이 없다" : "영역 안에 대상이 없다"), Speech.Tone.Warn);
+                return "nothing to do";
+            }
             var pc = EClass.pc;
             var job = new WorkJob {
                 Pick = (map, x, z) => { TaskPoint task; return Check(used, fields, map, x, z, out task) == Target ? task : null; },
                 X0 = x0, Z0 = z0, X1 = x1, Z1 = z1, Tool = pc.Tool, Placing = used == Mode.Build
             };
             if (used == Mode.Build) job.Before = Prepare;
+            if (used == Mode.PourWater) job.Act = new TaskPourWater().GetText();
             Auto.Start(job);
             return "area " + used + " " + x0 + "," + z0 + " - " + x1 + "," + z1 + " targets=" + targets;
         }
@@ -164,6 +173,7 @@ namespace HamAutoExploreWork {
 
         static Mode ModeFor(Thing held) {
             if (held == null) return Mode.Work;
+            if (held.trait is TraitToolWaterPot) return Mode.PourWater;
             if (held.HasElement(286)) return Mode.Plow;     // farming: a hoe
             if (held.HasElement(230)) return Mode.Dig;      // digging: a shovel
             if (!held.trait.IsTool && EClass.pc.held == held && HotItemHeld.recipe != null) return Mode.Build;
@@ -234,6 +244,18 @@ namespace HamAutoExploreWork {
                     var result = build.GetHitResult();
                     if (result != HitResult.Valid && result != HitResult.Warning) return 0;
                     task = build;
+                    return Target;
+                }
+                case Mode.PourWater: {
+                    var pot = pc.Tool != null ? pc.Tool.trait as TraitToolWaterPot : null;
+                    if (pot == null || pot.owner.c_charges <= 0) return 0;
+                    if (cell.HasBlock || cell.HasObj || point.HasBridge) return 0;
+                    if (plugin.ProtectFloors.Value && cell.IsFarmField) return Guarded;
+                    if (plugin.ProtectCrops.Value && map.TryGetPlant(cell) != null) return Guarded;
+                    var pour = new TaskPourWater { pos = point, pot = pot, owner = pc };
+                    if (pour.GetHitResult() != HitResult.Valid) return 0;
+                    if (EClass._zone.IsCrime(pc, pour)) return 0;
+                    task = pour;
                     return Target;
                 }
             }

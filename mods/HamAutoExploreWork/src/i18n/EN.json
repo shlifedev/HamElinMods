@@ -1,4 +1,12 @@
 {
+ "클릭·휠로 단계 변경 (1~4)": "Click or scroll to change stage (1-4)",
+ "갈증의 항아리 수심 선택 표시": "Show Bottomless Pot depth selector",
+ "갈증의 항아리를 들면 핫바 위에 1~4단계 수심 상한을 고르는 막대를 띄운다": "Shows a 1-4 depth limit bar above the hotbar while holding a Bottomless Pot",
+ "갈증의 항아리 최대 수심": "Bottomless Pot max depth",
+ "{0}단계 - {1}": "Stage {0} - {1}",
+ "이 수심에 닿으면 물 붓기를 멈춘다": "Stops pouring once the tile reaches this depth",
+ "기본 동작 (깊은 물까지 붓는다)": "Default behavior (pours until deep water)",
+ "항아리에 물이 없다": "The pot has no water",
  "모두 접기": "Collapse all",
  "모두 펼치기": "Expand all",
  "아이템 제외": "Ignore item",

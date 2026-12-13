@@ -85,6 +85,7 @@ What happens depends on what you hold:
 |---|---|
 | Hoe | Plows every soil tile of the area |
 | Shovel | Digs up the floor of every tile |
+| Bottomless Pot | Pours water across soil and shallower water tiles up to the chosen 1–4 depth limit, skipping protected fields and crops |
 | Seeds | Sows one seed on every plowed tile that is free. An area without a plowed tile is sown on soil and on water instead, for trees and water crops |
 | Fertilizer | Puts one on every tile where something grows that has no fertilizer yet |
 | Floor, block or another item you place | Places one on every tile where the game allows it |
@@ -147,6 +148,7 @@ A job never continues with a target that would be a crime, regardless of these s
 ## Farming help
 
 - **Auto-refill watering can.** When the watering can runs dry while watering crops and reachable dry crops remain, the character walks to the nearest reachable water source, refills the can and resumes watering near where it left off. Can be switched off on the **Farming** page in settings.
+- **Bottomless Pot depth selector.** While holding a Bottomless Pot, a compact 1-slot toggle button appears beside the hotbar. Left-click, right-click or scroll the wheel to pick a maximum pouring depth from 1 (very shallow water) to 4 (deep water, default), and hover for 0.66 seconds to see the depth tooltip. Pouring stops at that depth for both manual clicks and area work. Can be switched off on the **Farming** page in settings.
 - **Growth information.** Point at a plant to see its growth stage, about how many days remain until harvest, and whether it is watered.
 - **Examine a crop.** The game's examine key on a plant you sowed shows the seed it grew from.
 - **Fruit trees bear again.** A fruit tree on a field stays bare once it is picked. With this mod, fertilizer sets it one stage back so it grows fruit again. This changes a rule of the game and can be switched off.

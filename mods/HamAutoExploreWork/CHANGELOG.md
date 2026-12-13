@@ -64,6 +64,7 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - A target that fails is tried once more before the job ends.
 
 ### Areas
+- Area work now supports the Bottomless Pot: mark a rectangle while holding one to pour water across eligible tiles up to the selected depth limit, skipping protected fields and crops and stopping cleanly if the pot runs dry.
 - When the seeds, tiles or fertilizer in hand run out, the character takes the next stack of the same kind from the bag and goes on. Stacks marked as important stay.
 - Seeds in an area without a plowed tile are sown on soil and on water, so trees and water crops can be sown by area.
 - Fertilizer goes only on tiles where something grows that has none yet.
@@ -72,6 +73,7 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - The targets are highlighted before anything starts, and what you built or sowed is shown as protected.
 
 ### Farming
+- Added a compact 1-slot depth selector beside the hotbar while holding a Bottomless Pot (**Show Bottomless Pot depth selector**): click or scroll the wheel to pick a pouring depth cap from 1 (very shallow water) to 4 (deep water, default), with a native tooltip on hover (0.66s). Pouring stops as soon as a tile reaches the chosen depth in both manual and area work.
 - When the watering can runs dry while watering crops with reachable dry crops still left, the character walks to the nearest reachable water source, refills it and continues watering (**Refill empty watering can and continue**).
 - A plant under the pointer shows its growth stage, the days until harvest and whether it is watered.
 - The examine key on a plant you sowed shows the seed it grew from.

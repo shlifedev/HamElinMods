@@ -1,4 +1,12 @@
 {
+ "클릭·휠로 단계 변경 (1~4)": "Değiştirmek için tıklayın veya kaydırın (1-4)",
+ "갈증의 항아리 수심 선택 표시": "Dipsiz çömlek derinlik seçicisini göster",
+ "갈증의 항아리를 들면 핫바 위에 1~4단계 수심 상한을 고르는 막대를 띄운다": "Dipsiz çömlek tutarken kısayol çubuğunun üstünde 1-4 derinlik sınırı çubuğu gösterir",
+ "갈증의 항아리 최대 수심": "Dipsiz çömlek maks. derinlik",
+ "{0}단계 - {1}": "Aşama {0} - {1}",
+ "이 수심에 닿으면 물 붓기를 멈춘다": "Bu derinliğe ulaşınca su dökmeyi durdurur",
+ "기본 동작 (깊은 물까지 붓는다)": "Varsayılan davranış (derin suya kadar döker)",
+ "항아리에 물이 없다": "Çömlekte su yok",
  "모두 접기": "Tümünü daralt",
  "모두 펼치기": "Tümünü genişlet",
  "아이템 제외": "Eşyayı hariç tut",

@@ -1,4 +1,12 @@
 {
+ "클릭·휠로 단계 변경 (1~4)": "Nhấn hoặc cuộn để đổi mức (1-4)",
+ "갈증의 항아리 수심 선택 표시": "Hiện thanh chọn độ sâu bình không đáy",
+ "갈증의 항아리를 들면 핫바 위에 1~4단계 수심 상한을 고르는 막대를 띄운다": "Hiện thanh giới hạn độ sâu 1-4 phía trên thanh phím tắt khi cầm bình không đáy",
+ "갈증의 항아리 최대 수심": "Độ sâu tối đa (Bình không đáy)",
+ "{0}단계 - {1}": "Mức {0} - {1}",
+ "이 수심에 닿으면 물 붓기를 멈춘다": "Dừng đổ nước khi đạt đến độ sâu này",
+ "기본 동작 (깊은 물까지 붓는다)": "Mặc định (đổ tới khi thành nước sâu)",
+ "항아리에 물이 없다": "Bình đã hết nước",
  "모두 접기": "Thu gọn hết",
  "모두 펼치기": "Mở rộng hết",
  "아이템 제외": "Bỏ qua vật phẩm",

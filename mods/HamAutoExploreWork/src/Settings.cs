@@ -138,6 +138,8 @@ namespace HamAutoExploreWork {
 
             mod.Page("farming", L("농사"))
                 .Toggle(L("물뿌리개가 비면 채우고 이어서 물 주기"), plugin.WaterRefill)
+                .Toggle(L("갈증의 항아리 수심 선택 표시"), plugin.WaterPotDepthBar)
+                .Hint(L("갈증의 항아리를 들면 핫바 위에 1~4단계 수심 상한을 고르는 막대를 띄운다"))
                 .Toggle(L("성장 단계와 수확까지 남은 날 표시"), plugin.GrowthInfo)
                 .Toggle(L("조사 키로 심은 씨앗 보기"), plugin.ExamineCrop)
                 .Toggle(L("비료로 과일나무 다시 열매 맺기"), plugin.RegrowFruitTrees)

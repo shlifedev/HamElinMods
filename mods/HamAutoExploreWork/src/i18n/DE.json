@@ -1,4 +1,12 @@
 {
+ "클릭·휠로 단계 변경 (1~4)": "Klicken oder scrollen zum Wechseln (1–4)",
+ "갈증의 항아리 수심 선택 표시": "Tiefenauswahl für bodenlosen Topf anzeigen",
+ "갈증의 항아리를 들면 핫바 위에 1~4단계 수심 상한을 고르는 막대를 띄운다": "Zeigt beim Halten eines bodenlosen Topfes eine 1–4-Tiefenleiste über der Hotbar",
+ "갈증의 항아리 최대 수심": "Maximale Tiefe (Bodenloser Topf)",
+ "{0}단계 - {1}": "Stufe {0} - {1}",
+ "이 수심에 닿으면 물 붓기를 멈춘다": "Stoppt das Gießen, sobald diese Tiefe erreicht ist",
+ "기본 동작 (깊은 물까지 붓는다)": "Standardverhalten (gießt bis tiefes Wasser)",
+ "항아리에 물이 없다": "Im Topf ist kein Wasser",
  "모두 접기": "Alle zuklappen",
  "모두 펼치기": "Alle aufklappen",
  "아이템 제외": "Item ignorieren",

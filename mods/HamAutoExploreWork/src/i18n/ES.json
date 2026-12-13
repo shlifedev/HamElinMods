@@ -1,4 +1,12 @@
 {
+ "클릭·휠로 단계 변경 (1~4)": "Clic o rueda para cambiar nivel (1-4)",
+ "갈증의 항아리 수심 선택 표시": "Mostrar selector de profundidad de la vasija sin fondo",
+ "갈증의 항아리를 들면 핫바 위에 1~4단계 수심 상한을 고르는 막대를 띄운다": "Muestra una barra de límite de profundidad 1-4 sobre la barra rápida al sostener una vasija sin fondo",
+ "갈증의 항아리 최대 수심": "Profundidad máxima (Vasija sin fondo)",
+ "{0}단계 - {1}": "Nivel {0} - {1}",
+ "이 수심에 닿으면 물 붓기를 멈춘다": "Deja de verter al alcanzar esta profundidad",
+ "기본 동작 (깊은 물까지 붓는다)": "Comportamiento predeterminado (vierte hasta agua profunda)",
+ "항아리에 물이 없다": "La vasija no tiene agua",
  "모두 접기": "Contraer todo",
  "모두 펼치기": "Expandir todo",
  "아이템 제외": "Ignorar objeto",
