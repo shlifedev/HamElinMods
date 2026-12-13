@@ -12,6 +12,7 @@ remember-origin
 do|cheat.field.enter
 wait|100
 assert-flat
+assert-invalid-hour
 wall-brush
 tool|Paint
 act|3|2

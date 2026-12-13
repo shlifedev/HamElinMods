@@ -1,4 +1,6 @@
 gate
+invalid-ready
+invalid-charge
 checkitems
 medalplant
 travel

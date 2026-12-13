@@ -7,7 +7,7 @@ Run QA on Windows with PowerShell 7, the .NET SDK and Steam running. The harness
 | Command | Coverage | When |
 |---|---|---|
 | `scripts/ApiCheck.ps1` | Game references and named integration points in the installed game (2,398 references and 35 named targets in the original baseline) | Every build and after a game update |
-| `scripts/qa/Verify.ps1` | Original-save write blocking, unsaved progress in a clone, spawning, placement, save/reload, character damage, render capture, flooring, terrain height, travel, hidden medals in the active map and in a saved map left behind by travel, checkpoint restore and scenarios | Command or sandbox changes and game updates |
+| `scripts/qa/Verify.ps1` | Original-save write blocking, unsaved progress in a clone, spawning, placement, save/reload, character damage, render capture, flooring, terrain height, travel, hidden medals in the active map and in a saved map left behind by travel, checkpoint restore, scenario replay and unchanged stats and inventory after invalid hunger, sleepiness or charge values | Command or sandbox changes and game updates |
 | `scripts/qa/Verify.ps1 -Suite interface` | Open every page, fail with the catalog ID on enumeration errors, learn a spell and craft a workbench | Page or catalog registration changes |
 | `scripts/qa/UiShots.ps1 -Script <file>` | Screenshots, synthetic clicks and diagnostics | UI changes and game updates |
 
@@ -39,6 +39,7 @@ Files under `scripts/qa/scenarios/` contain one step per line. A pipe separates 
 | `remember-turns`, `assert-turns\|minimum` | Record elapsed player turns and check how many have passed. |
 | `assert-meter\|minimum` | Require at least this much cumulative damage. |
 | `plant-medal` | Put one hidden medal on the player tile so the medal buttons have something to collect. |
+| `assert-invalid-hour` | On the flat test map, check that `scenario.field.clear` rejects hour 24 without changing the time, weather or its duration. |
 | `end-drama\|maxFrames` | Dismiss the tutorial dialog if it appears before the frame limit. |
 | `assert-living\|id\|count`, `assert-origin`, `assert-flat`, `assert-wall\|dx\|dz\|direction` | Check living counts, return coordinates (wait up to 600 frames), the flat map or wall alignment. |
 
@@ -103,7 +104,7 @@ The verbs call the same handlers as the UI. For example, `act` calls `SceneAct` 
 Most window scenarios click fixed positions of the 1600×900 player with the window at its default place. Pass `-SourceSlot` with a save copy whose party is in a town, such as Palmia, because several scenarios need merchants, a request board or travel from a town.
 | `cheat-tree.txt` | Nested cheat pages in the tool tree, a category page with folded command forms, collecting a planted hidden medal, the medal zone list, the terrain height tab and English labels |
 | `docking.txt` | Column bounds, divider dragging, width persistence, split orientation, docking into an empty second column, 100% and 125% scale and bottom map tools |
-| `cheats.txt` | Cheats dock, every tile on the flat map, wall placement/fast drag/erase alignment, hostile versus friendly characters, individual and grouped rule switches and reset, combat logging, karma, fame, feat points, survival stats, ether disease, companion healing/recruitment/death/revival, waiting turns, dummy damage, English and Japanese captures, automatic switch reset after reload, save/reload and return to the entry tile |
+| `cheats.txt` | Cheats dock, every tile on the flat map, invalid hour handling, wall placement/fast drag/erase alignment, hostile versus friendly characters, individual and grouped rule switches and reset, combat logging, karma, fame, feat points, survival stats, ether disease, companion healing/recruitment/death/revival, waiting turns, dummy damage, English and Japanese captures, automatic switch reset after reload, save/reload and return to the entry tile |
 
 `mouse` coordinates depend on window size. The `gesture` steps calculate coordinates from the current dock or map-tool position before sending mouse messages.
 
