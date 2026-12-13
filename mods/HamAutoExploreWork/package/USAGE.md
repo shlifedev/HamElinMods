@@ -35,6 +35,7 @@ Press **L**. The character walks to the nearest place it has not seen and contin
 - **Goes down the stairs** when the floor is explored. This is off at first.
 
 Exploring stops when nothing is left, when health falls below 25%, when mana falls below its limit (off at first), when the character is overweight or starving, when an ally is critically wounded or falls, or when you stop it. A character with **Mana Body** lives on its mana once health is gone, so for it the health limit counts health and mana together. On your own land and in your tent an overweight character first puts things away with the game's dump command, which follows the rules of your containers, and then goes on.
+If a container would take the tool or stack in your hand, the character skips the dump and follows your **Stop when overweight** setting.
 
 ### Things it stops for
 
