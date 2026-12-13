@@ -348,6 +348,18 @@ public sealed class UiFixture : BaseUnityPlugin {
                     }
                     break;
                 }
+                case "assert-invalid-hour": {
+                    var weather=EClass.world.weather;
+                    var condition=weather.CurrentCondition;
+                    var duration=weather.duration;
+                    var hour=EClass.world.date.hour;
+                    var other=condition==Weather.Condition.Fine?Weather.Condition.RainHeavy:Weather.Condition.Fine;
+                    string reply=(string)automate.Invoke(lab,new object[]{"do|scenario.field.clear|40|24|"+other});
+                    if(!reply.StartsWith("FAILED ")||!reply.Contains("시각 값은 "))throw new Exception("Expected invalid hour: "+reply);
+                    if(weather.CurrentCondition!=condition||weather.duration!=duration||EClass.world.date.hour!=hour)
+                        throw new Exception("Rejected scenario.field.clear changed the weather or time");
+                    break;
+                }
                 case "wall-brush": {
                     var wall=EClass.sources.blocks.rows.First(r=>r.id>0 && r.tileType.IsWall);
                     automate.Invoke(lab,new object[]{"asset|block|"+wall.id});

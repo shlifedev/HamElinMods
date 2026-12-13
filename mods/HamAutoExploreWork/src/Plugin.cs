@@ -22,10 +22,11 @@ namespace HamAutoExploreWork {
         internal ConfigEntry<RepeatTrigger> Trigger;
         internal ConfigEntry<KeyCode> HoldKey, StopKey, AreaKey;
         internal ConfigEntry<KeyboardShortcut> ExploreKey, ExploreModeKey, PickUpKey, StairsDownKey, StairsUpKey;
-        internal ConfigEntry<int> Range, SeedReapLimit, StopStaminaPercent, AreaMaxSide, ExploreRestHpPercent, ExploreRestManaPercent, ExploreStopHpPercent, ExploreStopManaPercent;
-        internal ConfigEntry<bool> StopOnDanger, StopWhenOverweight, ProtectOwned, ShowStatus, SimilarTargets, SameFarmField, FightBack, UnseenTargets;
+        internal ConfigEntry<int> Range, SeedReapLimit, StopStaminaPercent, AreaMaxSide, ExploreRestHpPercent, ExploreRestManaPercent, ExploreStopHpPercent, ExploreStopManaPercent, WaterPotDepth;
+        internal ConfigEntry<bool> StopOnDanger, StopWhenOverweight, ShowStatus, SimilarTargets, SameFarmField, FightBack, UnseenTargets;
+        internal ConfigEntry<bool> ProtectWalls, ProtectFloors, ProtectCrops;
         internal ConfigEntry<bool> ExplorePickUp, ExploreAtHome, ExploreFight, ExploreChests, ExploreTraps, ExploreShrines, ExploreGather, ExploreMine, ExploreEat, ExploreDescend;
-        internal ConfigEntry<bool> GrowthInfo, ExamineCrop, RegrowFruitTrees, WaterRefill;
+        internal ConfigEntry<bool> GrowthInfo, ExamineCrop, RegrowFruitTrees, WaterRefill, WaterPotDepthBar;
         internal ConfigEntry<string> ExploreIgnore;
         internal ConfigEntry<bool> DumpWhenOverweight, GuardGameActs, StopForAllies, IgnoreDamageOverTime, NextStack;
         internal ConfigEntry<int> EnemyRange, IgnoreWeakPercent;
@@ -88,7 +89,13 @@ namespace HamAutoExploreWork {
             FightBack = Config.Bind("Safety", "FightBack", true, "When a hostile creature that is after the party comes into view during repeating or area work, fight it with the game's auto combat and then go on with the work. The work stops instead when health is below Explore / StopHpPercent.");
             StopOnDanger = Config.Bind("Safety", "StopOnDanger", true, "Stop repeating or area work when the character is hurt or a hostile creature that is after the party comes into view. With FightBack on this applies only to damage without an enemy in sight and to an enemy the character cannot reach.");
             StopWhenOverweight = Config.Bind("Safety", "StopWhenOverweight", true, "Stop before the next target when the character is overweight.");
-            ProtectOwned = Config.Bind("Safety", "ProtectOwned", true, "Leave alone what you made: walls and floors you built and plants you sowed that are not ripe. A repeat that starts on one of those works on them.");
+            ProtectWalls = Config.Bind("Safety", "ProtectWalls", true, "Protect walls you built from area work, exploring and repeats started on natural walls.");
+            ProtectFloors = Config.Bind("Safety", "ProtectFloors", true, "Skip modified ground and fields when digging and keep new flooring from replacing fields.");
+            ProtectCrops = Config.Bind("Safety", "ProtectCrops", true, "Protect crops you sowed from premature harvesting and replacement. Keep sown and wild plants separate during repeat harvesting.");
+            // Migrate the old switch once. Resetting the page must always restore all three protections.
+            var oldProtection = Config.Bind("Safety", "ProtectOwned", true);
+            if (!oldProtection.Value) ProtectWalls.Value = ProtectFloors.Value = ProtectCrops.Value = false;
+            Config.Remove(oldProtection.Definition);
             DumpWhenOverweight = Config.Bind("Safety", "DumpWhenOverweight", true, "On your own land or in your tent, an overweight character first puts things away with the game's own dump command, which follows the rules of each container, and then goes on with the job.");
             GuardGameActs = Config.Bind("Safety", "GuardGameActs", true, "The stamina rule also ends the acts the game repeats by itself: fishing, watering, cleaning and playing music.");
             StopForAllies = Config.Bind("Safety", "StopForAllies", true, "Stop the job when a member of the party becomes critically wounded or falls.");
@@ -100,6 +107,8 @@ namespace HamAutoExploreWork {
             ExamineCrop = Config.Bind("Farming", "ExamineCrop", true, "The game's examine key on a sown plant shows the seed it grew from.");
             RegrowFruitTrees = Config.Bind("Farming", "FertilizerRegrowsFruit", true, "Fertilizer on a fruit tree that was picked on a field lets it bear fruit again. This changes a rule of the game.");
             WaterRefill = Config.Bind("Farming", "AutoRefillWater", true, "When the watering can runs dry while watering crops, walk to the nearest reachable water source, refill it, and continue watering.");
+            WaterPotDepthBar = Config.Bind("Farming", "WaterPotDepthBar", true, "Show a compact 1-4 water depth limit bar above the hotbar while holding a Bottomless Pot.");
+            WaterPotDepth = Config.Bind("Farming", "WaterPotDepth", WaterPot.MaxDepth, new ConfigDescription("Maximum water depth stage when pouring with a Bottomless Pot (1: very shallow, 2: shallow, 3: water, 4: deep).", new AcceptableValueRange<int>(WaterPot.MinDepth, WaterPot.MaxDepth)));
 
             FishingContinue = Config.Bind("Fishing", "Continue", true, "Fishing the player started goes back to the same water after the character ate, put the catch away or fought. It stops by the stamina rule while Safety / GuardGameActs is on.");
             FishingEat = Config.Bind("Fishing", "Eat", true, "Eat prepared food from the bag when hungry while fishing. Food marked as important is never eaten.");
@@ -123,6 +132,8 @@ namespace HamAutoExploreWork {
             Hook(typeof(AM_Adv), "SetPressedAction", typeof(Area), prefix: "BlockClick");
             Hook(typeof(Chara), "SetAI", typeof(Repeat), prefix: "BeforeSetAI");
             Hook(typeof(TraitFertilizer), "OnSimulateHour", typeof(Farming), prefix: "Regrow");
+            Hook(typeof(TaskPourWater), "CanProgress", typeof(WaterPot), postfix: "LimitCanProgress");
+            Hook(typeof(TaskPourWater), "GetHitResult", typeof(WaterPot), postfix: "LimitHitResult", args: Type.EmptyTypes);
             Hook(typeof(UIContextMenuManager), "Create", typeof(Settings), postfix: "SystemMenu");
             Guard("settings pages", Settings.Register);
             // The guide window: its font hook, and the pages beside the DLL.
@@ -161,6 +172,7 @@ namespace HamAutoExploreWork {
                 HamKeyDialog.Tick();
                 Auto.Tick();
                 Indicator.Tick();
+                WaterPot.Tick();
             } catch (Exception e) {
                 // A broken frame must not leave the character working unattended.
                 faults++;

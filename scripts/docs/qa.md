@@ -7,7 +7,7 @@ Run QA on Windows with PowerShell 7, the .NET SDK and Steam running. The harness
 | Command | Coverage | When |
 |---|---|---|
 | `scripts/ApiCheck.ps1` | Game references and named integration points in the installed game (2,398 references and 35 named targets in the original baseline) | Every build and after a game update |
-| `scripts/qa/Verify.ps1` | Original-save write blocking, unsaved progress in a clone, spawning, placement, save/reload, character damage, render capture, flooring, terrain height, travel, hidden medals in the active map and in a saved map left behind by travel, checkpoint restore and scenarios | Command or sandbox changes and game updates |
+| `scripts/qa/Verify.ps1` | Original-save write blocking, unsaved progress in a clone, spawning, placement, save/reload, character damage, render capture, flooring, terrain height, travel, hidden medals in the active map and in a saved map left behind by travel, checkpoint restore, scenario replay and unchanged stats and inventory after invalid hunger, sleepiness or charge values | Command or sandbox changes and game updates |
 | `scripts/qa/Verify.ps1 -Suite interface` | Open every page, fail with the catalog ID on enumeration errors, learn a spell and craft a workbench | Page or catalog registration changes |
 | `scripts/qa/UiShots.ps1 -Script <file>` | Screenshots, synthetic clicks and diagnostics | UI changes and game updates |
 
@@ -39,6 +39,7 @@ Files under `scripts/qa/scenarios/` contain one step per line. A pipe separates 
 | `remember-turns`, `assert-turns\|minimum` | Record elapsed player turns and check how many have passed. |
 | `assert-meter\|minimum` | Require at least this much cumulative damage. |
 | `plant-medal` | Put one hidden medal on the player tile so the medal buttons have something to collect. |
+| `assert-invalid-hour` | On the flat test map, check that `scenario.field.clear` rejects hour 24 without changing the time, weather or its duration. |
 | `end-drama\|maxFrames` | Dismiss the tutorial dialog if it appears before the frame limit. |
 | `assert-living\|id\|count`, `assert-origin`, `assert-flat`, `assert-wall\|dx\|dz\|direction` | Check living counts, return coordinates (wait up to 600 frames), the flat map or wall alignment. |
 
@@ -103,7 +104,7 @@ The verbs call the same handlers as the UI. For example, `act` calls `SceneAct` 
 Most window scenarios click fixed positions of the 1600×900 player with the window at its default place. Pass `-SourceSlot` with a save copy whose party is in a town, such as Palmia, because several scenarios need merchants, a request board or travel from a town.
 | `cheat-tree.txt` | Nested cheat pages in the tool tree, a category page with folded command forms, collecting a planted hidden medal, the medal zone list, the terrain height tab and English labels |
 | `docking.txt` | Column bounds, divider dragging, width persistence, split orientation, docking into an empty second column, 100% and 125% scale and bottom map tools |
-| `cheats.txt` | Cheats dock, every tile on the flat map, wall placement/fast drag/erase alignment, hostile versus friendly characters, individual and grouped rule switches and reset, combat logging, karma, fame, feat points, survival stats, ether disease, companion healing/recruitment/death/revival, waiting turns, dummy damage, English and Japanese captures, automatic switch reset after reload, save/reload and return to the entry tile |
+| `cheats.txt` | Cheats dock, every tile on the flat map, invalid hour handling, wall placement/fast drag/erase alignment, hostile versus friendly characters, individual and grouped rule switches and reset, combat logging, karma, fame, feat points, survival stats, ether disease, companion healing/recruitment/death/revival, waiting turns, dummy damage, English and Japanese captures, automatic switch reset after reload, save/reload and return to the entry tile |
 
 `mouse` coordinates depend on window size. The `gesture` steps calculate coordinates from the current dock or map-tool position before sending mouse messages.
 
@@ -230,6 +231,8 @@ Ham Auto steps, each written as `call|HamAutoExploreWork.Automation|Run|<step>`:
 | `hold\|thingId\|count`, `hold\|none` | Put a tool or an item in the character's hand, adding it to the bag first if needed, or empty the hand. `hold\|trait:Fertilizer` takes the first item of the game with that trait, for tools whose id is game data. |
 | `stack\|count` | Put one more stack of what the character holds into the bag, apart from the one in hand, for the next-stack rule. |
 | `burden\|thingId`, `dump-chest\|dx\|dz`, `expect-unloaded` | Fill the bag with an item until the character is overweight; install a container whose rule takes that item with the game's dump command, and mark the tool in hand as important so no container of the save's base takes it; fail unless the burden left the bag. |
+| `dump-chest\|dx\|dz\|hold` | Install the same chest and hold the burden without marking it important. Fail unless the chest would accept the held stack. |
+| `expect-held-burden` | Fail unless the character still carries and holds the original stack made by `burden`. |
 | `water\|dx\|dz\|width\|depth`, `fish\|dx\|dz` | Lay a pool and make it the site, or start fishing at a tile of the site with a rod and bait from the game data, as a click on water does. |
 | `food\|count`, `hungry`, `expect-fed`, `stamina\|percent` | Add prepared food the character can eat, make the character hungry, fail while it still is, or set stamina to a share of its maximum. |
 | `animals\|dx\|dz\|count\|charaId\|own`, `shear\|index`, `brush\|index`, `expect-sheared\|count` | Put creatures with grown fur two tiles apart (`own` 1 makes them residents of the base), start shearing or brushing one of them with the repeat armed, or fail unless that many have no fur now. |
@@ -312,9 +315,11 @@ Ham Smart Storage steps, each written as `call|HamSmartStorage.Automation|Run|<s
 | `ability`, `icon` | Check that the Smart Storage ability is registered and known, or that it uses its custom blue chest icon. |
 | `open`, `use`, `close`, `state` | Open the window directly or through the ability, close it, or log live state, scope, counts, size, active filters and drag state. |
 | `select\|key`, `select-box\|idx`, `select-snap\|idx`, `star\|idx`, `clear-favorites` | Pick a sidebar node (`all`, `box:<uid>`, `cat:<id>`), pick a container or snapshot by index, toggle a container's favorite star, or clear favorites. |
+| `test-chosung` | Check Hangul initials, Japanese kana, Chinese terms and full-width item, container and effect names, including exclusions. |
 | `search\|text`, `popover\|status·effect·sort·close`, `status\|kind`, `toggle-cat\|idx`, `toggle-effect\|idx`, `sort\|kind\|asc·desc`, `clear-filters` | Filter and sort the grid or open/close toolbar popovers. |
 | `group\|on·off`, `expand\|idx`, `expand-first`, `slot-size\|0·1·2`, `resize\|w\|h`, `rename\|text` | Toggle visual grouping, expand a grouped bundle strip, change slot size, resize the window, or rename the selected container. |
 | `drag-start\|idx`, `drag-cancel`, `shift-withdraw\|idx`, `withdraw\|idx\|amt`, `deposit\|idx\|amt`, `dump`, `dump-mode\|0·1`, `access\|direct·walk` | Test native drag, Shift/direct withdraw and deposit, bulk dump, dump rule mode, or access mode. |
+| `check-blocked-drop` | After `seed-sample`, start a drag in **All** and simulate locked and unreachable containers in the scan results. Check that hovering identifies the unavailable container and the bag's ingot stack stays intact after single-item and full-stack deposits are rejected. |
 | `box-config\|idx[\|keep[\|submenu[\|x\|y]]]`, `box-config-close` | Open Elin's native container configuration menu (optionally kept open on a submenu at screen position `x,y`) or close it. |
 | `shift-preview\|idx·off`, `drag-pan\|dy`, `check-dist-shift`, `open-settings`, `close-settings` | Test Shift destination highlighting without scrolling, confirm drag never pans the grid, verify strict Shift distribution checks, or open/close the mod's Ham settings page. |
 | `seed-sample`, `zone-name\|text`, `tooltips\|on·off`, `snapshot-save`, `clear-snaps` | Seed sample containers and items in an isolated base copy, set the current zone's display name (for English clip captures on a Korean save), mute stray hover tooltips during unattended clip captures, capture a snapshot, or clear saved snapshots. |

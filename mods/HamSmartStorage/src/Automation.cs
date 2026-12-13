@@ -120,13 +120,19 @@ namespace HamSmartStorage {
                         && StorageData.MatchesSearch(jpSample, "\u708E\u3000\u307D\u30FC\u3057\u3087\u3093")
                         && !StorageData.MatchesSearch(jpSample, "\uFF0D\u307D\u30FC\u3057\u3087\u3093");
                     bool fullWidthAscii = StorageData.MatchesSearch(jpSample, "\uFF29\uFF32\uFF2F\uFF2E");
+                    var stored = new StorageEntry { IsSnapshot = true, Name = "Ｓｗｏｒｄ", ContainerName = "ＡＢＣ１２３" };
+                    bool width = StorageData.MatchesSearch(stored, "sword abc123")
+                        && StorageData.MatchesSearch(stored, "ＡＢＣ１２３")
+                        && !StorageData.MatchesSearch(stored, "sword -ABC123")
+                        && StorageData.MatchesSearch(stored, "sword －ABC124")
+                        && StorageData.ContainsSearchText("ＡＢＣ１２３", "abc123");
                     var cnSample = new StorageEntry { SearchBlob = "\u706B\u7130 \u836F\u6C34 \u85E5\u6C34" };
                     bool cnMatch = StorageData.MatchesSearch(cnSample, "\u706B\u7130\u3000\u836F\u6C34")
                         && StorageData.MatchesSearch(cnSample, "\u85E5\u6C34");
                     bool ascii = StorageData.ContainsSearchText("iron ingot", "ingot");
-                    bool all = pure && mixed && doubleCons && miss && multi && neg && jpKana && fullWidthAscii && cnMatch && ascii;
+                    bool all = pure && mixed && doubleCons && miss && multi && neg && jpKana && fullWidthAscii && width && cnMatch && ascii;
                     string detail = "pure=" + pure + " mixed=" + mixed + " double=" + doubleCons + " miss=" + miss
-                        + " multi=" + multi + " neg=" + neg + " jpKana=" + jpKana + " fw=" + fullWidthAscii + " cn=" + cnMatch + " ascii=" + ascii;
+                        + " multi=" + multi + " neg=" + neg + " jpKana=" + jpKana + " fw=" + fullWidthAscii + " indexWidth=" + width + " cn=" + cnMatch + " ascii=" + ascii;
                     return all ? "ok " + detail : "ERROR " + detail;
                 }
                 case "slot-size":
@@ -136,6 +142,9 @@ namespace HamSmartStorage {
                 case "drag-start":
                     if (!StorageWindow.Instance) return "ERROR not open";
                     return StorageWindow.Instance.StartDragAt(p.Length > 1 ? int.Parse(p[1]) : 0);
+                case "check-blocked-drop":
+                    if (!StorageWindow.Instance) return "ERROR not open";
+                    return StorageWindow.Instance.CheckBlockedDropForTest();
                 case "drag-cancel":
                     if (!EClass.ui || !EClass.ui.IsDragging) return "ERROR not dragging";
                     EClass.ui.EndDrag(true);

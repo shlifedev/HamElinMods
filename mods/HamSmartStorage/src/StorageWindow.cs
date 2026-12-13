@@ -896,7 +896,7 @@ namespace HamSmartStorage {
             if (hoveredDropRow && hoveredDropRow != row && hoveredDropRow != shiftPreviewRow) hoveredDropRow.SetDropHighlight(false);
             hoveredDropBox = box;
             hoveredDropRow = box != null ? row : null;
-            if (hoveredDropRow) hoveredDropRow.SetDropHighlight(true);
+            if (hoveredDropRow) hoveredDropRow.SetDropHighlight(box.Ready);
         }
 
         void SetHoveredSectionBox(StorageBox box) {
@@ -905,6 +905,8 @@ namespace HamSmartStorage {
             RefreshSectionHighlights();
         }
 
+        StorageBox PointedDropBox => hoveredDropBox ?? HitTestSectionBox();
+
         StorageBox HitTestSectionBox() {
             if (!IsSectionedView || !IsPointerInside(mainViewport) || !mainContent || sectionSpans.Count == 0) return null;
             var cam = EClass.ui.canvas.worldCamera;
@@ -912,7 +914,7 @@ namespace HamSmartStorage {
             float y = -local.y;
             for (int i = 0; i < sectionSpans.Count; i++) {
                 var sp = sectionSpans[i];
-                if (y >= sp.TopY - 2f && y <= sp.BottomY + 2f) return sp.Box != null && sp.Box.Ready ? sp.Box : null;
+                if (y >= sp.TopY - 2f && y <= sp.BottomY + 2f) return sp.Box;
             }
             return null;
         }
@@ -1024,7 +1026,11 @@ namespace HamSmartStorage {
 
         bool CanDropIntoBox(Thing thing, StorageBox dest, bool allowImportant, out string reason) {
             reason = "";
-            if (thing == null || thing.isDestroyed || dest == null || !dest.Ready) return false;
+            if (thing == null || thing.isDestroyed || dest == null) return false;
+            if (!dest.Ready) {
+                reason = dest.State == BoxState.Locked ? StorageText.T("잠김") : StorageText.T("길 막힘");
+                return false;
+            }
             if (!StorageTransfer.CanMoveFromBag(thing, true)) {
                 reason = StorageText.T("넣을 수 없다.");
                 return false;
@@ -1071,9 +1077,8 @@ namespace HamSmartStorage {
                 return true;
             }
 
-            var sectionBox = hoveredDropBox == null ? HitTestSectionBox() : null;
-            SetHoveredSectionBox(sectionBox);
-            var target = (hoveredDropBox != null && hoveredDropBox.Ready) ? hoveredDropBox : sectionBox;
+            var target = PointedDropBox;
+            SetHoveredSectionBox(hoveredDropBox == null && target != null && target.Ready ? target : null);
 
             if (target != null) {
                 if (fromStorage && ReferenceEquals(target.Backing, drag.from.container)) {
@@ -1086,7 +1091,7 @@ namespace HamSmartStorage {
                     return true;
                 }
                 if (!execute) { SetDragFeedback(StorageText.T("{0}에 넣기", target.Name), qtyText, true); return true; }
-                bool droppedOnSidebar = hoveredDropBox != null && hoveredDropBox.Ready;
+                bool droppedOnSidebar = hoveredDropBox != null;
                 result = DepositThing(thing, thing.Num, target, fromStorage, true, false, false, droppedOnSidebar);
                 return true;
             }
@@ -1102,14 +1107,13 @@ namespace HamSmartStorage {
                 return true;
             }
 
-            var explicitDest = selectedBox != null && selectedBox.Ready ? selectedBox : null;
-            if (explicitDest != null && !CanDropIntoBox(thing, explicitDest, false, out string boxReason)) {
+            if (selectedBox != null && !CanDropIntoBox(thing, selectedBox, false, out string boxReason)) {
                 SetDragFeedback(boxReason, null, false);
                 return true;
             }
-            string destName = explicitDest != null ? explicitDest.Name : StorageText.T("똑똑한 창고");
+            string destName = selectedBox != null ? selectedBox.Name : StorageText.T("똑똑한 창고");
             if (!execute) { SetDragFeedback(StorageText.T("{0}에 넣기", destName), qtyText, true); return true; }
-            result = DepositThing(thing, thing.Num, explicitDest, false, true, false);
+            result = DepositThing(thing, thing.Num, selectedBox, false, true, false);
             return true;
         }
 
@@ -1121,14 +1125,13 @@ namespace HamSmartStorage {
 
             if (IsPointerInside(windowRect) && InputModuleEX.GetComponentOf<LayerInventory>() == null && InputModuleEX.GetComponentOf<ButtonHotItem>() == null) {
                 if (thing.Num <= 1 || !IsLiveDirect) return true;
-                var target = (hoveredDropBox != null && hoveredDropBox.Ready) ? hoveredDropBox : HitTestSectionBox();
+                var target = PointedDropBox;
                 if (target != null) {
                     if (fromStorage && ReferenceEquals(target.Backing, drag.from.container)) return true;
-                    bool droppedOnSidebar = hoveredDropBox != null && hoveredDropBox.Ready;
+                    bool droppedOnSidebar = hoveredDropBox != null;
                     result = DepositThing(thing, 1, target, fromStorage, true, false, false, droppedOnSidebar);
                 } else if (!fromStorage && CanReceiveDraggedPlayerItem(drag.from.invOwner, thing)) {
-                    var explicitDest = selectedBox != null && selectedBox.Ready ? selectedBox : null;
-                    result = DepositThing(thing, 1, explicitDest, false, true, false, false, true);
+                    result = DepositThing(thing, 1, selectedBox, false, true, false, false, true);
                 }
                 if (result) {
                     usedDragSpecial = true;
@@ -1892,11 +1895,10 @@ namespace HamSmartStorage {
         List<KeyValuePair<EffectGroup, List<EffectOption>>> GroupEffectsForPopover() {
             var byId = new Dictionary<int, EffectOption>(Effects.Count);
             foreach (var e in Effects) byId[e.Id] = e;
-            string q = StorageData.NormalizeSearchQuery(appliedEffectQuery);
             var buckets = new Dictionary<EffectGroup, List<EffectOption>>();
             foreach (int id in effectDisplayOrder) {
                 if (!byId.TryGetValue(id, out var opt)) continue;
-                if (!string.IsNullOrEmpty(q) && !StorageData.ContainsSearchText(opt.Name.ToLowerInvariant(), q)) continue;
+                if (!StorageData.ContainsSearchText(opt.Name, appliedEffectQuery)) continue;
                 if (!buckets.TryGetValue(opt.Group, out var list)) {
                     list = new List<EffectOption>();
                     buckets[opt.Group] = list;
@@ -3163,7 +3165,7 @@ namespace HamSmartStorage {
                     RightColor = !box.Ready ? Ui.Bad : (filtered ? Ui.Accent : (selected ? Ui.TextBody : Ui.TextSubtle)),
                     Star = true,
                     Selected = selected,
-                    DropBox = box.Ready ? box : null,
+                    DropBox = box,
                     ConfigBox = ContainerConfig.CanConfigure(box) ? box : null,
                     WalkBox = box.State != BoxState.Locked ? box : null,
                     OnClick = () => SelectNode(target.Key),
@@ -3289,7 +3291,7 @@ namespace HamSmartStorage {
             bg.raycastTarget = true;
 
             Image dropRim = null;
-            if (spec.DropBox != null) {
+            if (spec.DropBox != null && spec.DropBox.Ready) {
                 dropRim = Ui.Rim(row, "DropRim", Ui.SideDropRim, Ui.Border4);
                 dropRim.enabled = false;
             }
@@ -4042,7 +4044,9 @@ namespace HamSmartStorage {
         }
 
         internal bool DepositThing(Thing thing, int amount, StorageBox overrideTarget = null, bool allowImportant = false, bool allowHotItem = false, bool reloadNow = true, bool requireDistribution = false, bool scrollToBox = true) {
-            var explicitTarget = overrideTarget ?? (selectedBox != null && selectedBox.Ready ? selectedBox : null);
+            // Only a drop without a specific destination may use automatic routing.
+            var explicitTarget = overrideTarget ?? selectedBox;
+            if (explicitTarget != null && !explicitTarget.Ready) return false;
             bool ok = StorageTransfer.Deposit(thing, amount, explicitTarget, Boxes, out string msg, out var destBox, allowImportant, allowHotItem, requireDistribution);
             if (ok) {
                 snapshotDirty = true;
@@ -4178,6 +4182,43 @@ namespace HamSmartStorage {
                 if (child.name == box.Key) return child.GetComponent<RowEvents>();
             }
             return null;
+        }
+
+        internal string CheckBlockedDropForTest() {
+            if (!IsLiveDirect || !IsSectionedView || !EClass.ui.IsDragging) return "ERROR start a drag in All first";
+            var item = StorageTransfer.ListBagItems().Find(t => t.id == "ingot" && t.Num > 1 && !t.c_isImportant);
+            var fallback = StorageTransfer.PickDepositTarget(item, Boxes);
+            if (fallback == null || !CanDropIntoBox(item, fallback, false, out _)) return "ERROR no ingot stack with a usable destination";
+            var box = Boxes.Find(b => b != fallback);
+            if (box == null) return "ERROR need a second container";
+            var state = box.State;
+            var source = item.parent;
+            int count = item.Num;
+            try {
+                // Change the scan result only. Leave the lock and the path on the map alone.
+                foreach (var unavailable in new[] { BoxState.Locked, BoxState.Blocked }) {
+                    box.State = unavailable;
+                    RebuildSidebar();
+                    var row = FindSideRow(box);
+                    if (!row) return "ERROR no row for " + unavailable;
+                    row.OnPointerEnter(null);
+                    var target = PointedDropBox;
+                    if (target != box || CanDropIntoBox(item, target, false, out var reason) || string.IsNullOrEmpty(reason))
+                        return "ERROR missing rejection for " + unavailable;
+                    if (DepositThing(item, 1, target, reloadNow: false)) return "ERROR single deposit into " + unavailable;
+                    row.OnPointerExit(null);
+                    if (hoveredDropBox != null) return "ERROR stale target after leaving " + unavailable;
+                    selectedBox = box;
+                    if (DepositThing(item, item.Num, reloadNow: false)) return "ERROR rerouted stack from " + unavailable;
+                    selectedBox = null;
+                    if (item.isDestroyed || item.Num != count || !ReferenceEquals(item.parent, source)) return "ERROR changed stack for " + unavailable;
+                }
+                return "ok locked and blocked drops rejected";
+            } finally {
+                selectedBox = null;
+                box.State = state;
+                RebuildSidebar();
+            }
         }
 
         // The game closes a window on the press of the right button, before the row gets its click.

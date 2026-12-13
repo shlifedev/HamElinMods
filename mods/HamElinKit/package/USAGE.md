@@ -110,6 +110,13 @@ Presets with `Setup` enabled run in batches without writing `run-*.json` reports
 The `scenario.*` placement and supply commands require write permission.
 The `scenario.field.clear` command runs only inside the flat test map.
 
+If one of these values is invalid, the run stops before that step makes changes.
+Changes from earlier steps remain in place.
+
+- `scenario.field.clear` accepts hours from 0 to 23.
+- `scenario.pc.ready` accepts hunger and sleepiness from 0 to the character's maximum for each.
+- `scenario.item.ensure` accepts charges from 0 to 99999 and limits watering cans to their capacity.
+
 The **Console** shows action history and game warnings and exceptions.
 Select a row to expand the full message and stack trace.
 

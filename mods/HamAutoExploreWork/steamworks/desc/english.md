@@ -10,7 +10,7 @@ A friendly automation mod for Elin. It explores the map for you and takes over t
 - Picks up items, fights, opens chests, disarms traps, uses shrines, rests and eats along the way
 - Can gather and mine veins as it goes, or walk straight to the stairs
 - Stops once for a boss, a rare item or a shrine that needs your choice, so you decide
-- Right-click an item in your bag to tell it never to pick that kind up
+- Open an item's context menu in your bag (right-click or middle-click) or **Ignore list** in Settings to open the filter popup and manage items, collapsible categories and gatherables
 - Each of these has its own on/off switch
 
 ### Repeat
@@ -19,7 +19,7 @@ A friendly automation mod for Elin. It explores the map for you and takes over t
 
 ### Area work
 
-- Mark an area with two clicks to mine, harvest, plow, dig, sow or place across all of it
+- Mark an area with two clicks to mine, harvest, plow, dig, pour water, sow or place across all of it
 - Shows and counts the targets before anything starts
 - Takes the next stack from your bag when the seeds or tiles in hand run out
 - Leaves the walls and floors you built and the crops you planted alone
@@ -32,6 +32,7 @@ A friendly automation mod for Elin. It explores the map for you and takes over t
 ### Farming help
 
 - Hover over a plant to see its growth stage, the days until harvest and whether it is watered
+- Pick a 1–4 pouring depth limit right beside the hotbar while holding a Bottomless Pot, so pouring stops at very shallow water (or any stage you want) in manual and area work
 - Check which seed a plant grew from
 - Fertilizer lets a picked fruit tree bear fruit again (optional)
 

@@ -35,6 +35,7 @@ Press **L**. The character walks to the nearest place it has not seen and contin
 - **Goes down the stairs** when the floor is explored. This is off at first.
 
 Exploring stops when nothing is left, when health falls below 25%, when mana falls below its limit (off at first), when the character is overweight or starving, when an ally is critically wounded or falls, or when you stop it. A character with **Mana Body** lives on its mana once health is gone, so for it the health limit counts health and mana together. On your own land and in your tent an overweight character first puts things away with the game's dump command, which follows the rules of your containers, and then goes on.
+If a container would take the tool or stack in your hand, the character skips the dump and follows your **Stop when overweight** setting.
 
 ### Things it stops for
 
@@ -47,7 +48,9 @@ Some things are yours to decide. Away from home, exploring walks up to them, sto
 
 ### Items it never picks up
 
-Right-click an item in your bag and choose **Do not pick up while exploring**. Exploring then leaves every item of that kind on the floor. The same entry takes it off the list again, and **Never picked up** in the settings window shows the list. The entry in the item menu can be switched off.
+Open an item's context menu in your bag (right-click or middle-click depending on your key binds) and choose **Do not pick up while exploring (Manage)**. The ignore manager popup opens directly focused on that item with quick buttons to ignore either the item itself or its category, while also scrolling straight to it in the bag list. The entry in the item menu can be switched off.
+
+You can also open the same window by clicking **Manage** beside **Ignore list** on the **Explore** page of the settings window. The popup lets you search and toggle items in your bag, a collapsible tree of item categories (whole branches at once), all items in the game, and gatherable plants/objects, and clear the list whenever you want.
 
 Maps above ground are already known to the character, so there is nothing to uncover there. Exploring still picks up items and does the rest.
 
@@ -73,7 +76,7 @@ A target that fails, for example because a creature stands in the way, is set as
 
 1. Hold the tool or the item to use.
 2. Hold **Left Alt** and left-click the first corner.
-3. Move the pointer. The targets in the rectangle are highlighted, and the cue beside the pointer counts them. What you built or sowed is shown in red and counted as protected.
+3. Move the pointer. The targets in the rectangle are highlighted, and the cue beside the pointer counts them. Protected tiles appear in red and are counted separately.
 4. Left-click to start. Right-click or Esc cancels.
 
 What happens depends on what you hold:
@@ -82,6 +85,7 @@ What happens depends on what you hold:
 |---|---|
 | Hoe | Plows every soil tile of the area |
 | Shovel | Digs up the floor of every tile |
+| Bottomless Pot | Pours water across soil and shallower water tiles up to the chosen 1–4 depth limit, skipping protected fields and crops |
 | Seeds | Sows one seed on every plowed tile that is free. An area without a plowed tile is sown on soil and on water instead, for trees and water crops |
 | Fertilizer | Puts one on every tile where something grows that has no fertilizer yet |
 | Floor, block or another item you place | Places one on every tile where the game allows it |
@@ -133,12 +137,18 @@ Esc that stops a job does not open the game's menu.
 
 ## What it leaves alone
 
-- Walls and floors you built, and plants you sowed that are not ripe. An area shows them in red and skips them. A repeat that starts on a natural wall skips walls you built. Start a repeat on a built wall or a sown plant to work on those, or switch **Protect what I made** off.
-- A job never continues with a target that would be a crime.
+- **Protect walls I built** keeps area work and vein mining from breaking your walls. A repeat that starts on a natural wall skips built walls and vice versa.
+- **Protect my floors and fields** keeps a shovel from digging up modified ground and fields, and prevents flooring from replacing fields. Turn off just this switch to remove your flooring while keeping walls and crops protected.
+- **Protect crops I planted** keeps area work from harvesting your crops before they ripen. Repeat harvesting keeps wild and planted crops separate. Exploring skips tended plants on your land.
+
+All three switches are under **Safety and protection** and default to on. When you upgrade, they inherit your previous **Protect what I made** setting.
+
+A job never continues with a target that would be a crime, regardless of these settings.
 
 ## Farming help
 
 - **Auto-refill watering can.** When the watering can runs dry while watering crops and reachable dry crops remain, the character walks to the nearest reachable water source, refills the can and resumes watering near where it left off. Can be switched off on the **Farming** page in settings.
+- **Bottomless Pot depth selector.** While holding a Bottomless Pot, a compact 1-slot toggle button appears beside the hotbar. Left-click, right-click or scroll the wheel to pick a maximum pouring depth from 1 (very shallow water) to 4 (deep water, default), and hover for 0.66 seconds to see the depth tooltip. Pouring stops at that depth for both manual clicks and area work. Can be switched off on the **Farming** page in settings.
 - **Growth information.** Point at a plant to see its growth stage, about how many days remain until harvest, and whether it is watered.
 - **Examine a crop.** The game's examine key on a plant you sowed shows the seed it grew from.
 - **Fruit trees bear again.** A fruit tree on a field stays bare once it is picked. With this mod, fertilizer sets it one stage back so it grows fruit again. This changes a rule of the game and can be switched off.
@@ -167,7 +177,7 @@ The same settings are in `BepInEx/config/ham.elin.auto.cfg`. One of them takes m
 
 | Setting | Meaning |
 |---|---|
-| `Explore` / `Ignore` | The list of what exploring never picks up or gathers, separated by commas. The item menu adds item ids. By hand you can also add item category ids and plant aliases. |
+| `Explore` / `Ignore` | The list of what exploring never picks up or gathers, separated by commas: item ids (`rock`), prefixed category ids (`cat:junk`) and prefixed gatherable aliases (`obj:grass`). Managed from the bag item menu or the **Ignore list** popup in settings; legacy bare category and plant ids also remain supported. |
 
 ## Other mods
 

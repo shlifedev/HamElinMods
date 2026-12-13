@@ -52,6 +52,7 @@ wait|15
 # Native drag start/cancel and vanilla Shift withdraw check
 call|HamSmartStorage.Automation|Run|drag-start|0
 wait|5
+call|HamSmartStorage.Automation|Run|check-blocked-drop
 call|HamSmartStorage.Automation|Run|drag-cancel
 wait|10
 call|HamSmartStorage.Automation|Run|state

@@ -113,6 +113,11 @@ An item page shows only the current numbers, so the **Record Workshop stats** wo
 
 The [Workshop dashboard](https://shlifedev.github.io/HamElinMods/) reads the CSV directly from GitHub Raw on `workshop-stats-data`. A new record needs no Pages deployment. The **Deploy Workshop dashboard** workflow (`.github/workflows/workshop-dashboard.yml`) publishes only `scripts/stats/` when files there change on `main` or when run manually from `main`.
 
+The top cards sum the values in each mod's latest record, even if it predates the selected range.
+Each change includes only mods with a value for that metric in both the first and last records in range.
+A single record cannot establish a change.
+When coverage is partial, the card shows how many mods contributed to the total or change.
+
 The table groups rows by `item_id` and uses the newest `mod` name. Each mod starts at its first sample in the selected range. Select a row to highlight the mod in the charts, see its daily, hourly or individual records and compare it with a second mod. The previous period appears when the first readings in both periods and the latest reading are within an hour of their respective boundaries. The table shows the observed times. The **All** range has no previous period.
 
 - **Conversion** divides lifetime subscribers by unique visitors. The table shows changes in percentage points. **New / visitors** divides the increase in lifetime subscribers by the increase in visitors over the same period. Those increases can involve different people. A zero or missing visitor increase leaves the ratio blank.
@@ -125,6 +130,19 @@ The table groups rows by `item_id` and uses the newest `mod` name. Each mod star
 To switch from branch publishing, allow `main` under **Settings → Environments → github-pages → Deployment branches and tags** and select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. Keep the data branch and the external scheduler in place. If the workflow already reached `main` before the switch, run **Deploy Workshop dashboard** once on `main`. Check that the next record appears on reload without another Pages deployment.
 
 To preview locally, serve a copy of `scripts/stats/index.html` with `workshop-stats.csv` and optionally `releases.json` over HTTP on localhost. Get the files with `git show origin/workshop-stats-data:workshop-stats.csv` and `git show origin/workshop-stats-data:releases.json`. The browser cannot load them from a `file://` address.
+
+To check the cards with a missing reading, use this local `workshop-stats.csv` and reload the preview.
+
+```csv
+time_utc,item_id,mod,subscribers,visitors,favorites
+2026-12-08T00:00:00Z,B,B,90,70,4
+2026-12-09T00:00:00Z,B,B,100,80,3
+2026-12-12T00:00:00Z,A,A,10,8,5
+2026-12-12T01:00:00Z,A,A,12,9,5
+```
+
+- Select **24 hours** and check for 112 subscribers, a change of `+2` and coverage of `1/2 mods`.
+- Select **7 days** and check that the total stays at 112 while the change rises to `+12` and the coverage note disappears.
 
 | Column | Item page | Steam field |
 |---|---|---|

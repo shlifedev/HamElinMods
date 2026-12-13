@@ -10,7 +10,9 @@ Hold <kbd>Shift</kbd> over a bag item to highlight its destination container wit
 
 ## Taking and depositing
 
-Drop items onto a container's section in **All** or onto the container list on the left to put them straight in. Right-click an item to take all, half or one, **Open container**, or **Walk to container**.
+Drop items onto a container's section in **All** or onto the container list on the left to put them straight in.
+If the destination is locked or unreachable, the item stays where it was.
+Right-click an item to take all, half or one, **Open container**, or **Walk to container**.
 
 ![Withdrawing a stack with Shift, taking one item, and depositing it back|500](clips/transfer.webm)
 

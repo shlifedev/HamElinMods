@@ -10,6 +10,9 @@ call|HamAutoExploreWork.Automation|Run|center
 call|HamAutoExploreWork.Automation|Run|fit
 call|HamAutoExploreWork.Automation|Run|scripted
 wait|30
+# Turning off floor protection leaves built walls protected.
+call|HamAutoExploreWork.Automation|Run|config|protect|1
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectFloors|false
 # Mining an area: a natural row is a target, the row the player built is shown as protected and stays.
 call|HamAutoExploreWork.Automation|Run|hold|pickaxe
 call|HamAutoExploreWork.Automation|Run|walls|2|-1|3|1|granite|0
@@ -25,18 +28,19 @@ wait|20
 call|HamAutoExploreWork.Automation|Run|expect|running area
 call|HamAutoExploreWork.Automation|Run|status
 shot|02-area-running
-wait|900
+until|HamAutoExploreWork.Automation|Run|state|idle|900
 call|HamAutoExploreWork.Automation|Run|expect|last=남은 대상이 없다
 call|HamAutoExploreWork.Automation|Run|expect-walls|0|0|3|2|3
 call|HamAutoExploreWork.Automation|Run|status
-# With protection off the built row is a target too.
-call|HamAutoExploreWork.Automation|Run|config|protect|0
+# With only wall protection off the built row is a target too.
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectFloors|true
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectWalls|false
 call|HamAutoExploreWork.Automation|Run|area|0|0|2|1
 call|HamAutoExploreWork.Automation|Run|expect-area|3|0
 call|HamAutoExploreWork.Automation|Run|area-confirm
-wait|900
+until|HamAutoExploreWork.Automation|Run|state|idle|900
 call|HamAutoExploreWork.Automation|Run|expect-walls|0|0|3|2|0
-call|HamAutoExploreWork.Automation|Run|config|protect|1
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectWalls|true
 # An area without a target starts nothing.
 call|HamAutoExploreWork.Automation|Run|area|0|0|2|1
 call|HamAutoExploreWork.Automation|Run|expect-area|0|0
@@ -51,18 +55,28 @@ call|HamAutoExploreWork.Automation|Run|expect-area|9|0
 wait|20
 shot|03-plow-marked
 call|HamAutoExploreWork.Automation|Run|area-confirm
-wait|4500
+until|HamAutoExploreWork.Automation|Run|state|idle|4500
 call|HamAutoExploreWork.Automation|Run|state
 call|HamAutoExploreWork.Automation|Run|expect|last=남은 대상이 없다
 call|HamAutoExploreWork.Automation|Run|expect-fields|1|0|3|3|9
 call|HamAutoExploreWork.Automation|Run|expect-fields|0|0|5|4|9
 shot|04-plowed
+# The shovel skips fields until floor protection is off. Leave them in place for sowing.
+call|HamAutoExploreWork.Automation|Run|hold|shovel
+call|HamAutoExploreWork.Automation|Run|area|1|0|3|2
+call|HamAutoExploreWork.Automation|Run|expect-area|0|9
+call|HamAutoExploreWork.Automation|Run|area-cancel
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectFloors|false
+call|HamAutoExploreWork.Automation|Run|area|1|0|3|2
+call|HamAutoExploreWork.Automation|Run|expect-area|9|0
+call|HamAutoExploreWork.Automation|Run|area-cancel
+call|HamAutoExploreWork.Automation|Run|config|Safety.ProtectFloors|true
 # Sowing: one seed on every plowed tile of the area, until the seeds in hand run out.
 call|HamAutoExploreWork.Automation|Run|hold|seed|6
 call|HamAutoExploreWork.Automation|Run|area|0|0|4|3
 call|HamAutoExploreWork.Automation|Run|expect-area|9|0
 call|HamAutoExploreWork.Automation|Run|area-confirm
-wait|4500
+until|HamAutoExploreWork.Automation|Run|state|idle|4500
 call|HamAutoExploreWork.Automation|Run|state
 call|HamAutoExploreWork.Automation|Run|expect|last=손에 든 것을 다 썼다
 call|HamAutoExploreWork.Automation|Run|expect-things|0|0|5|4|seed|6
@@ -73,7 +87,7 @@ call|HamAutoExploreWork.Automation|Run|stack|2
 call|HamAutoExploreWork.Automation|Run|area|0|0|4|3
 call|HamAutoExploreWork.Automation|Run|expect-area|3|0
 call|HamAutoExploreWork.Automation|Run|area-confirm
-wait|3000
+until|HamAutoExploreWork.Automation|Run|state|idle|3000
 call|HamAutoExploreWork.Automation|Run|state
 call|HamAutoExploreWork.Automation|Run|expect|last=남은 대상이 없다
 call|HamAutoExploreWork.Automation|Run|expect-things|0|0|5|4|seed|9
@@ -82,7 +96,7 @@ call|HamAutoExploreWork.Automation|Run|hold|trait:Fertilizer|4
 call|HamAutoExploreWork.Automation|Run|area|0|0|4|3
 call|HamAutoExploreWork.Automation|Run|expect-area|9|0
 call|HamAutoExploreWork.Automation|Run|area-confirm
-wait|3000
+until|HamAutoExploreWork.Automation|Run|state|idle|3000
 call|HamAutoExploreWork.Automation|Run|state
 call|HamAutoExploreWork.Automation|Run|expect|last=손에 든 것을 다 썼다
 call|HamAutoExploreWork.Automation|Run|hold|trait:Fertilizer|4
@@ -112,7 +126,7 @@ call|HamAutoExploreWork.Automation|Run|area-confirm
 wait|5
 call|HamAutoExploreWork.Automation|Run|expect-said|짐 정리 중|recent
 shot|05b-putting-away
-wait|2400
+until|HamAutoExploreWork.Automation|Run|state|idle|2400
 call|HamAutoExploreWork.Automation|Run|state
 call|HamAutoExploreWork.Automation|Run|expect|last=남은 대상이 없다
 call|HamAutoExploreWork.Automation|Run|expect-walls|0|0|3|1|0
@@ -126,7 +140,7 @@ call|HamAutoExploreWork.Automation|Run|area|0|0|3|0
 call|HamAutoExploreWork.Automation|Run|expect-area|4|0
 call|HamAutoExploreWork.Automation|Run|growth|0|0
 call|HamAutoExploreWork.Automation|Run|area-confirm
-wait|900
+until|HamAutoExploreWork.Automation|Run|state|idle|900
 call|HamAutoExploreWork.Automation|Run|expect-plants|4|0
 call|HamAutoExploreWork.Automation|Run|status
 # The entry of the settings window, in the game's Esc menu under Ham.

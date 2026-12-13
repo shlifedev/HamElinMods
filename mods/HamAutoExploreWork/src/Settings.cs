@@ -79,6 +79,8 @@ namespace HamAutoExploreWork {
                 .Toggle(L("내 땅에서도 줍기"), plugin.ExploreAtHome).When(() => plugin.ExplorePickUp.Value)
                 .Toggle(L("들면 너무 무거워지는 것은 두고 가기"), plugin.SkipOverload).When(() => plugin.ExplorePickUp.Value)
                 .Toggle(L("가방의 아이템 메뉴에 '줍지 않기' 넣기"), plugin.IgnoreMenu)
+                .Button(IgnoreManageText, () => IgnoreWindow.Show(), L("줍지 않는 목록"))
+                .Hint(L("아이템, 카테고리, 채집물을 검색해 줍지 않을 항목을 고른다"))
                 .Header(L("쉬기와 멈추기"))
                 .Slider(L("쉬기 시작하는 체력 %"), plugin.ExploreRestHpPercent, 0, 100)
                 .Slider(L("쉬기 시작하는 마나 %"), plugin.ExploreRestManaPercent, 0, 100)
@@ -90,9 +92,7 @@ namespace HamAutoExploreWork {
                 .Toggle(L("강한 적"), plugin.StopAtStrongEnemy)
                 .Toggle(L("줍지 않는 희귀한 아이템"), plugin.StopAtRareItem)
                 .Toggle(L("선택이 필요한 제단"), plugin.StopAtChoiceShrine)
-                .Toggle(L("열 수 없는 자물쇠"), plugin.StopAtHardLock)
-                .Header(L("줍지 않는 것"))
-                .List(IgnoreRows);
+                .Toggle(L("열 수 없는 자물쇠"), plugin.StopAtHardLock);
 
             mod.Page("repeat", L("반복과 영역"))
                 .Header(L("같은 대상 반복"))
@@ -118,8 +118,11 @@ namespace HamAutoExploreWork {
                 .Toggle(L("손에 든 것을 다 쓰면 같은 묶음 꺼내기"), plugin.NextStack);
 
             mod.Page("safety", L("안전과 보호"))
-                .Toggle(L("내가 만든 것 보호"), plugin.ProtectOwned)
-                .Hint(L("내가 지은 벽과 바닥, 내가 심어 아직 다 자라지 않은 작물은 건드리지 않는다"))
+                .Header(L("내가 만든 것 보호"))
+                .Toggle(L("내가 지은 벽 보호"), plugin.ProtectWalls)
+                .Toggle(L("내가 깐 바닥과 밭 보호"), plugin.ProtectFloors)
+                .Toggle(L("내가 심은 작물 보호"), plugin.ProtectCrops)
+                .Hint(L("영역 작업으로 익은 작물은 수확할 수 있다"))
                 .Header(L("적과 피해"))
                 .Toggle(L("덤비는 적과 싸우고 계속하기"), plugin.FightBack)
                 .Toggle(L("다치거나 적이 오면 멈추기"), plugin.StopOnDanger)
@@ -135,6 +138,8 @@ namespace HamAutoExploreWork {
 
             mod.Page("farming", L("농사"))
                 .Toggle(L("물뿌리개가 비면 채우고 이어서 물 주기"), plugin.WaterRefill)
+                .Toggle(L("갈증의 항아리 수심 선택 표시"), plugin.WaterPotDepthBar)
+                .Hint(L("갈증의 항아리를 들면 핫바 위에 1~4단계 수심 상한을 고르는 막대를 띄운다"))
                 .Toggle(L("성장 단계와 수확까지 남은 날 표시"), plugin.GrowthInfo)
                 .Toggle(L("조사 키로 심은 씨앗 보기"), plugin.ExamineCrop)
                 .Toggle(L("비료로 과일나무 다시 열매 맺기"), plugin.RegrowFruitTrees)
@@ -171,16 +176,8 @@ namespace HamAutoExploreWork {
             return T("{0}: 체력과 마나를 합쳐서 잰다", name);
         }
 
-        // What exploring never picks up, each with a button that takes it off the list.
-        static List<Dictionary<string, object>> IgnoreRows() {
-            var rows = new List<Dictionary<string, object>>();
-            var entries = Ignore.Entries();
-            if (entries.Count == 0) rows.Add(HamOptionsPage.Line(T("비어 있다. 가방의 아이템 메뉴에서 넣는다")));
-            foreach (string entry in entries) {
-                string id = entry;
-                rows.Add(HamOptionsPage.Row(Ignore.Name(entry), T("지우기"), () => Ignore.Set(id, false)));
-            }
-            return rows;
+        static string IgnoreManageText() {
+            return T("관리 ({0})", Ignore.Count());
         }
 
         // A hotkey: one key, or a key with Shift, Ctrl and Alt. The key dialog has a button to

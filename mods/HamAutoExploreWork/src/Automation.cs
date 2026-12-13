@@ -55,6 +55,10 @@ namespace HamAutoExploreWork {
                 // open[|path], close, state, rows, parts, select|path, fold|modId, press|label, slide|label|value, reset,
                 // reset-ask, expect|text and expect-row|label|value.
                 case "options": return HamShared.HamOptions.Automate(p.Length < 2 ? "state" : step.Substring(step.IndexOf('|') + 1));
+                // ignore-ui|step: the test entry of the explore ignore filter popup (IgnoreWindow.Automate):
+                // open, close, state, expect|text, tab|<bag|cat|item|obj>, search|<query>, toggle|<idOrName>,
+                // toggle-cat-of|<thingId>[|root], toggle-weed, remove|<entry>, clear, clear-ask, hit, ime-test.
+                case "ignore-ui": return IgnoreWindow.Automate(p.Length < 2 ? "state" : step.Substring(step.IndexOf('|') + 1));
                 // options-scroll|position: scroll the page of the open settings window, 1 at the top and 0 at the bottom.
                 case "options-scroll": {
                     var window = GameObject.Find("HamOptionsWindow");
@@ -123,6 +127,67 @@ namespace HamAutoExploreWork {
                     if (arena == null) return "ERROR run farm-arena first";
                     site = new Point(arena.x + int.Parse(p[1]), arena.z + int.Parse(p[2]));
                     return "site " + site;
+                }
+                // waterpot|sub|...: test and setup helper for the Bottomless Pot depth limit bar.
+                //   give|charges   : give and hold a filled Bottomless Pot with this many charges
+                //   soil|dx|dz|w|d : clear a bare soil patch at site+(dx,dz) (or pc.pos if site is null)
+                //   set|level      : select depth limit 1..4
+                //   hover|level    : force the hover tooltip immediately at level 1..4
+                //   pour|dx|dz     : start a vanilla TaskPourWater at site+(dx,dz)
+                //   depth|dx|dz    : report water depth stage (0..4) at site+(dx,dz)
+                //   status         : report bar visibility, limit, tooltip state
+                case "waterpot": {
+                    string sub = p.Length > 1 ? p[1] : "status";
+                    if (sub == "give") {
+                        int charges = p.Length > 2 ? int.Parse(p[2]) : 20;
+                        var pot = EnsureTool("trait:ToolWaterPot");
+                        if (pot == null) return "ERROR no bottomless pot in game data";
+                        pot.elements.SetBase(770, 0);
+                        pot.Dye(MATERIAL.sourceWaterSea);
+                        pot.SetCharge(charges);
+                        EClass.player.SetCurrentHotItem(new HotItemHeld(pot));
+                        return "pot charges=" + pot.c_charges + "/" + ((TraitToolWaterPot)pot.trait).MaxCharge;
+                    }
+                    if (sub == "soil") {
+                        if (site == null) site = pc.pos.Copy();
+                        int x0 = site.x + int.Parse(p[2]), z0 = site.z + int.Parse(p[3]), w = int.Parse(p[4]), d = int.Parse(p[5]);
+                        var dirt = EClass.sources.floors.alias["floor_raw3"];
+                        for (int x = 0; x < w; x++) for (int z = 0; z < d; z++) {
+                            int cx = x0 + x, cz = z0 + z;
+                            if (!map.bounds.Contains(cx, cz)) continue;
+                            if (map.cells[cx, cz].HasBlock) map.SetBlock(cx, cz);
+                            if (map.cells[cx, cz].HasObj) map.SetObj(cx, cz, 0);
+                            map.SetFloor(cx, cz, dirt.DefaultMaterial.id, dirt.id);
+                            map.cells[cx, cz].isClearSnow = true;
+                            map.cells[cx, cz].isModified = false;
+                            map.cells[cx, cz].isSeen = true;
+                        }
+                        map.RefreshAllTiles();
+                        return "soil " + w + "x" + d + " at " + x0 + "," + z0;
+                    }
+                    if (sub == "set") {
+                        WaterPot.SetDepth(int.Parse(p[2]));
+                        return "limit=" + WaterPot.Limit;
+                    }
+                    if (sub == "hover") {
+                        bool shown = WaterPot.ShowTipNow(int.Parse(p[2]));
+                        return shown ? "tip=" + WaterPot.TipText.Replace("\n", " / ") : "ERROR tip not shown";
+                    }
+                    if (sub == "pour") {
+                        if (site == null) site = pc.pos.Copy();
+                        var pot = pc.Tool != null ? pc.Tool.trait as TraitToolWaterPot : null;
+                        if (pot == null) return "ERROR not holding a bottomless pot";
+                        var target = At(p[2], p[3]);
+                        var task = new TaskPourWater { pos = target.Copy(), pot = pot };
+                        pc.SetAIImmediate(task);
+                        return task.IsRunning ? "pouring at " + target : "ERROR refused to pour at " + target;
+                    }
+                    if (sub == "depth") {
+                        if (site == null) site = pc.pos.Copy();
+                        var target = At(p[2], p[3]);
+                        return "depth=" + WaterPot.DepthOf(target.cell) + " floor=" + target.cell.sourceSurface.alias;
+                    }
+                    return "bar=" + WaterPot.BarVisible + " limit=" + WaterPot.Limit + " tip=" + WaterPot.TipVisible;
                 }
                 // water-start|dx|dz|charges: hold a plain watering can with this charge count and start TaskWater at site+(dx,dz).
                 case "water-start": {
@@ -275,9 +340,8 @@ namespace HamAutoExploreWork {
                     }
                     return "burden " + load.id + " x" + load.Num + " phase=" + pc.burden.GetPhase() + " heavy=" + Carry.Heavy();
                 }
-                // dump-chest|dx|dz: a container of the base whose rule takes what it already holds, with one of the
-                // burden step's items in it. The game's dump command puts the rest of them there. The tool in hand is
-                // marked as important, so that no container of the save's own base takes it.
+                // dump-chest|dx|dz[|hold]: a chest that accepts the burden. Normally the tool in hand is
+                // marked important. With hold, take the burden in hand and leave it eligible for the dump.
                 case "dump-chest": {
                     if (load == null || load.isDestroyed) return "ERROR no burden to put away";
                     var chest = ThingGen.Create("chest3");
@@ -286,10 +350,19 @@ namespace HamAutoExploreWork {
                     chest.AddThing(load.Duplicate(1), false);
                     chest.c_windowSaveData = new Window.SaveData { autodump = AutodumpFlag.existing };
                     EClass._zone.AddCard(chest, Near(p[1], p[2])).Install();
-                    if (pc.Tool != null) pc.Tool.c_isImportant = true;
-                    return "dump chest at " + chest.pos + " takes=" + new TaskDump().ListThingsToPut(chest).Count + " can=" + Carry.CanDump(pc.Tool)
+                    bool hold = p.Length > 3 && p[3] == "hold";
+                    if (hold) EClass.player.SetCurrentHotItem(new HotItemHeld(load));
+                    else if (pc.Tool != null) pc.Tool.c_isImportant = true;
+                    var dump = new TaskDump();
+                    if (hold && !dump.IsValidContainer(chest)) return "ERROR chest is not a dump target";
+                    var takes = dump.ListThingsToPut(chest);
+                    if (hold && (!ReferenceEquals(pc.Tool, load) || !takes.Contains(load))) return "ERROR expected a dumpable stack in hand";
+                    return "dump chest at " + chest.pos + " takes=" + takes.Count + " can=" + Carry.CanDump(pc.Tool)
                         + " home=" + EClass._zone.IsPCFactionOrTent;
                 }
+                case "expect-held-burden":
+                    return load != null && !load.isDestroyed && load.GetRootCard() == pc && ReferenceEquals(pc.Tool, load)
+                        ? "ok still holding the burden" : "ERROR no longer holding the original burden";
                 // expect-unloaded: the burden is no longer in the character's bag.
                 case "expect-unloaded": {
                     bool gone = load == null || load.isDestroyed || load.GetRootCard() != pc;
@@ -784,7 +857,9 @@ namespace HamAutoExploreWork {
                     switch (p[1]) {
                         case "range": plugin.Range.Value = int.Parse(p[2]); return "range=" + p[2];
                         case "stamina": plugin.StopStaminaPercent.Value = int.Parse(p[2]); return "stamina=" + p[2];
-                        case "protect": plugin.ProtectOwned.Value = p[2] == "1"; return "protect=" + p[2];
+                        case "protect":
+                            plugin.ProtectWalls.Value = plugin.ProtectFloors.Value = plugin.ProtectCrops.Value = p[2] == "1";
+                            return "protect=" + p[2];
                         case "danger": plugin.StopOnDanger.Value = p[2] == "1"; return "danger=" + p[2];
                     }
                     foreach (var definition in plugin.Config.Keys) {
