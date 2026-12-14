@@ -1,0 +1,36 @@
+# The Bottomless Pot depth button beside the hotbar and the pouring depth limit, on the field map.
+# Run with:
+#   pwsh scripts/qa/UiShots.ps1 -Script scripts/qa/scenarios/ham-auto-waterpot.txt -ExtraMod HamAutoExploreWork -OnlyRepoMods -Keep -Speed 2
+load
+zone|
+wait|120
+open
+wait|15
+unlock
+wait|10
+do|cheat.field.enter
+wait|100
+close
+wait|15
+call|HamAutoExploreWork.Automation|Run|hooks
+call|HamAutoExploreWork.Automation|Run|fit
+call|HamAutoExploreWork.Automation|Run|scripted
+call|HamAutoExploreWork.Automation|Run|site|0|0
+call|HamAutoExploreWork.Automation|Run|waterpot|soil|2|0|1|1
+call|HamAutoExploreWork.Automation|Run|waterpot|give|20
+wait|20
+until|HamAutoExploreWork.Automation|Run|waterpot|status|bar=True|300
+call|HamAutoExploreWork.Automation|Run|waterpot|set|2
+call|HamAutoExploreWork.Automation|Run|waterpot|hover|2
+wait|10
+shot|01-waterpot-button-tip
+call|HamAutoExploreWork.Automation|Run|waterpot|pour|2|0
+until|HamAutoExploreWork.Automation|Run|waterpot|depth|2|0|depth=2|3000
+wait|400
+# The pour must stop at stage 2 (shallow water), not go on to deep water.
+until|HamAutoExploreWork.Automation|Run|waterpot|depth|2|0|depth=2|10
+shot|02-waterpot-stopped-shallow
+call|HamAutoExploreWork.Automation|Run|waterpot|set|4
+call|HamAutoExploreWork.Automation|Run|hold|none
+wait|20
+until|HamAutoExploreWork.Automation|Run|waterpot|status|bar=False|300
