@@ -249,9 +249,12 @@ namespace HamAutoExploreWork {
                 case Mode.PourWater: {
                     var pot = pc.Tool != null ? pc.Tool.trait as TraitToolWaterPot : null;
                     if (pot == null || pot.owner.c_charges <= 0) return 0;
-                    if (cell.HasBlock || cell.HasObj || point.HasBridge) return 0;
-                    if (plugin.ProtectFloors.Value && cell.IsFarmField) return Guarded;
+                    if (cell.HasBlock || point.HasBridge) return 0;
+                    // Water replaces the floor, as a shovel removes it, so the floor rule of digging holds.
+                    // A crop sits on its tile as an object, so it is marked before objects rule the tile out.
                     if (plugin.ProtectCrops.Value && map.TryGetPlant(cell) != null) return Guarded;
+                    if (cell.HasObj) return 0;
+                    if (plugin.ProtectFloors.Value && (cell.isModified || cell.IsFarmField)) return Guarded;
                     var pour = new TaskPourWater { pos = point, pot = pot, owner = pc };
                     if (pour.GetHitResult() != HitResult.Valid) return 0;
                     if (EClass._zone.IsCrime(pc, pour)) return 0;

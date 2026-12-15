@@ -85,7 +85,7 @@ What happens depends on what you hold:
 |---|---|
 | Hoe | Plows every soil tile of the area |
 | Shovel | Digs up the floor of every tile |
-| Bottomless Pot | Pours water across soil and shallower water tiles up to the chosen 1–4 depth limit, skipping protected fields and crops |
+| Bottomless Pot | Pours water across soil and shallower water tiles up to the chosen 1–4 depth limit, skipping protected floors, fields and crops |
 | Seeds | Sows one seed on every plowed tile that is free. An area without a plowed tile is sown on soil and on water instead, for trees and water crops |
 | Fertilizer | Puts one on every tile where something grows that has no fertilizer yet |
 | Floor, block or another item you place | Places one on every tile where the game allows it |
