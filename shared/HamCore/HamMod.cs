@@ -14,6 +14,7 @@ namespace HamShared {
             }
         }
 
+        // True when the running Elin.dll MVID matches the build this mod was compiled against.
         internal static bool BuiltForRunningGame {
             get { return string.Equals(RunningGameMvid, HamBuild.GameMvid, StringComparison.OrdinalIgnoreCase); }
         }
