@@ -1,0 +1,10 @@
+{
+  "name": "Ham Debt",
+  "version": "0.1",
+  "assembly": "HamDebt",
+  "namespace": "HamDebt",
+  "resourcePrefix": "HamDebt",
+  "packageFolder": "HamDebt",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}

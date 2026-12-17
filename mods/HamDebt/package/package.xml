@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Debt</title>
+  <id>HamDebt</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility</tags>
+  <description>Take on a debt of 10,000 orens and pay it off by the end of next month.</description>
+</Meta>
