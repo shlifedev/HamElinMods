@@ -1,0 +1,5 @@
+english    Ham Time Attack
+koreana    Ham Time Attack (한글지원)
+japanese   Ham Time Attack (JP Support)
+schinese   Ham Time Attack (CN Support)
+tchinese   Ham Time Attack (CN Support)

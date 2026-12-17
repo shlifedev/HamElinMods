@@ -1,0 +1,11 @@
+{
+  "오렌 1,000개 모으기": "Gana 1.000 orens",
+  "플래티넘 코인 5개 모으기": "Gana 5 monedas de platino",
+  "도전 시작": "Reto iniciado",
+  "턴 수가 되돌아가 도전을 중단했다.": "Reto detenido porque retrocedió el turno.",
+  "{0}턴 만에 성공! 최고 기록 {1}턴": "¡En {0} turnos! Récord {1}",
+  "최고 기록 {0}턴": "Récord {0} turnos",
+  "시작할 때보다 소지금을 늘린다. 사용한 턴이 적을수록 좋다.": "Aumenta tu saldo inicial en el menor número de turnos.",
+  "증가량 {0}/{1} · {2}턴": "Ganancia neta {0}/{1} · {2} turnos",
+  "도전 포기": "Abandonar reto"
+}

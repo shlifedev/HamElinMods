@@ -1,0 +1,21 @@
+How few turns do you need to gain 1,000 orens or five platinum coins?
+Pick a goal and try to beat your best time.
+
+[h2]Race against your record[/h2]
+[list]
+[*]Start with your current balance. Spending coins lowers your progress and moving coins into your purse counts toward the goal.
+[*]Reopen the menu to see your net gain and turn count or abandon the run.
+[*]Reach the target to finish automatically. A trade that takes no turns can earn a record of zero.
+[*]Each save keeps your current run and a separate best time for each currency.
+[/list]
+
+[hr][/hr]
+[b]Start[/b] Esc menu → Ham → Ham Time Attack
+[b]Settings[/b] Choose your goal when you start each run. There is no separate settings page.
+[b]Languages[/b] Follows your game language with support for 12 languages.
+
+[hr][/hr]
+[b]A word from the author[/b]
+I really love Elin. I want this game to do well, so I keep fixing the little things that bothered me while I played, to make it more comfortable for everyone.
+I will keep maintaining these mods. If you enjoy them, you can cheer me on with a coffee.
+[url=https://ko-fi.com/holyhampter]Support me on Ko-fi[/url]

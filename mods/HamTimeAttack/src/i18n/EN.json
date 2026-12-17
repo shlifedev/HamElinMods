@@ -1,0 +1,11 @@
+{
+  "오렌 1,000개 모으기": "Gain 1,000 orens",
+  "플래티넘 코인 5개 모으기": "Gain 5 platinum coins",
+  "도전 시작": "Challenge started",
+  "턴 수가 되돌아가 도전을 중단했다.": "Run stopped because the turn count went backwards.",
+  "{0}턴 만에 성공! 최고 기록 {1}턴": "Finished in {0} turns! Best {1}",
+  "최고 기록 {0}턴": "Best {0} turns",
+  "시작할 때보다 소지금을 늘린다. 사용한 턴이 적을수록 좋다.": "Increase your balance from the start of the run. Fewer turns win.",
+  "증가량 {0}/{1} · {2}턴": "Net gain {0}/{1} · {2} turns",
+  "도전 포기": "Abandon run"
+}

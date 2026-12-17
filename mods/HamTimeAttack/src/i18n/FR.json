@@ -1,0 +1,11 @@
+{
+  "오렌 1,000개 모으기": "Gagner 1 000 orens",
+  "플래티넘 코인 5개 모으기": "Gagner 5 pièces de platine",
+  "도전 시작": "Défi lancé",
+  "턴 수가 되돌아가 도전을 중단했다.": "Défi arrêté car le compteur de tours a reculé.",
+  "{0}턴 만에 성공! 최고 기록 {1}턴": "Réussi en {0} tours ! Record {1}",
+  "최고 기록 {0}턴": "Record {0} tours",
+  "시작할 때보다 소지금을 늘린다. 사용한 턴이 적을수록 좋다.": "Augmente ton solde initial en un minimum de tours.",
+  "증가량 {0}/{1} · {2}턴": "Gain net {0}/{1} · {2} tours",
+  "도전 포기": "Abandonner le défi"
+}

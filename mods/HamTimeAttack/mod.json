@@ -1,0 +1,10 @@
+{
+  "name": "Ham Time Attack",
+  "version": "0.1",
+  "assembly": "HamTimeAttack",
+  "namespace": "HamTimeAttack",
+  "resourcePrefix": "HamTimeAttack",
+  "packageFolder": "HamTimeAttack",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}

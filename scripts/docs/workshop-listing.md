@@ -155,7 +155,10 @@ The user set this style for the listings. It applies to every language.
 - **Features as lists.** A mod with many features has a `## Features` section with a `### ` group per area and a few bullets in each. A small mod has one list under one heading.
 - **No key tables.** Name the default key or the way to open the mod. Do not list every operation.
 - **A short footer** after a rule, one bold label per line: how to open it or the default keys, settings, compatibility, languages, the tested game version, and for a mod that stores nothing in saves, that it can be removed at any time.
-- **One Settings line, the same for every mod.** It is a line of its own in the footer: the way to the mod's page in the words of the table above, then one short sentence about what the player finds there, such as `**Settings**: Esc menu → Ham → the first entry → Smart Training. You can switch the contract off there`. Keep the way to the settings out of the other lines, so that it stands in one place per description.
+- **One Settings line** for each mod.
+  A mod that uses `HamOptions` gives the path to its page in the words of the table above and says what the player can change there.
+  A mod without a settings page states which rules are fixed or where to make a choice during play.
+  Keep the path to the settings out of the other lines.
 - **Other mods.** When a mod does the work of other Workshop mods, name them and say that they may not be compatible because the behavior overlaps. Do not tell the player to turn them off.
 - **Game terms** follow the game's own localization and the mod's catalogs in `src/i18n/`: the names of abilities, windows and buttons must be the ones the player sees in that language.
 - Keep the languages in step: the same sections, bullets and facts in each.
