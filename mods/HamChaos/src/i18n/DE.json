@@ -1,0 +1,16 @@
+{
+  "생존 기록과 규칙": "Überlebensrekord und Regeln",
+  "도전 종료": "Herausforderung beenden",
+  "도전을 종료할까?": "Herausforderung beenden?",
+  "시드 입력 후 시작": "Seed eingeben und starten",
+  "시드는 1~999999 사이의 정수다.": "Gib eine ganze Zahl von 1 bis 999999 ein.",
+  "시드 {0} · 매일 규칙이 누적된다. 이전 기록을 덮어쓰고 시작할까?": "Seed {0} · Die Regeln häufen sich täglich. Vorigen Rekord ersetzen und starten?",
+  "10턴마다 배고픔 +{0}": "Alle 10 Runden Hunger +{0}",
+  "식물이나 밭 위에서 매 턴 SP -{0}": "Auf Pflanzen oder Feldern jede Runde SP -{0}",
+  "무게 80% 이상이면 10턴마다 SP -{0}": "Ab 80 % Last alle 10 Runden SP -{0}",
+  "10턴마다 MP -{0}": "Alle 10 Runden MP -{0}",
+  "10턴마다 졸림 +{0}": "Alle 10 Runden Müdigkeit +{0}",
+  "1000 오렌 이상이면 10턴마다 배고픔 +{0}": "Ab 1000 Oren alle 10 Runden Hunger +{0}",
+  "포만감 회복량 × 3/(3+단계)": "Sättigung × 3/(3+Stufe)",
+  "시드 {0} · {1}일차 · {2}턴": "Seed {0} · Tag {1} · {2} Runden"
+}

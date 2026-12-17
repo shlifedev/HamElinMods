@@ -1,0 +1,16 @@
+{
+  "생존 기록과 규칙": "Registro y reglas de supervivencia",
+  "도전 종료": "Finalizar desafío",
+  "도전을 종료할까?": "¿Terminar este desafío?",
+  "시드 입력 후 시작": "Introducir semilla y empezar",
+  "시드는 1~999999 사이의 정수다.": "Introduce un número entero del 1 al 999999.",
+  "시드 {0} · 매일 규칙이 누적된다. 이전 기록을 덮어쓰고 시작할까?": "Semilla {0} · Las reglas se acumulan cada día. ¿Sustituir el registro anterior y empezar?",
+  "10턴마다 배고픔 +{0}": "Hambre +{0} cada 10 turnos",
+  "식물이나 밭 위에서 매 턴 SP -{0}": "SP -{0} por turno sobre plantas o cultivos",
+  "무게 80% 이상이면 10턴마다 SP -{0}": "Con ≥80 % de carga, SP -{0} cada 10 turnos",
+  "10턴마다 MP -{0}": "MP -{0} cada 10 turnos",
+  "10턴마다 졸림 +{0}": "Sueño +{0} cada 10 turnos",
+  "1000 오렌 이상이면 10턴마다 배고픔 +{0}": "Con ≥1000 oren, hambre +{0} cada 10 turnos",
+  "포만감 회복량 × 3/(3+단계)": "Saciedad recuperada × 3/(3+nivel)",
+  "시드 {0} · {1}일차 · {2}턴": "Semilla {0} · Día {1} · {2} turnos"
+}

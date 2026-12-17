@@ -1,0 +1,16 @@
+{
+  "생존 기록과 규칙": "Hayatta kalma kaydı ve kurallar",
+  "도전 종료": "Meydan okumayı bitir",
+  "도전을 종료할까?": "Bu meydan okuma bitirilsin mi?",
+  "시드 입력 후 시작": "Tohum gir ve başla",
+  "시드는 1~999999 사이의 정수다.": "1 ile 999999 arasında bir tam sayı gir.",
+  "시드 {0} · 매일 규칙이 누적된다. 이전 기록을 덮어쓰고 시작할까?": "Tohum {0} · Kurallar her gün birikir. Önceki kayıt değiştirilip başlansın mı?",
+  "10턴마다 배고픔 +{0}": "10 turda bir açlık +{0}",
+  "식물이나 밭 위에서 매 턴 SP -{0}": "Bitki veya tarlada her tur SP -{0}",
+  "무게 80% 이상이면 10턴마다 SP -{0}": "Yük ≥%80 ise 10 turda bir SP -{0}",
+  "10턴마다 MP -{0}": "10 turda bir MP -{0}",
+  "10턴마다 졸림 +{0}": "10 turda bir uykululuk +{0}",
+  "1000 오렌 이상이면 10턴마다 배고픔 +{0}": "En az 1000 orenle 10 turda bir açlık +{0}",
+  "포만감 회복량 × 3/(3+단계)": "Doygunluk yenilemesi × 3/(3+seviye)",
+  "시드 {0} · {1}일차 · {2}턴": "Tohum {0} · Gün {1} · {2} tur"
+}

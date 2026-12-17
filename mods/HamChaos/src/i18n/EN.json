@@ -1,0 +1,16 @@
+{
+  "생존 기록과 규칙": "Survival record and laws",
+  "도전 종료": "End challenge",
+  "도전을 종료할까?": "End this challenge?",
+  "시드 입력 후 시작": "Enter seed and start",
+  "시드는 1~999999 사이의 정수다.": "Enter a whole number from 1 to 999999.",
+  "시드 {0} · 매일 규칙이 누적된다. 이전 기록을 덮어쓰고 시작할까?": "Seed {0} · Laws stack daily. Replace the previous record and start?",
+  "10턴마다 배고픔 +{0}": "Hunger +{0} every 10 turns",
+  "식물이나 밭 위에서 매 턴 SP -{0}": "SP -{0} each turn on plants or fields",
+  "무게 80% 이상이면 10턴마다 SP -{0}": "At ≥80% load, SP -{0} every 10 turns",
+  "10턴마다 MP -{0}": "MP -{0} every 10 turns",
+  "10턴마다 졸림 +{0}": "Sleepiness +{0} every 10 turns",
+  "1000 오렌 이상이면 10턴마다 배고픔 +{0}": "With ≥1000 orens, hunger +{0} every 10 turns",
+  "포만감 회복량 × 3/(3+단계)": "Satiety restored × 3/(3+level)",
+  "시드 {0} · {1}일차 · {2}턴": "Seed {0} · Day {1} · {2} turns"
+}

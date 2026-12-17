@@ -1,0 +1,10 @@
+{
+  "name": "Ham Chaos",
+  "version": "0.1",
+  "assembly": "HamChaos",
+  "namespace": "HamChaos",
+  "resourcePrefix": "HamChaos",
+  "packageFolder": "HamChaos",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}

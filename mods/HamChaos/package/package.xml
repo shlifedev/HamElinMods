@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Chaos</title>
+  <id>HamChaos</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility</tags>
+  <description>An opt-in survival challenge with a shared seed and a new or stronger law each game day.</description>
+</Meta>
