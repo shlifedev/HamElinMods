@@ -1,0 +1,18 @@
+{
+  "구조 요청": "Petición de rescate",
+  "옆 칸을 눌러 R을 V로 보낸 뒤 G로 탈출한다.": "Pulsa casillas adyacentes. Lleva R a V y escapa por G.",
+  "길 1   불(F) 3   적(!) 4   X 통행 불가": "Paso 1   Fuego F 3   Rival ! 4   Muro X",
+  "현재 상황 복사": "Copiar situación actual",
+  "요청 또는 결과 붙여넣기": "Pegar petición o resultado",
+  "다시 시작": "Reiniciar",
+  "구조 결과 복사": "Copiar resultado del rescate",
+  "닫기": "Cerrar",
+  "요청을 복사해 친구에게 보내거나 받은 코드를 붙여넣는다.": "Copia la petición para enviarla a un amigo o pega el código recibido.",
+  "일반 지도에서 연결된 빈칸 두 곳을 확보한다.": "Busca dos casillas libres accesibles en el mapa local.",
+  "코드를 복사했다.": "Código copiado.",
+  "코드가 잘못됐거나 마지막 요청의 결과가 아니다.": "Código no válido o respuesta a otra petición.",
+  "구조 성공! {0}턴": "¡Rescate en {0} turnos!",
+  "HP {0}%   {1}/{2}턴": "HP {0}%   {1}/{2} turnos",
+  "최단 기록 {0}턴": "Récord: {0} turnos",
+  "시간 초과": "Se agotó el tiempo"
+}

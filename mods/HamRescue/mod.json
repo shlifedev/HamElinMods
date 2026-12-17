@@ -1,0 +1,17 @@
+{
+  "name": "Ham Rescue",
+  "version": "0.1",
+  "assembly": "HamRescue",
+  "namespace": "HamRescue",
+  "resourcePrefix": "HamRescue",
+  "packageFolder": "HamRescue",
+  "packageFiles": [
+    "package.xml",
+    "USAGE.md"
+  ],
+  "shared": [
+    "HamCore",
+    "HamMenu",
+    "HamOptions"
+  ]
+}

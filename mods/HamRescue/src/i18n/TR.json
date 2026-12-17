@@ -1,0 +1,18 @@
+{
+  "구조 요청": "Kurtarma isteği",
+  "옆 칸을 눌러 R을 V로 보낸 뒤 G로 탈출한다.": "Bitişik karelere tıkla. R ile V'ye ulaş ve G'den çık.",
+  "길 1   불(F) 3   적(!) 4   X 통행 불가": "Yol 1   Ateş F 3   Düşman ! 4   Duvar X",
+  "현재 상황 복사": "Mevcut durumu kopyala",
+  "요청 또는 결과 붙여넣기": "İsteği veya sonucu yapıştır",
+  "다시 시작": "Yeniden başla",
+  "구조 결과 복사": "Kurtarma sonucunu kopyala",
+  "닫기": "Kapat",
+  "요청을 복사해 친구에게 보내거나 받은 코드를 붙여넣는다.": "İsteği kopyalayıp arkadaşına gönder veya aldığın kodu yapıştır.",
+  "일반 지도에서 연결된 빈칸 두 곳을 확보한다.": "Yerel haritada ulaşılabilir iki boş kare bul.",
+  "코드를 복사했다.": "Kod kopyalandı.",
+  "코드가 잘못됐거나 마지막 요청의 결과가 아니다.": "Kod geçersiz veya başka bir isteğe ait.",
+  "구조 성공! {0}턴": "{0} turda kurtarıldı!",
+  "HP {0}%   {1}/{2}턴": "HP {0}%   {1}/{2} tur",
+  "최단 기록 {0}턴": "Rekor: {0} tur",
+  "시간 초과": "Süre doldu"
+}

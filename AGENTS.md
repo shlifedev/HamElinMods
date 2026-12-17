@@ -5,6 +5,7 @@ This repository holds HolyHamster's mods for Elin, one folder per mod. These ins
 | Mod | Folder | What it is | Mod instructions |
 |---|---|---|---|
 | Elin Kit | `mods/HamElinKit/` | Multilingual in-game editor. Players edit items, characters and terrain, and experiment on copies of their saves. Its package folder is `ElinDevTools`. | `mods/HamElinKit/AGENTS.md` |
+| Ham Rescue | `mods/HamRescue/` | Share a local danger map and verify a friend’s turn-based rescue route. | `mods/HamRescue/AGENTS.md` |
 | Ham Smart Crafting | `mods/HamSmartCrafting/` | The Smart Craft ability: one crafting window for every station on the map, with stamina warnings. | `mods/HamSmartCrafting/AGENTS.md` |
 | Ham Smart Training | `mods/HamSmartTraining/` | The Smart Training ability: one training window for every trainer the character has a contract with. | `mods/HamSmartTraining/AGENTS.md` |
 | Ham Smart Storage | `mods/HamSmartStorage/` | The Smart Storage ability: one unified grid window with native drag-and-drop over reachable containers in your base or tent, plus read-only snapshots of visited bases and tents. | `mods/HamSmartStorage/AGENTS.md` |

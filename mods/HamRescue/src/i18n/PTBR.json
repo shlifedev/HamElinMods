@@ -1,0 +1,18 @@
+{
+  "구조 요청": "Pedido de resgate",
+  "옆 칸을 눌러 R을 V로 보낸 뒤 G로 탈출한다.": "Clique nas casas vizinhas. Leve R a V e saia por G.",
+  "길 1   불(F) 3   적(!) 4   X 통행 불가": "Via 1   Fogo F 3   Inimigo ! 4   Muro X",
+  "현재 상황 복사": "Copiar situação atual",
+  "요청 또는 결과 붙여넣기": "Colar pedido ou resultado",
+  "다시 시작": "Reiniciar",
+  "구조 결과 복사": "Copiar resultado do resgate",
+  "닫기": "Fechar",
+  "요청을 복사해 친구에게 보내거나 받은 코드를 붙여넣는다.": "Copie o pedido para enviar a um amigo ou cole o código recebido.",
+  "일반 지도에서 연결된 빈칸 두 곳을 확보한다.": "Encontre duas casas livres acessíveis no mapa local.",
+  "코드를 복사했다.": "Código copiado.",
+  "코드가 잘못됐거나 마지막 요청의 결과가 아니다.": "Código inválido ou resposta a outro pedido.",
+  "구조 성공! {0}턴": "Resgate em {0} turnos!",
+  "HP {0}%   {1}/{2}턴": "HP {0}%   {1}/{2} turnos",
+  "최단 기록 {0}턴": "Recorde: {0} turnos",
+  "시간 초과": "Tempo esgotado"
+}

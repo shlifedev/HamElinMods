@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "assembly": "Plugins.UI",
+      "type": "UIContextMenuManager",
+      "member": "Create",
+      "kind": "method",
+      "unique": true,
+      "params": [
+        "menuName"
+      ],
+      "usedIn": "src/Plugin.cs SystemMenu",
+      "why": "Open Ham Rescue from Ham in the Esc menu"
+    }
+  ]
+}

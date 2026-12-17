@@ -1,0 +1,18 @@
+{
+  "구조 요청": "Rettungsruf",
+  "옆 칸을 눌러 R을 V로 보낸 뒤 G로 탈출한다.": "Klicke auf Nachbarfelder. Führe R zu V und dann zu G.",
+  "길 1   불(F) 3   적(!) 4   X 통행 불가": "Weg 1   Feuer F 3   Feind ! 4   Wand X",
+  "현재 상황 복사": "Aktuelle Lage kopieren",
+  "요청 또는 결과 붙여넣기": "Ruf oder Ergebnis einfügen",
+  "다시 시작": "Neu starten",
+  "구조 결과 복사": "Rettungsergebnis kopieren",
+  "닫기": "Schließen",
+  "요청을 복사해 친구에게 보내거나 받은 코드를 붙여넣는다.": "Kopiere einen Ruf, um ihn zu senden, oder füge einen erhaltenen Code ein.",
+  "일반 지도에서 연결된 빈칸 두 곳을 확보한다.": "Finde zwei erreichbare freie Felder auf der lokalen Karte.",
+  "코드를 복사했다.": "Code kopiert.",
+  "코드가 잘못됐거나 마지막 요청의 결과가 아니다.": "Ungültiger Code oder Antwort auf einen anderen Ruf.",
+  "구조 성공! {0}턴": "Gerettet in {0} Zügen!",
+  "HP {0}%   {1}/{2}턴": "HP {0}%   {1}/{2} Züge",
+  "최단 기록 {0}턴": "Bestwert: {0} Züge",
+  "시간 초과": "Zeit abgelaufen"
+}
