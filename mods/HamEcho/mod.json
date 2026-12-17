@@ -1,0 +1,10 @@
+{
+  "name": "Ham Echo",
+  "version": "0.1",
+  "assembly": "HamEcho",
+  "namespace": "HamEcho",
+  "resourcePrefix": "HamEcho",
+  "packageFolder": "HamEcho",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu", "HamOptions"]
+}

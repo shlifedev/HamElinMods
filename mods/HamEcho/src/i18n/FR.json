@@ -1,0 +1,16 @@
+{
+  "P가 있는 칸을 누르면 대기, 옆 칸을 누르면 이동한다. 발판(a)에 가서 잔상을 남기면 다음 시도에 잔상이 이동을 반복해 문(A)을 연다. 모든 발판을 누른 채 X에 도착하자.": "Clique sur P pour attendre ou sur une case voisine pour bouger. Enregistre un écho sur une dalle (a). Il répétera tes pas et ouvrira la porte (A). Atteins X avec toutes les dalles enfoncées.",
+  "한 턴 취소": "Annuler le tour",
+  "현재 경로 지우기": "Effacer le trajet",
+  "잔상 남기기": "Enregistrer l’écho",
+  "방 초기화": "Réinitialiser la salle",
+  "잔상 복사": "Copier les échos",
+  "잔상 붙여넣기": "Coller les échos",
+  "잔상 코드를 복사했다.": "Code d’écho copié.",
+  "이 방에서 쓸 수 없는 코드다.": "Code invalide pour cette salle.",
+  "잔상을 불러왔다.": "Échos chargés.",
+  "방 {0}   턴 {1}/{2}   잔상 {3}/{4}": "Salle {0}   Tour {1}/{2}   Échos {3}/{4}",
+  "총 턴 {0}   최고 기록 {1}": "Total des tours {0}   Record {1}",
+  "성공! 다른 방 번호를 눌러 도전하자.": "Bravo ! Choisis une autre salle.",
+  "턴을 모두 썼다. 경로를 지우거나 취소하자.": "Plus de tours. Efface le trajet ou annule le tour."
+}

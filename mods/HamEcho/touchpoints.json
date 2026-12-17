@@ -1,0 +1,5 @@
+{
+  "entries": [
+    { "assembly": "Plugins.UI", "type": "UIContextMenuManager", "member": "Create", "kind": "method", "unique": true, "params": ["menuName"], "usedIn": "src/Plugin.cs SystemMenu", "why": "Open the puzzle from Ham in the Esc menu" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "P가 있는 칸을 누르면 대기, 옆 칸을 누르면 이동한다. 발판(a)에 가서 잔상을 남기면 다음 시도에 잔상이 이동을 반복해 문(A)을 연다. 모든 발판을 누른 채 X에 도착하자.": "Click P to wait or an adjacent tile to move. Reach a plate (a) and record an echo. Next run it repeats your moves to open the gate (A). Reach X with all plates held.",
+  "한 턴 취소": "Undo turn",
+  "현재 경로 지우기": "Clear current path",
+  "잔상 남기기": "Record echo",
+  "방 초기화": "Reset room",
+  "잔상 복사": "Copy echoes",
+  "잔상 붙여넣기": "Paste echoes",
+  "잔상 코드를 복사했다.": "Echo code copied.",
+  "이 방에서 쓸 수 없는 코드다.": "Invalid code for this room.",
+  "잔상을 불러왔다.": "Echoes loaded.",
+  "방 {0}   턴 {1}/{2}   잔상 {3}/{4}": "Room {0}   Turn {1}/{2}   Echoes {3}/{4}",
+  "총 턴 {0}   최고 기록 {1}": "Total turns {0}   Best {1}",
+  "성공! 다른 방 번호를 눌러 도전하자.": "Solved! Choose another room number.",
+  "턴을 모두 썼다. 경로를 지우거나 취소하자.": "No turns left. Clear your path or undo."
+}

@@ -1,0 +1,16 @@
+{
+  "P가 있는 칸을 누르면 대기, 옆 칸을 누르면 이동한다. 발판(a)에 가서 잔상을 남기면 다음 시도에 잔상이 이동을 반복해 문(A)을 연다. 모든 발판을 누른 채 X에 도착하자.": "Nhấn P để đợi hoặc ô bên cạnh để đi. Ghi bóng trên bàn đạp (a). Lượt sau bóng sẽ lặp lại các bước và mở cửa (A). Đến X khi mọi bàn đạp đều được nhấn.",
+  "한 턴 취소": "Hoàn tác lượt",
+  "현재 경로 지우기": "Xóa đường hiện tại",
+  "잔상 남기기": "Ghi bóng",
+  "방 초기화": "Đặt lại phòng",
+  "잔상 복사": "Sao chép bóng",
+  "잔상 붙여넣기": "Dán bóng",
+  "잔상 코드를 복사했다.": "Đã sao chép mã bóng.",
+  "이 방에서 쓸 수 없는 코드다.": "Mã không hợp lệ cho phòng này.",
+  "잔상을 불러왔다.": "Đã tải bóng.",
+  "방 {0}   턴 {1}/{2}   잔상 {3}/{4}": "Phòng {0}   Lượt {1}/{2}   Bóng {3}/{4}",
+  "총 턴 {0}   최고 기록 {1}": "Tổng lượt {0}   Kỷ lục {1}",
+  "성공! 다른 방 번호를 눌러 도전하자.": "Thành công! Chọn số phòng khác.",
+  "턴을 모두 썼다. 경로를 지우거나 취소하자.": "Hết lượt. Xóa đường hoặc hoàn tác."
+}

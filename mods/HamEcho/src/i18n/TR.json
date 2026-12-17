@@ -1,0 +1,16 @@
+{
+  "P가 있는 칸을 누르면 대기, 옆 칸을 누르면 이동한다. 발판(a)에 가서 잔상을 남기면 다음 시도에 잔상이 이동을 반복해 문(A)을 연다. 모든 발판을 누른 채 X에 도착하자.": "Beklemek için P'ye, ilerlemek için bitişik kareye tıkla. Plakada (a) yankı kaydet. Yankı adımlarını tekrarlayıp kapıyı (A) açar. Tüm plakalar basılıyken X'e ulaş.",
+  "한 턴 취소": "Hamleyi geri al",
+  "현재 경로 지우기": "Şimdiki yolu sil",
+  "잔상 남기기": "Yankıyı kaydet",
+  "방 초기화": "Odayı sıfırla",
+  "잔상 복사": "Yankıları kopyala",
+  "잔상 붙여넣기": "Yankıları yapıştır",
+  "잔상 코드를 복사했다.": "Yankı kodu kopyalandı.",
+  "이 방에서 쓸 수 없는 코드다.": "Bu oda için kod geçersiz.",
+  "잔상을 불러왔다.": "Yankılar yüklendi.",
+  "방 {0}   턴 {1}/{2}   잔상 {3}/{4}": "Oda {0}   Tur {1}/{2}   Yankı {3}/{4}",
+  "총 턴 {0}   최고 기록 {1}": "Toplam tur {0}   Rekor {1}",
+  "성공! 다른 방 번호를 눌러 도전하자.": "Çözüldü! Başka bir oda seç.",
+  "턴을 모두 썼다. 경로를 지우거나 취소하자.": "Tur kalmadı. Yolu sil veya geri al."
+}

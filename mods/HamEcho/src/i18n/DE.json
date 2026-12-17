@@ -1,0 +1,16 @@
+{
+  "P가 있는 칸을 누르면 대기, 옆 칸을 누르면 이동한다. 발판(a)에 가서 잔상을 남기면 다음 시도에 잔상이 이동을 반복해 문(A)을 연다. 모든 발판을 누른 채 X에 도착하자.": "Klicke auf P zum Warten oder auf ein Nachbarfeld zum Gehen. Nimm auf einer Platte (a) ein Echo auf. Es wiederholt deine Schritte und öffnet das Tor (A). Erreiche X, während alle Platten gedrückt sind.",
+  "한 턴 취소": "Zug zurück",
+  "현재 경로 지우기": "Aktuellen Weg löschen",
+  "잔상 남기기": "Echo aufnehmen",
+  "방 초기화": "Raum zurücksetzen",
+  "잔상 복사": "Echos kopieren",
+  "잔상 붙여넣기": "Echos einfügen",
+  "잔상 코드를 복사했다.": "Echo-Code kopiert.",
+  "이 방에서 쓸 수 없는 코드다.": "Ungültiger Code für diesen Raum.",
+  "잔상을 불러왔다.": "Echos geladen.",
+  "방 {0}   턴 {1}/{2}   잔상 {3}/{4}": "Raum {0}   Zug {1}/{2}   Echos {3}/{4}",
+  "총 턴 {0}   최고 기록 {1}": "Züge gesamt {0}   Rekord {1}",
+  "성공! 다른 방 번호를 눌러 도전하자.": "Gelöst! Wähle eine andere Raumnummer.",
+  "턴을 모두 썼다. 경로를 지우거나 취소하자.": "Keine Züge mehr. Weg löschen oder Zug zurücknehmen."
+}
