@@ -1,0 +1,10 @@
+{
+  "name": "Ham Draft",
+  "version": "0.1",
+  "assembly": "HamDraft",
+  "namespace": "HamDraft",
+  "resourcePrefix": "HamDraft",
+  "packageFolder": "HamDraft",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}
