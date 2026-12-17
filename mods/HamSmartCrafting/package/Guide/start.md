@@ -8,3 +8,4 @@ Open it with **Smart Craft** next to **Quick Craft** in the ability list. You ca
 
 - Only stations your character can walk to work from where you stand.
 - Processing stations such as the sawmill open from the same list.
+- In **Keep ingredients**, exclude an ingredient from this recipe or set how many to keep in each stack.

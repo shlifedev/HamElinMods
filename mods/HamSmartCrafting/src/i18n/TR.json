@@ -47,5 +47,15 @@
  "안전 수량 {0}": "Güvenli: {0}",
  "부족한 소재를 누르면 그 제조법으로 이동한다.": "Eksik malzemeye tıklayınca o tarife gidilir.",
  "{0}번째 제작에서 과로사할 수 있다. 정말로 제작할 거야?": "{0}. üretimde aşırı yorgunluktan ölebilirsin. Yine de üretilsin mi?",
- "스태미나가 바닥나 가공을 멈췄다. (스태미나 {0})": "Dayanıklılık bitti. İşleme durduruldu. (Dayanıklılık {0})"
+ "스태미나가 바닥나 가공을 멈췄다. (스태미나 {0})": "Dayanıklılık bitti. İşleme durduruldu. (Dayanıklılık {0})",
+ "아껴 둘 소재": "Malzeme ayır",
+ "소재 선택 필요": "Malzeme seç",
+ "제외": "Hariç",
+ "이 제조법에서 제외": "Bu tarifte kullanma",
+ "남겨 둘 최소 수량": "Ayrılacak en az miktar",
+ "0 이상의 정수를 입력한다.": "0 veya daha büyük bir tam sayı gir.",
+ "이 소재 제한 해제": "Bu sınırı kaldır",
+ "이 제조법의 제한 모두 해제": "Bu tarifin tüm sınırlarını kaldır",
+ "이 제조법의 소재 제한을 모두 해제할 거야?": "Bu tarifin tüm malzeme sınırları kaldırılsın mı?",
+ "선택한 소재로는 이 수량을 만들 수 없다.": "Seçilen malzemeler bu miktar için yeterli değil."
 }

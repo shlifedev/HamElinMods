@@ -48,6 +48,26 @@ call|HamSmartCrafting.Automation|Run|order
 # Stamina warning, safe quantity and a craft at a station three tiles away.
 call|HamSmartCrafting.Automation|Run|select|door_grass
 call|HamSmartCrafting.Automation|Run|expect|recipe=door_grass
+# This config is a copy. Clear any limits the save already uses for this recipe.
+call|HamSmartCrafting.Automation|Run|limits|clear
+set-pc|stamina|20
+call|HamSmartCrafting.Automation|Run|count|1
+call|HamSmartCrafting.Automation|Run|limits|0|-1
+call|HamSmartCrafting.Automation|Run|expect|safe=0 limits=[-1
+call|HamSmartCrafting.Automation|Run|craft
+call|HamSmartCrafting.Automation|Run|expect-idle
+wait|20
+shot|03b-excluded
+close-layer
+call|HamSmartCrafting.Automation|Run|open
+wait|20
+call|HamSmartCrafting.Automation|Run|expect|recipe=door_grass
+call|HamSmartCrafting.Automation|Run|expect|safe=0 limits=[-1
+call|HamSmartCrafting.Automation|Run|limits|0|2147483647
+call|HamSmartCrafting.Automation|Run|expect|safe=0 limits=[2147483647
+call|HamSmartCrafting.Automation|Run|craft
+call|HamSmartCrafting.Automation|Run|expect-idle
+call|HamSmartCrafting.Automation|Run|limits|clear
 set-pc|stamina|3
 call|HamSmartCrafting.Automation|Run|count|4
 call|HamSmartCrafting.Automation|Run|expect|HP

@@ -47,5 +47,15 @@
  "안전 수량 {0}": "Safe: {0}",
  "부족한 소재를 누르면 그 제조법으로 이동한다.": "Click a missing ingredient to jump to its recipe.",
  "{0}번째 제작에서 과로사할 수 있다. 정말로 제작할 거야?": "Craft #{0} may kill you from overwork. Really craft?",
- "스태미나가 바닥나 가공을 멈췄다. (스태미나 {0})": "Out of stamina. Processing stopped. (Stamina {0})"
+ "스태미나가 바닥나 가공을 멈췄다. (스태미나 {0})": "Out of stamina. Processing stopped. (Stamina {0})",
+ "아껴 둘 소재": "Keep ingredients",
+ "소재 선택 필요": "Select ingredients",
+ "제외": "Excluded",
+ "이 제조법에서 제외": "Exclude from this recipe",
+ "남겨 둘 최소 수량": "Minimum to keep",
+ "0 이상의 정수를 입력한다.": "Enter a whole number of 0 or more.",
+ "이 소재 제한 해제": "Remove this limit",
+ "이 제조법의 제한 모두 해제": "Clear all limits for this recipe",
+ "이 제조법의 소재 제한을 모두 해제할 거야?": "Remove all ingredient limits for this recipe?",
+ "선택한 소재로는 이 수량을 만들 수 없다.": "The selected ingredients cannot cover this batch."
 }

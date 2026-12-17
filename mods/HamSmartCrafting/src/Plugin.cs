@@ -19,7 +19,7 @@ namespace HamSmartCrafting {
         internal static List<string> HookFailures { get { return HamHooks.Failures; } }
         internal static string DataDir => Path.Combine(CorePath.RootData, "HamSmartAbilities");
         internal BepInEx.Configuration.ConfigEntry<bool> CraftableFirst, ConfirmLethal, StopBeforeExhaustion;
-        internal BepInEx.Configuration.ConfigEntry<string> Favorites;
+        internal BepInEx.Configuration.ConfigEntry<string> Favorites, IngredientLimits;
         Harmony harmony;
 
         void Awake() {
@@ -28,6 +28,7 @@ namespace HamSmartCrafting {
             ConfirmLethal = Config.Bind("General", "ConfirmLethalCraft", true, "Ask before starting a batch that could kill the character through exhaustion.");
             StopBeforeExhaustion = Config.Bind("General", "StopProcessingBeforeExhaustion", true, "Do not start or repeat processing (sawmill, spinner, ...) that could bring stamina below zero.");
             Favorites = Config.Bind("General", "Favorites", "", "Starred sidebar rows, separated by commas, such as st:workbench,pr:sawmill,cat:meal.");
+            IngredientLimits = Config.Bind("General", "IngredientLimits", "", "Smart Craft ingredient rules, edited on each recipe. -1 excludes a material, a positive number keeps that many per selected stack.");
             harmony = new Harmony(Id);
             // The ability's row, names and icon, and a save file that never holds it as a hot bar
             // slot; see shared/HamAbility.

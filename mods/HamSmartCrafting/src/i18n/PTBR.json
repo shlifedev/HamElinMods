@@ -47,5 +47,15 @@
  "안전 수량 {0}": "Seguro: {0}",
  "부족한 소재를 누르면 그 제조법으로 이동한다.": "Clique em um material em falta para ir à receita dele.",
  "{0}번째 제작에서 과로사할 수 있다. 정말로 제작할 거야?": "Na criação nº {0}, você pode morrer de exaustão. Criar mesmo assim?",
- "스태미나가 바닥나 가공을 멈췄다. (스태미나 {0})": "Estamina esgotada. Processamento interrompido. (Estamina {0})"
+ "스태미나가 바닥나 가공을 멈췄다. (스태미나 {0})": "Estamina esgotada. Processamento interrompido. (Estamina {0})",
+ "아껴 둘 소재": "Reservar ingredientes",
+ "소재 선택 필요": "Escolha os ingredientes",
+ "제외": "Excluído",
+ "이 제조법에서 제외": "Excluir desta receita",
+ "남겨 둘 최소 수량": "Mínimo a guardar",
+ "0 이상의 정수를 입력한다.": "Digite um número inteiro igual ou maior que 0.",
+ "이 소재 제한 해제": "Remover este limite",
+ "이 제조법의 제한 모두 해제": "Remover todos os limites desta receita",
+ "이 제조법의 소재 제한을 모두 해제할 거야?": "Remover todos os limites de ingredientes desta receita?",
+ "선택한 소재로는 이 수량을 만들 수 없다.": "Os ingredientes escolhidos não bastam para essa quantidade."
 }

@@ -10,7 +10,7 @@ namespace HamSmartCrafting {
     internal static partial class SmartCraft {
         internal static LayerDragGrid Processing;
         internal static Station ProcessingStation;
-        static bool confirmed;
+        static LayerCraft confirmed;
         static Thing burning; // the station whose fire the log has named
         static float lastStopNote;
         static string lastWarning = "", lastStationLine = "";
@@ -88,10 +88,11 @@ namespace HamSmartCrafting {
             block.Find("Stamina").GetComponent<Text>().text = SmartText.T("스태미나 {0}/{1}", pc.stamina.value, pc.stamina.max);
 
             string warning = "";
-            int safeCount = 0;
+            int safeCount = 0, staminaCount = 0;
             bool lethal = false;
             if (layer.inputNum.Num > 0) {
                 var forecast = ForecastOf(layer);
+                staminaCount = forecast.Safe;
                 lethal = forecast.Lethal;
                 if (forecast.Lethal) warning = SmartText.T("{0}번째 제작에서 과로사할 수 있다. (HP {1})", forecast.DeathAt, pc.hp);
                 else if (forecast.Risky) warning = SmartText.T("{0}번째 제작부터 스태미나가 바닥나 HP가 깎인다. (예상 피해 {1} / HP {2})", forecast.HurtAt, forecast.Damage, pc.hp);
@@ -102,8 +103,20 @@ namespace HamSmartCrafting {
             warnText.color = lethal ? Ui.Bad : Ui.Warn;
             warnText.gameObject.SetActive(warning.Length > 0);
             var safe = block.Find("Safe");
-            safe.gameObject.SetActive(safeCount > 0);
-            if (safeCount > 0) safe.GetComponentInChildren<Text>().text = SmartText.T("안전 수량 {0}", safeCount);
+            float height = LineHeight + (warning.Length > 0 ? WarnHeight : 0);
+            bool limits = HasLimits(layer);
+            if (limits) {
+                var plan = new IngredientPlan(layer.recipe, Math.Max(1, layer.inputNum.Num));
+                safeCount = SafeWithLimits(layer, plan, staminaCount);
+                DrawLimits(block, layer, plan, height + 2);
+                ((RectTransform)safe).anchoredPosition = new Vector2(0, -height - 2);
+                height += IngredientHeight;
+            }
+            safe.gameObject.SetActive(limits || safeCount > 0);
+            if (limits || safeCount > 0) {
+                safe.GetComponent<Button>().interactable = safeCount > 0;
+                safe.GetComponentInChildren<Text>(true).text = SmartText.T("안전 수량 {0}", safeCount);
+            }
 
             bool jump = smart && DecorateIngredients(layer);
             var hint = block.Find("Hint").GetComponent<Text>();
@@ -111,7 +124,7 @@ namespace HamSmartCrafting {
             hint.gameObject.SetActive(jump);
 
             // The panel's layout reads each child's own size, so the block is resized directly.
-            float height = LineHeight + (warning.Length > 0 ? WarnHeight : 0) + (jump ? HintHeight : 0);
+            if (jump) height += HintHeight;
             if (!Mathf.Approximately(block.sizeDelta.y, height)) {
                 block.sizeDelta = new Vector2(InfoWidth, height);
                 block.RebuildLayoutTo<LayerCraft>();
@@ -120,10 +133,11 @@ namespace HamSmartCrafting {
 
         static void ApplySafeCount(LayerCraft layer) {
             if (!layer || layer.recipe == null) return;
-            var forecast = ForecastOf(layer);
-            if (forecast.Safe < 1) return;
+            int safe = Mathf.Min(ForecastOf(layer).Safe, layer.inputNum.max);
+            if (HasLimits(layer)) safe = SafeWithLimits(layer, new IngredientPlan(layer.recipe, Math.Max(1, layer.inputNum.Num)), safe);
+            if (safe < 1) { layer.RefreshProduct(); return; }
             SE.Click();
-            layer.inputNum.Num = Mathf.Min(forecast.Safe, layer.inputNum.max);
+            layer.inputNum.Num = safe;
             layer.RefreshProduct();
         }
 
@@ -149,7 +163,6 @@ namespace HamSmartCrafting {
 
         // Runs before the game starts a batch. False cancels the click.
         internal static bool BeforeCraft(LayerCraft layer) {
-            if (confirmed) { confirmed = false; craftable.Clear(); return true; }
             if (layer == Layer) {
                 // The game crafts at layer.factory, and by hand without one. So the station that came
                 // with the picked recipe is checked against it, and a window without a recipe, as
@@ -162,16 +175,20 @@ namespace HamSmartCrafting {
                     Say(there ? SmartText.T("길이 막힌 설비: {0}", station.Name) : SmartText.T("이 맵에 없는 설비: {0}", station.Name));
                     return false;
                 }
+                if (!AllowIngredients(layer)) return false;
             }
             if (layer.recipe == null) return true;
-            if (layer.inputNum.Num > 0 && Plugin.Instance.ConfirmLethal.Value) {
+            if (layer != confirmed && layer.inputNum.Num > 0 && Plugin.Instance.ConfirmLethal.Value) {
                 var forecast = ForecastOf(layer);
                 if (forecast.Lethal) {
+                    var recipe = layer.recipe;
+                    int count = layer.inputNum.Num;
                     Dialog.YesNo(SmartText.T("{0}번째 제작에서 과로사할 수 있다. 정말로 제작할 거야?", forecast.DeathAt), () => {
-                        if (!layer) return;
-                        confirmed = true;
-                        layer.OnClickCraft();
-                        confirmed = false;
+                        if (!layer || layer.recipe != recipe || layer.inputNum.Num != count) return;
+                        // Confirm only the stamina risk. Check the station and the selected stacks again.
+                        confirmed = layer;
+                        try { layer.OnClickCraft(); }
+                        finally { confirmed = null; }
                     });
                     return false;
                 }
@@ -364,6 +381,18 @@ namespace HamSmartCrafting {
                     return target.Processing != null ? "processing " + target.Name : State();
                 }
                 case "back": GoBack(); return State();
+                case "limits": {
+                    var recipe = Layer.recipe;
+                    if (p[1] == "clear") ClearLimits(Layer, recipe);
+                    else if (p[1] == "show") OpenLimits(Layer);
+                    else {
+                        var stack = new IngredientPlan(recipe, 1).Stacks[int.Parse(p[1])];
+                        int limit = int.Parse(p[2]);
+                        if (limit < IngredientLimits.Excluded) return "ERROR invalid ingredient limit";
+                        ChangeLimit(Layer, recipe, stack.Key, limit);
+                    }
+                    return State();
+                }
                 case "safe": ApplySafeCount(Layer); return State();
                 case "craft": Layer.OnClickCraft(); return "craft requested";
                 case "state": return State();
@@ -419,9 +448,15 @@ namespace HamSmartCrafting {
             if (!Layer) return "closed";
             var recipe = Layer.recipe;
             int rows = Layer.list.objects.Count(o => !ReferenceEquals(o, separator));
+            string limits = "";
+            if (recipe != null && HasLimits(Layer)) {
+                var plan = new IngredientPlan(recipe, Math.Max(1, Layer.inputNum.Num));
+                limits = " safe=" + SafeWithLimits(Layer, plan, ForecastOf(Layer).Safe)
+                    + " limits=[" + string.Join(",", plan.Stacks.Select(s => s.Limit.ToString())) + "]";
+            }
             return "node=" + Node + " rows=" + rows + " blocked=" + blockedCount + " recipe=" + (recipe == null ? "-" : recipe.id)
                 + " factory=" + (Layer.factory == null ? "-" : Layer.factory.id) + " num=" + Layer.inputNum.Num + "/" + Layer.inputNum.max
-                + " back=" + backStack.Count + " line=[" + lastStationLine + "] warn=[" + lastWarning + "]";
+                + " back=" + backStack.Count + " line=[" + lastStationLine + "] warn=[" + lastWarning + "]" + limits;
         }
     }
 

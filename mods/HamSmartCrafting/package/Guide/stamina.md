@@ -7,3 +7,4 @@ Crafting consumes stamina per item. Once stamina runs out, further items drain H
 - Displays directly above the quantity which item begins draining HP.
 - **Safe** sets the maximum quantity that keeps stamina at zero or above.
 - Prompts once more before starting a batch that can be fatal.
+- **Safe** also respects ingredient limits in **Smart Craft**.

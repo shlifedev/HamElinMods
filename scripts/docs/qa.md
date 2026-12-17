@@ -142,6 +142,7 @@ Ham Smart Crafting steps, each written as `call|HamSmartCrafting.Automation|Run|
 | `tree` | Log the player position, the categories and every station with its state, distance, recipe count and position. |
 | `node\|all`, `node\|cat:<categoryId>`, `node\|st:<stationId>`, `node\|pr:<stationId>` | Click a sidebar row. `pr:` opens the processing window of that station. |
 | `select\|recipeId`, `count\|n`, `safe`, `craft` | Select a recipe, set the quantity, press the safe quantity button or press Craft. |
+| `limits\|show`, `limits\|clear`, `limits\|index\|n` | Show the ingredient menu, clear this recipe's rules or set the reserve for a selected stack (zero-based, `-1` excludes it, `0` removes the limit). Check `safe=` and `limits=[…]` with `expect`. |
 | `order`, `search\|text` | Toggle "Craftable first" or type in the search box. |
 | `favorites\|key,key…`, `star\|key`, `expect-favorites\|key,key…` | Set the favorites (empty clears them; the isolated player starts with the live game's list), toggle the star of a sidebar row such as `pr:sawmill`, or fail unless the favorites are exactly this list in this order. |
 | `jumps`, `jump\|ingredientIndex`, `back` | List the jump target of each ingredient, follow one, or go back. |

@@ -47,5 +47,15 @@
  "안전 수량 {0}": "An toàn: {0}",
  "부족한 소재를 누르면 그 제조법으로 이동한다.": "Bấm vào nguyên liệu còn thiếu để chuyển đến công thức của nó.",
  "{0}번째 제작에서 과로사할 수 있다. 정말로 제작할 거야?": "Ở lần chế tạo thứ {0}, bạn có thể chết vì kiệt sức. Vẫn chế tạo chứ?",
- "스태미나가 바닥나 가공을 멈췄다. (스태미나 {0})": "Thể lực đã cạn. Đã dừng gia công. (Thể lực {0})"
+ "스태미나가 바닥나 가공을 멈췄다. (스태미나 {0})": "Thể lực đã cạn. Đã dừng gia công. (Thể lực {0})",
+ "아껴 둘 소재": "Để dành nguyên liệu",
+ "소재 선택 필요": "Chọn nguyên liệu",
+ "제외": "Đã loại",
+ "이 제조법에서 제외": "Loại khỏi công thức này",
+ "남겨 둘 최소 수량": "Số lượng tối thiểu cần giữ",
+ "0 이상의 정수를 입력한다.": "Nhập số nguyên lớn hơn hoặc bằng 0.",
+ "이 소재 제한 해제": "Bỏ giới hạn này",
+ "이 제조법의 제한 모두 해제": "Bỏ mọi giới hạn cho công thức này",
+ "이 제조법의 소재 제한을 모두 해제할 거야?": "Bỏ mọi giới hạn nguyên liệu cho công thức này?",
+ "선택한 소재로는 이 수량을 만들 수 없다.": "Nguyên liệu đã chọn không đủ để chế tạo số lượng này."
 }

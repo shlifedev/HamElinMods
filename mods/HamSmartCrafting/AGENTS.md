@@ -13,6 +13,8 @@ Smart Training began here and is a mod of its own now, `mods/HamSmartTraining/`:
 | `src/Stations.cs` | Scan of the map: hand crafting, installed and carried stations, reachability, stations known only from recipes |
 | `src/SmartCraft.cs` | The recipe window: one list over all stations, order toggle, station per recipe |
 | `src/SmartCraftParts.cs` | Product panel additions, ingredient jump, processing windows, Harmony entry points and test steps |
+| `src/IngredientPlan.cs` | Per-recipe exclusions and reserves, stack projections and safe batch limits |
+| `src/IngredientMenu.cs` | Product panel summary, the ingredient menu and the check on Craft |
 | `src/TreePanel.cs` | The sidebar tree of stations and categories |
 | `src/Stamina.cs` | Forecast of stamina and HP over a batch |
 | `src/Ui.cs` | Small uGUI builders that borrow the game's font and sprites |
@@ -60,6 +62,10 @@ Korean is the source language. Write in-game text in the plain style of the game
 The user asked for a very short guide, because the mod is intuitive: two pages, `start` (Smart Craft: how to open it and what the window does) and `stamina` (the stamina warnings), each with one clip and a few lines. Leave out what a player sees for themselves or finds in the settings window, such as sidebar states, tables of settings, colors, a FAQ and edge cases. `Guide/clips/` holds the clips, recorded in the isolated player with the game in English and referenced as `clips/<name>.webm` from every language. `scripts/qa/scenarios/smart-crafting-clips.txt` records them and `scripts/qa/Clip.ps1` encodes them (`scripts/docs/qa.md`, Record a clip): `smart-craft.webm` is the whole window scaled to 960 wide, `stamina.webm` the lower part of the product panel at its own size. Record them again when what they show changes. When player-visible behavior changes, change the guide pages in all five languages together with `package/USAGE.md`. Check the pages with `scripts/qa/scenarios/smart-crafting-guide.txt` (the `guide|book|HamSmartAbilities|<page>` step of this mod's test entry), and the entry and the window with `scripts/qa/scenarios/ham-guide-entry.txt`.
 
 ## Checks
+
+Run `pwsh mods/HamSmartCrafting/tests/CheckIngredients.ps1` without Elin to check the shipped reserve calculations and stamina forecast against small game data fixtures.
+In the game, check ingredient menu clicks, entering a minimum, and a shared stack in multiple slots.
+The window inspects the stacks the game selected and must never pick a replacement.
 
 The QA harness drives Elin Kit and loads this mod beside it. Build both mods first, then run the scenario, which calls `HamSmartCrafting.Automation.Run`:
 

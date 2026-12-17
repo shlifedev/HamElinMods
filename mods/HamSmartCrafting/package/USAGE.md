@@ -47,6 +47,27 @@ Sawmills, looms, stonecutters and similar stations do not have recipe lists. Cli
 
 When an ingredient is missing and something on this map can make it, its slot shows a hammer. Click the hammer, or the empty slot, to jump to that recipe. If a processing station makes it, that station opens. **Back** at the top of the product panel returns to the recipe you came from.
 
+## Keep ingredients
+
+Open **Keep ingredients** in the Smart Craft product panel.
+Choose a selected stack, then **Exclude from this recipe** or **Minimum to keep**.
+Enter a whole number for the minimum left in each matching stack, or 0 to remove the rule.
+You can also clear all limits for that recipe, including those on ingredients no longer selected.
+These rules follow the recipe, item, material and variant across saves, like sidebar favorites.
+They do not change the game's Quick Craft or processor windows.
+
+The panel previews the stack that limits the batch.
+Open the menu for every selected stack.
+For example, `11 → 5 · ≥ 5` means the batch would use 6 of 11 and leave the required 5.
+Two slots that use the same stack count together.
+Other stacks, even of the same material, never make up a shortage.
+The mod does not swap ingredients or qualities.
+
+A red preview means you need a smaller batch or another selection.
+**Safe** respects the selected stacks, reserves, station, game's quantity limit and stamina.
+A missing ingredient, an inaccessible container or an excluded material can bring it down to zero.
+**Craft** checks the current selection again and stops before spending protected ingredients, even after a stamina confirmation.
+
 ## Stamina warnings
 
 Crafting costs stamina once per item. When stamina is below zero, each further item costs HP, and a long batch can kill the character. The mod shows this before you start, in this window and in every other crafting window of the game.
@@ -54,7 +75,7 @@ Crafting costs stamina once per item. When stamina is below zero, each further i
 - The product panel shows your current stamina.
 - An orange line tells you from which item the batch starts to cost HP and how much damage to expect.
 - A red line tells you at which item the character could die.
-- **Safe** sets the largest quantity that keeps stamina at zero or above.
+- **Safe** keeps stamina at zero or above and also respects ingredient limits in Smart Craft.
 - Starting a batch that could kill the character asks for confirmation.
 - At processing stations the game repeats until the ingredients run out. The mod does not start a round that could bring stamina below zero, the first one included, and says so in the log. The things stay in the slots of the window.
 
@@ -66,7 +87,7 @@ Press **Esc**, open **Ham** and choose **Ham Guide**. The guide explains Smart C
 
 ## Settings
 
-Press **Esc**, open **Ham** and choose its first entry. The settings window of the Ham mods opens, which looks like the game's own settings. **Smart Crafting** on the left has three switches, all on by default. A change applies at once, and the button under the window puts the page back to its defaults. **Ham** is a submenu that Ham mods share. The same switches and the list of favorites are in `BepInEx/config/ham.elin.smartabilities.cfg`.
+Press **Esc**, open **Ham** and choose its first entry. The settings window of the Ham mods opens, which looks like the game's own settings. **Smart Crafting** on the left has three switches, all on by default. A change applies at once, and the button under the window puts the page back to its defaults. **Ham** is a submenu that Ham mods share. The same switches, favorites and ingredient limits are in `BepInEx/config/ham.elin.smartabilities.cfg`.
 
 | Setting | Effect |
 |---|---|
@@ -74,6 +95,7 @@ Press **Esc**, open **Ham** and choose its first entry. The settings window of t
 | `ConfirmLethalCraft` | Ask before a batch that could kill the character. |
 | `StopProcessingBeforeExhaustion` | Do not start or repeat processing that could bring stamina below zero. |
 | `Favorites` | The starred sidebar rows. The stars in the window edit it. |
+| `IngredientLimits` | The exclusions and minimum quantities set in **Keep ingredients**. |
 
 ## Removing the mod
 

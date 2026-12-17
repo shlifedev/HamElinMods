@@ -23,6 +23,7 @@ Player-facing changes to Ham Smart Crafting, newest first, in one section per `<
 - Typing in the search box does less work on maps with many recipes.
 
 ### Smart Craft
+- **Keep ingredients** excludes materials or keeps a minimum quantity for each recipe. Preview what a batch would leave and use **Safe** to respect both the selected ingredients and stamina. Smart Craft stops before using a protected ingredient.
 - Updated the Workshop thumbnail with a red double frame, radial highlight, and a pixel-art pink hamster-beaver crafter mascot above the crafting windows.
 - New ability **Smart Craft**, always known, next to Quick Craft. It opens one window with the recipes of every crafting station on the current map, plus the ones you can make by hand.
 - Its icon is the Quick Craft hammer on a red stone, so you can tell the two apart in the list and on the hot bar.

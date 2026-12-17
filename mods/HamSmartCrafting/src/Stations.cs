@@ -130,7 +130,7 @@ namespace HamSmartCrafting {
         }
 
         // Walking steps to the station, or -1 when no path leads there.
-        static int Steps(Thing thing) {
+        internal static int Steps(Thing thing) {
             var pc = EClass.pc;
             int direct = pc.pos.Distance(thing.pos);
             if (direct <= 1) return direct;
