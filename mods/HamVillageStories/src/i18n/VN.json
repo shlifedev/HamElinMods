@@ -1,0 +1,21 @@
+{
+  "기록 오류. 로그를 확인하세요.": "Ghi thất bại. Hãy kiểm tra nhật ký.",
+  "게임을 불러오세요.": "Hãy tải trò chơi.",
+  "최신 기록": "Bản ghi mới hơn",
+  "이전 기록": "Bản ghi cũ hơn",
+  "마을 소식": "Tin trong làng",
+  "거점에서 주민을 만나면 소식이 실립니다.": "Ghé căn cứ có cư dân để thu thập tin tức.",
+  "첫 소식 · 마을에서 주민 {0}명 확인.": "Bản tin đầu · Số cư dân có mặt trong làng: {0}.",
+  "{0}, 마을에서 이동하는 모습이 보였다.": "{0} đang di chuyển trong làng.",
+  "{0}, 레벨 {1} 달성!": "{0} đã đạt cấp {1}!",
+  "{0}, 낚시에 한창.": "{0} đang câu cá.",
+  "{0}, 식사 중.": "{0} đang dùng bữa.",
+  "{0}, 마을에서 연주 중.": "{0} đang chơi nhạc trong làng.",
+  "{0}, 밭일에 한창.": "{0} đang làm đồng.",
+  "{0}, 제작에 몰두.": "{0} đang chế tác.",
+  "{0}, 동물을 돌보는 중.": "{0} đang chăm sóc vật nuôi.",
+  "{0}, 청소에 나섰다.": "{0} đang dọn dẹp.",
+  "{0}, 명상 중.": "{0} đang thiền.",
+  "{0}, 채굴에 한창.": "{0} đang khai mỏ.",
+  "{0}, 채집 중.": "{0} đang thu thập tài nguyên."
+}

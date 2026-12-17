@@ -1,0 +1,21 @@
+{
+  "기록 오류. 로그를 확인하세요.": "Recording failed. Check the log.",
+  "게임을 불러오세요.": "Load a game.",
+  "최신 기록": "Newer entries",
+  "이전 기록": "Older entries",
+  "마을 소식": "Village news",
+  "거점에서 주민을 만나면 소식이 실립니다.": "Visit a base with residents to collect news.",
+  "첫 소식 · 마을에서 주민 {0}명 확인.": "First report · Residents seen in the village: {0}.",
+  "{0}, 마을에서 이동하는 모습이 보였다.": "{0} was on the move in the village.",
+  "{0}, 레벨 {1} 달성!": "{0} reached level {1}!",
+  "{0}, 낚시에 한창.": "{0} was fishing.",
+  "{0}, 식사 중.": "{0} was having a meal.",
+  "{0}, 마을에서 연주 중.": "{0} was playing music in the village.",
+  "{0}, 밭일에 한창.": "{0} was working the land.",
+  "{0}, 제작에 몰두.": "{0} was busy crafting.",
+  "{0}, 동물을 돌보는 중.": "{0} was tending to animals.",
+  "{0}, 청소에 나섰다.": "{0} was cleaning up.",
+  "{0}, 명상 중.": "{0} was meditating.",
+  "{0}, 채굴에 한창.": "{0} was mining.",
+  "{0}, 채집 중.": "{0} was gathering resources."
+}

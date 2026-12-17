@@ -1,0 +1,10 @@
+{
+  "name": "Ham Village Stories",
+  "version": "0.1",
+  "assembly": "HamVillageStories",
+  "namespace": "HamVillageStories",
+  "resourcePrefix": "HamVillageStories",
+  "packageFolder": "HamVillageStories",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu", "HamOptions"]
+}

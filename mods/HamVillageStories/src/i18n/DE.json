@@ -1,0 +1,21 @@
+{
+  "기록 오류. 로그를 확인하세요.": "Aufzeichnung fehlgeschlagen. Prüfe das Protokoll.",
+  "게임을 불러오세요.": "Lade einen Spielstand.",
+  "최신 기록": "Neuere Einträge",
+  "이전 기록": "Ältere Einträge",
+  "마을 소식": "Dorfzeitung",
+  "거점에서 주민을 만나면 소식이 실립니다.": "Besuche einen Stützpunkt mit Bewohnern für neue Meldungen.",
+  "첫 소식 · 마을에서 주민 {0}명 확인.": "Erste Meldung · Bewohner vor Ort: {0}.",
+  "{0}, 마을에서 이동하는 모습이 보였다.": "{0} war im Dorf unterwegs.",
+  "{0}, 레벨 {1} 달성!": "{0} erreichte Stufe {1}!",
+  "{0}, 낚시에 한창.": "{0} war beim Angeln.",
+  "{0}, 식사 중.": "{0} war beim Essen.",
+  "{0}, 마을에서 연주 중.": "{0} machte Musik im Dorf.",
+  "{0}, 밭일에 한창.": "{0} arbeitete auf dem Feld.",
+  "{0}, 제작에 몰두.": "{0} war mit Handwerk beschäftigt.",
+  "{0}, 동물을 돌보는 중.": "{0} kümmerte sich um Tiere.",
+  "{0}, 청소에 나섰다.": "{0} war beim Putzen.",
+  "{0}, 명상 중.": "{0} meditierte.",
+  "{0}, 채굴에 한창.": "{0} baute Erz ab.",
+  "{0}, 채집 중.": "{0} sammelte Rohstoffe."
+}

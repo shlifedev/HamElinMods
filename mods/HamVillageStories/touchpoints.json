@@ -1,0 +1,6 @@
+{
+  "about": "Game methods patched by this mod.",
+  "entries": [
+    { "assembly": "Plugins.UI", "type": "UIContextMenuManager", "member": "Create", "kind": "method", "unique": true, "params": ["menuName"], "usedIn": "src/Plugin.cs SystemMenu", "why": "Open Ham Village Stories from the Ham submenu" }
+  ]
+}

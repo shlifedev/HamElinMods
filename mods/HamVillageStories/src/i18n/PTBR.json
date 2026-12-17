@@ -1,0 +1,21 @@
+{
+  "기록 오류. 로그를 확인하세요.": "Falha ao registrar. Verifique o log.",
+  "게임을 불러오세요.": "Carregue um jogo.",
+  "최신 기록": "Mais recentes",
+  "이전 기록": "Mais antigas",
+  "마을 소식": "Notícias da vila",
+  "거점에서 주민을 만나면 소식이 실립니다.": "Visite uma base habitada para obter notícias.",
+  "첫 소식 · 마을에서 주민 {0}명 확인.": "Primeiro boletim · Moradores avistados: {0}.",
+  "{0}, 마을에서 이동하는 모습이 보였다.": "{0} circulava pela vila.",
+  "{0}, 레벨 {1} 달성!": "{0} chegou ao nível {1}!",
+  "{0}, 낚시에 한창.": "{0} estava pescando.",
+  "{0}, 식사 중.": "{0} estava comendo.",
+  "{0}, 마을에서 연주 중.": "{0} tocava música na vila.",
+  "{0}, 밭일에 한창.": "{0} trabalhava na terra.",
+  "{0}, 제작에 몰두.": "{0} estava fabricando itens.",
+  "{0}, 동물을 돌보는 중.": "{0} cuidava dos animais.",
+  "{0}, 청소에 나섰다.": "{0} estava limpando.",
+  "{0}, 명상 중.": "{0} estava meditando.",
+  "{0}, 채굴에 한창.": "{0} estava minerando.",
+  "{0}, 채집 중.": "{0} coletava recursos."
+}
