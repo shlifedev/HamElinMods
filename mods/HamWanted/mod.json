@@ -1,0 +1,10 @@
+{
+  "name": "Ham Wanted",
+  "version": "0.1",
+  "assembly": "HamWanted",
+  "namespace": "HamWanted",
+  "resourcePrefix": "HamWanted",
+  "packageFolder": "HamWanted",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}

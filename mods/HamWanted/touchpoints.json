@@ -1,0 +1,6 @@
+{
+  "about": "Named game members used by Harmony patches and reflection. Update this manifest when a target changes. scripts/ApiCheck.ps1 verifies member names, named patch parameters (params), and single-overload lookups (unique).",
+  "entries": [
+    { "assembly": "Plugins.UI", "type": "UIContextMenuManager", "member": "Create", "kind": "method", "unique": true, "params": ["menuName"], "usedIn": "src/Plugin.cs SystemMenu", "why": "Open Ham Wanted from Ham in the game's Esc menu" }
+  ]
+}

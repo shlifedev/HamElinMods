@@ -1,0 +1,18 @@
+{
+ "납품 의뢰 게시판": "Encargos de entrega",
+ "지금은 납품할 수 없다.": "Ahora no puedes entregar objetos.",
+ "참나무 원목": "Troncos de roble",
+ "신선도 75% 초과 사과": "Manzanas con más del 75 % de frescura",
+ "철 주괴": "Lingotes de hierro",
+ "축복받은 포션": "Poción bendecida",
+ "씨앗 한 종류": "Semillas de un tipo",
+ "오늘 {0}/{1}건 / 누적 {2}건": "Hoy {0}/{1} / Total {2}",
+ "가장 큰 묶음 / 필요 수량 · 모두 완료하면 추가 {0} 오렌": "Pila mayor / cantidad necesaria · {0} orens extra por completar todo",
+ "완료": "Hecho",
+ "{0} 오렌": "{0} orens",
+ "가방에 조건을 충족하는 묶음이 없다.": "No hay una pila adecuada en tu bolsa.",
+ "{0} {1}개를 납품하고 {2} 오렌을 받을까?": "¿Entregar {0} ×{1} por {2} orens?",
+ "주문이나 소지품이 바뀌었다. 다시 확인하자.": "El pedido o el inventario ha cambiado. Revísalo.",
+ "이전": "Anterior",
+ "다음": "Siguiente"
+}
