@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Ruins</title>
+  <id>HamRuins</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility</tags>
+  <description>Turn a base layout into a restoration puzzle. Repair a friend's plan with limited materials, expand it and pass it along.</description>
+</Meta>

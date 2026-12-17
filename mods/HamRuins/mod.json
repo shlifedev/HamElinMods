@@ -1,0 +1,10 @@
+{
+  "name": "Ham Ruins",
+  "version": "0.1",
+  "assembly": "HamRuins",
+  "namespace": "HamRuins",
+  "resourcePrefix": "HamRuins",
+  "packageFolder": "HamRuins",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu", "HamOptions"]
+}
