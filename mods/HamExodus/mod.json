@@ -1,0 +1,10 @@
+{
+  "name": "Ham Exodus",
+  "version": "0.1",
+  "assembly": "HamExodus",
+  "namespace": "HamExodus",
+  "resourcePrefix": "HamExodus",
+  "packageFolder": "HamExodus",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}

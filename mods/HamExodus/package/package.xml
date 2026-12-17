@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Exodus</title>
+  <id>HamExodus</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility</tags>
+  <description>Evacuate a base every seven days and reach three new homes with a shrinking wagon.</description>
+</Meta>
