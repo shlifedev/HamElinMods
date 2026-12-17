@@ -1,0 +1,10 @@
+{
+  "name": "Ham Diary",
+  "version": "0.1",
+  "assembly": "HamDiary",
+  "namespace": "HamDiary",
+  "resourcePrefix": "HamDiary",
+  "packageFolder": "HamDiary",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu", "HamOptions"]
+}
