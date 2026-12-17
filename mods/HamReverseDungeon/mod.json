@@ -1,0 +1,17 @@
+{
+  "name": "Ham Reverse Dungeon",
+  "version": "0.1",
+  "assembly": "HamReverseDungeon",
+  "namespace": "HamReverseDungeon",
+  "resourcePrefix": "HamReverseDungeon",
+  "packageFolder": "HamReverseDungeon",
+  "packageFiles": [
+    "package.xml",
+    "USAGE.md"
+  ],
+  "shared": [
+    "HamCore",
+    "HamMenu",
+    "HamOptions"
+  ]
+}

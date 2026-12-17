@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Reverse Dungeon</title>
+  <id>HamReverseDungeon</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility</tags>
+  <description>Design a treasure dungeon, clear it and share a playable challenge with a friend.</description>
+</Meta>
