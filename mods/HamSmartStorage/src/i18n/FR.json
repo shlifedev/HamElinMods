@@ -142,5 +142,15 @@
   "효과 검색": "Filtrer les effets",
   "효과가 있는 물건 없음": "Aucun objet avec effet",
   "Ctrl+클릭: 다중": "Ctrl+clic: multi",
-  "Ham 가이드": "Guide Ham"
+  "Ham 가이드": "Guide Ham",
+  "집을 비운 동안": "En ton absence",
+  "귀환 시 재고 변화 알림": "Signaler les variations de stock au retour",
+  "거점 기록을 켜고 떠났다가 돌아오면 재고를 비교한다.": "Active les aperçus pour comparer le stock au départ et au retour.",
+  "이번 귀환": "Dernier retour",
+  "재고 부족 알림": "Alertes de stock faible",
+  "창고에서 물건을 우클릭해 거점별 최소 수량을 정한다.": "Un clic droit sur un objet dans Smart Storage définit le minimum pour ce lieu.",
+  "알림 해제": "Retirer l’alerte",
+  "집을 비운 동안 [{0}] {1}": "En ton absence [{0}] {1}",
+  "확인할 수 있는 상자가 달라졌거나 일부 상자를 열 수 없어 비교를 건너뛰었다.": "Comparaison ignorée car les conteneurs ont changé ou certains étaient inaccessibles.",
+  "{0} (최소 {1}개 미달)": "{0} (sous le minimum de {1})"
 }

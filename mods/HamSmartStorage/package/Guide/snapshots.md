@@ -14,6 +14,18 @@ Search, filters and sort work the same way on other base snapshots. Hover an ite
 
 ![Searching for rod and filtering Blessed items inside a read-only snapshot|500](clips/snapshot-search.webm)
 
+## While away
+
+- With snapshots on, enable **Report stock changes on return** under **Smart Storage → While away** in Ham settings.
+  For tents also enable **Show tent snapshots**.
+- Leave and return to see a summary in the message log.
+  The settings page lists every change for this visit.
+- Right-click an item in a local container and choose **Low stock alerts** to set its minimum here.
+  The settings page can remove an alert even when the item runs out.
+- Moving items between included containers does not change their total.
+  If a container is inaccessible or the selection changes, the comparison is skipped.
+  Set the minimum again after changing the included container types.
+
 ## Auto-saving and tents
 
 - Snapshots update per save whenever you open the window, save, or leave a base or tent.

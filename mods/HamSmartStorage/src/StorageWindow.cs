@@ -4073,6 +4073,7 @@ namespace HamSmartStorage {
                 menu.Show();
                 return;
             }
+            ReturnReport.AddMenu(menu, entry);
             if (entry.Box != null && entry.Box.Ready && !Plugin.ReadOnly) {
                 menu.AddButton(StorageText.T("전부 꺼내기"), () => WithdrawEntry(entry, entry.Num), true);
                 if (entry.Num > 1) {

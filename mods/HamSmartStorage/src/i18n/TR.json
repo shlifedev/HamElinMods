@@ -142,5 +142,15 @@
   "효과 검색": "Etkileri filtrele",
   "효과가 있는 물건 없음": "Etkili eşya yok",
   "Ctrl+클릭: 다중": "Ctrl+tık: çoklu",
-  "Ham 가이드": "Ham Rehberi"
+  "Ham 가이드": "Ham Rehberi",
+  "집을 비운 동안": "Siz yokken",
+  "귀환 시 재고 변화 알림": "Dönüşte stok değişimlerini bildir",
+  "거점 기록을 켜고 떠났다가 돌아오면 재고를 비교한다.": "Ayrılırken ve dönerken stokları karşılaştırmak için kayıtları açın.",
+  "이번 귀환": "Son dönüş",
+  "재고 부족 알림": "Düşük stok uyarıları",
+  "창고에서 물건을 우클릭해 거점별 최소 수량을 정한다.": "Bu konumun alt sınırını ayarlamak için Smart Storage içindeki eşyaya sağ tıklayın.",
+  "알림 해제": "Uyarıyı kaldır",
+  "집을 비운 동안 [{0}] {1}": "Siz yokken [{0}] {1}",
+  "확인할 수 있는 상자가 달라졌거나 일부 상자를 열 수 없어 비교를 건너뛰었다.": "Kaplar değiştiği veya bazılarına erişilemediği için karşılaştırma atlandı.",
+  "{0} (최소 {1}개 미달)": "{0} (alt sınır olan {1} değerinin altında)"
 }

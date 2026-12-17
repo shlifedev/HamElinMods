@@ -27,6 +27,7 @@ namespace HamSmartStorage {
         internal ConfigEntry<int> DumpMode;            // 0 = vanilla autodump only, 1 = autodump + stackable matches
         internal ConfigEntry<bool> SaveSnapshots;
         internal ConfigEntry<bool> IncludeTentSnapshots;
+        internal ConfigEntry<bool> ReportReturns;
 
         internal ConfigEntry<bool> IncludeCoolers;
         internal ConfigEntry<bool> IncludeShared;
@@ -79,6 +80,7 @@ namespace HamSmartStorage {
             DumpMode = Config.Bind("General", "DumpMode", 0, "0: honor vanilla container autodump rules only. 1: also deposit items that stack with an existing pile.");
             SaveSnapshots = Config.Bind("General", "SaveSnapshots", true, "Save read-only snapshots of visited player bases so they can be searched from anywhere.");
             IncludeTentSnapshots = Config.Bind("General", "IncludeTentSnapshots", true, "Include visited tents in the read-only snapshot list.");
+            ReportReturns = Config.Bind("General", "ReportReturns", false, "Compare storage on leaving and returning to each base or tent, and report low stock.");
 
             IncludeCoolers = Config.Bind("Containers", "IncludeCoolers", true, "Include fridges, cooler boxes and cooled storage chests.");
             IncludeShared = Config.Bind("Containers", "IncludeShared", false, "Include shared containers used by residents and allies.");
@@ -112,6 +114,7 @@ namespace HamSmartStorage {
 
         static void ResetCaches() {
             Snapshots.ResetCache();
+            ReturnReport.Reset();
             StorageData.ResetScanCache();
         }
 
@@ -228,6 +231,7 @@ namespace HamSmartStorage {
             HamKeyDialog.Tick();
             // The ability is granted once per loaded game, which also starts with no snapshots read.
             if (!HamAbility.Tick(ResetCaches)) return;
+            Guard("return report", ReturnReport.Tick);
             Guard("walk target", TickPendingWalk);
             Guard("focus item", TickFocus);
             if (reopenAfterOptions && EClass.ui) {
@@ -261,7 +265,8 @@ namespace HamSmartStorage {
         }
 
         internal static void RegisterOptions(Plugin plugin) {
-            HamOptions.Mod(OptionsId, () => OwnMenu).Page("general", () => OwnMenu)
+            var mod = HamOptions.Mod(OptionsId, () => OwnMenu);
+            mod.Page("general", () => OwnMenu)
                 .Header(() => StorageText.T("일반"))
                 .Key(() => StorageText.T("여는 단축키"), () => HamKeys.Name(plugin.Hotkey.Value), () => {
                     HamKeyDialog.Show(
@@ -302,6 +307,15 @@ namespace HamSmartStorage {
                 .Toggle(() => StorageText.T("은행 금고"), plugin.IncludeDeposit)
                 .Toggle(() => StorageText.T("양조통과 양봉통"), plugin.IncludeProcessors)
                 .Toggle(() => StorageText.T("마네킹"), plugin.IncludeMannequins);
+            mod.Page("returns", () => StorageText.T("집을 비운 동안"))
+                .Toggle(() => StorageText.T("귀환 시 재고 변화 알림"), plugin.ReportReturns)
+                .When(() => plugin.SaveSnapshots.Value)
+                .Hint(() => StorageText.T("거점 기록을 켜고 떠났다가 돌아오면 재고를 비교한다."))
+                .Header(() => StorageText.T("이번 귀환"))
+                .List(ReturnReport.Details)
+                .Header(() => StorageText.T("재고 부족 알림"))
+                .Note(() => StorageText.T("창고에서 물건을 우클릭해 거점별 최소 수량을 정한다."))
+                .List(ReturnReport.Rules);
         }
 
         static void AfterCreateMenu(string menuName, UIContextMenu __result) {
@@ -310,8 +324,9 @@ namespace HamSmartStorage {
             Plugin.Guard("guide entry", () => Guide.Door(__result));
         }
 
-        static void BeforeZoneDeactivate() {
-            Plugin.Guard("zone snapshot", Snapshots.CaptureCurrentZone);
+        static void BeforeZoneDeactivate(Zone __instance) {
+            if (!ReferenceEquals(__instance, EClass._zone)) return;
+            Plugin.Guard("zone snapshot", Snapshots.CaptureDeparture);
             StorageData.ResetScanCache();
         }
 

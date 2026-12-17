@@ -86,6 +86,11 @@ wait|5
 call|HamSmartStorage.Automation|Run|open-settings
 wait|20
 shot|09-settings-kr
+call|HamSmartStorage.Automation|Run|test-return-report
+call|HamSmartStorage.Automation|Run|options|select|ham.smartstorage/returns
+wait|10
+call|HamSmartStorage.Automation|Run|options|expect|page=ham.smartstorage/returns
+shot|13-returns-kr
 call|HamSmartStorage.Automation|Run|close-settings
 wait|20
 call|HamSmartStorage.Automation|Run|state

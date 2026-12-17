@@ -9,6 +9,17 @@ using Newtonsoft.Json;
 namespace HamSmartStorage {
     internal sealed class SnapshotStore {
         public Dictionary<string, ZoneSnapshot> Zones = new Dictionary<string, ZoneSnapshot>(StringComparer.Ordinal);
+        // Keep the original snapshot path and zone map. Save IDs can be identical between
+        // local and cloud slots, and distinct IDs can have the same sanitized filename.
+        public Dictionary<string, ReturnData> Returns { get; } = new Dictionary<string, ReturnData>();
+
+        internal ReturnData Current => ForSlot(Game.id, EClass.game.isCloud);
+
+        internal ReturnData ForSlot(string id, bool cloud) {
+            string key = (cloud ? "cloud:" : "local:") + id;
+            if (!Returns.TryGetValue(key, out var data) || data == null) Returns[key] = data = new ReturnData();
+            return data;
+        }
     }
 
     internal sealed class ZoneSnapshot {
@@ -71,7 +82,7 @@ namespace HamSmartStorage {
             return Path.Combine(Plugin.DataDir, "snapshots-" + SafeFileName(Game.id) + ".json");
         }
 
-        static SnapshotStore Load() {
+        internal static SnapshotStore Load() {
             string id = Game.id ?? "";
             if (cache != null && loadedGameId == id) return cache;
             loadedGameId = id;
@@ -98,12 +109,19 @@ namespace HamSmartStorage {
             File.Move(tmp, path);
         }
 
-        static void Save(SnapshotStore store, bool sync) {
+        internal static void Save(SnapshotStore store, bool sync) {
             string dir = Plugin.DataDir;
             string path = StorePath();
             var copy = new SnapshotStore {
                 Zones = new Dictionary<string, ZoneSnapshot>(store.Zones, StringComparer.Ordinal)
             };
+            foreach (var pair in store.Returns) {
+                if (pair.Value == null || (pair.Value.Rules.Count == 0 && pair.Value.Departures.Count == 0)) continue;
+                var data = new ReturnData();
+                data.Rules.AddRange(pair.Value.Rules);
+                foreach (var count in pair.Value.Departures) data.Departures.Add(count.Key, count.Value);
+                copy.Returns.Add(pair.Key, data);
+            }
             int version = Interlocked.Increment(ref saveVersion);
             if (sync) {
                 try {
@@ -143,7 +161,11 @@ namespace HamSmartStorage {
             CaptureCurrentZone(null, true);
         }
 
-        internal static void CaptureCurrentZone(List<StorageBox> preScanned, bool sync = false) {
+        internal static void CaptureDeparture() {
+            CaptureCurrentZone(null, ReturnReport.Enabled, true);
+        }
+
+        internal static void CaptureCurrentZone(List<StorageBox> preScanned, bool sync = false, bool leaving = false) {
             var p = Plugin.Instance;
             if (!p || !p.SaveSnapshots.Value) return;
             if (!EClass.core || !EClass.core.IsGameStarted || EClass.game == null || EClass.game.isLoading) return;
@@ -151,7 +173,8 @@ namespace HamSmartStorage {
             var zone = EClass._zone;
             if (zone == null) return;
 
-            var boxes = preScanned ?? StorageData.ScanBoxes(false, false);
+            bool observe = leaving && ReturnReport.Enabled && EClass.pc != null;
+            var boxes = preScanned ?? StorageData.ScanBoxes(false, observe);
             var date = EClass.world != null && EClass.world.date != null
                 ? EClass.world.date.year + "/" + EClass.world.date.month + "/" + EClass.world.date.day
                 : "";
@@ -202,6 +225,9 @@ namespace HamSmartStorage {
                 snap.Boxes.Add(sb);
             }
             var store = Load();
+            // A regular save or window refresh before the first frame back must leave the departure intact.
+            if (observe) store.Current.Departures[zone.uid] = StockCount.Observe(boxes);
+            else if (leaving) TakeDeparture(zone.uid);
             store.Zones[zone.uid.ToString()] = snap;
             Save(store, sync);
         }
@@ -218,7 +244,15 @@ namespace HamSmartStorage {
                 .ToList();
         }
 
+        internal static StockCount TakeDeparture(int zoneUid) {
+            var departures = Load().Current.Departures;
+            if (!departures.TryGetValue(zoneUid, out var prior)) return null;
+            departures.Remove(zoneUid);
+            return prior;
+        }
+
         internal static void Remove(int zoneUid) {
+            TakeDeparture(zoneUid);
             var store = Load();
             if (store.Zones.Remove(zoneUid.ToString())) Save(store, false);
         }

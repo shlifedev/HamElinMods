@@ -28,6 +28,30 @@ To keep fetching items a matter of walking, turn on **Use containers read-only**
 
 When you open Smart Storage, save the game or leave a player base or tent, a read-only JSON snapshot is written under `%USERPROFILE%/AppData/LocalLow/Lafrontier/Elin/HamSmartStorage/` per save ID. Tents are external zones in Elin (`Zone_Tent`), so standing inside a tent supports live transfers, while viewing a tent from outside uses its latest saved snapshot when enabled.
 
+## While away
+
+- Enable **Save read-only snapshots of visited bases** and, for tents, **Show tent snapshots**.
+- Turn on **Report stock changes on return** under **Smart Storage → While away** in Ham settings.
+  It starts off.
+- Leave your base or tent and come back to compare quantities before the regular snapshot refreshes.
+  Loading a save at home does not count as a return.
+  The message log shows up to three entries with shortages first.
+  **This return** on the same settings page lists all entries until you leave.
+- Right-click an item in a local container and select **Low stock alerts** to set a minimum of 1, 5, 10, 20, 50 or 100 for this location.
+  A warning appears on return if the total is below that minimum, including zero.
+  Choose **Remove alert** in the item menu or on the settings page even if the item runs out.
+- Totals combine stacks of the same item, material and variant across included containers.
+  Moving stacks between those containers leaves the total unchanged.
+  Shipping, delivery and bank deposit containers never count.
+  The figures show observed quantities at departure and arrival, without guessing what caused the change.
+- If a container is locked or unreachable, the included types change or a container is added or removed, the report skips both changes and warnings.
+  An alert uses the container types selected when you set it.
+  If you change those types, select the minimum again to apply it to the new selection.
+- Departure counts and alerts are stored with the snapshots for each save.
+  Local and cloud slots keep separate departure counts and alerts even when they share an ID.
+  Deleting a snapshot also clears its departure count for the current slot.
+  Returning with snapshots or reports off discards that trip's counts.
+
 ## Removing the mod
 
 Remove the mod folder at any time. Items stay in their original containers, unknown elements are ignored by Elin, and hot bar slots are saved under Quick Craft via `HamAbilitySlots`.
