@@ -1,0 +1,17 @@
+{
+  "유산": "Herencia",
+  "유산 안내": "Información de la herencia",
+  "물려주기 · {0}": "Legar · {0}",
+  "상속받기 · {0}": "Heredar · {0}",
+  "{0} 한 개를 꺼내 다음 캐릭터에게 남길까? 저장하면 확정되며 한 번만 가능하다.": "¿Retirar una unidad de {0} para tu próximo personaje? Solo puedes hacerlo una vez y se confirma al guardar.",
+  "{0} 한 개를 이 캐릭터로 받을까?": "¿Recibir una unidad de {0} con este personaje?",
+  "가방에 빈 칸이 없다.": "No hay espacio en la bolsa.",
+  "가방에 일반 원목이나 주괴를 넣고 손과 단축바에서 뺀다.": "Pon un tronco o lingote normal en la bolsa. Quítalo de la mano y la barra rápida.",
+  "물건 한 개를 옮겼다. 게임을 저장하면 확정된다.": "Se ha movido un objeto. Guarda para confirmar.",
+  "물건을 옮긴 캐릭터의 저장을 기다린다.": "Falta guardar con el personaje que movió el objeto.",
+  "물건이나 유산 기록을 확인할 수 없다.": "No se pudo verificar el objeto o el registro de herencia.",
+  "이 캐릭터를 먼저 저장한 뒤 유산을 받는다.": "Guarda este personaje antes de recibir la herencia.",
+  "이미 다른 캐릭터에게 배정된 유산이다.": "Otro personaje ya es heredero.",
+  "이미 유산을 남겼다.": "Ya dejaste una herencia.",
+  "이후 새로 만든 캐릭터로 유산을 받을 수 있다.": "Tu próximo personaje nuevo puede heredar este objeto."
+}

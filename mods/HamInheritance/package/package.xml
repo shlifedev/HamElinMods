@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Inheritance</title>
+  <id>HamInheritance</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Gameplay</tags>
+  <description>Leave one plain log or ingot for your next local character through Esc &gt; Ham &gt; Inheritance.</description>
+</Meta>

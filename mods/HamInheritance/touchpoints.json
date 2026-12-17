@@ -1,0 +1,5 @@
+{
+  "entries": [
+    { "assembly": "Plugins.UI", "type": "UIContextMenuManager", "member": "Create", "kind": "method", "unique": true, "params": ["menuName"], "usedIn": "src/Plugin.cs Menu", "why": "Offer the transfer and receipt of one inheritance in the Ham menu" }
+  ]
+}

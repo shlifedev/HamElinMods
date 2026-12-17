@@ -1,0 +1,17 @@
+{
+  "유산": "Erbe",
+  "유산 안내": "Erbfolge",
+  "물려주기 · {0}": "Vererben · {0}",
+  "상속받기 · {0}": "Erben · {0}",
+  "{0} 한 개를 꺼내 다음 캐릭터에게 남길까? 저장하면 확정되며 한 번만 가능하다.": "Ein Stück {0} für die nächste Figur entnehmen? Die einmalige Gabe wird beim Speichern endgültig.",
+  "{0} 한 개를 이 캐릭터로 받을까?": "Mit dieser Figur ein Stück {0} annehmen?",
+  "가방에 빈 칸이 없다.": "Kein Platz im Beutel.",
+  "가방에 일반 원목이나 주괴를 넣고 손과 단축바에서 뺀다.": "Lege einen einfachen Stamm oder Barren in den Beutel. Nimm ihn aus der Hand und der Schnellleiste.",
+  "물건 한 개를 옮겼다. 게임을 저장하면 확정된다.": "Ein Gegenstand wurde bewegt. Speichere zur Bestätigung.",
+  "물건을 옮긴 캐릭터의 저장을 기다린다.": "Warte auf das Speichern der Figur, die den Gegenstand bewegt hat.",
+  "물건이나 유산 기록을 확인할 수 없다.": "Gegenstand oder Erbeintrag konnte nicht geprüft werden.",
+  "이 캐릭터를 먼저 저장한 뒤 유산을 받는다.": "Speichere diese Figur vor dem Erben.",
+  "이미 다른 캐릭터에게 배정된 유산이다.": "Eine andere Figur ist bereits als Erbe bestimmt.",
+  "이미 유산을 남겼다.": "Du hast bereits etwas vererbt.",
+  "이후 새로 만든 캐릭터로 유산을 받을 수 있다.": "Deine nächste neue Figur kann diesen Gegenstand erben."
+}

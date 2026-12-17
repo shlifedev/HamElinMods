@@ -1,0 +1,17 @@
+{
+  "유산": "Di sản",
+  "유산 안내": "Chi tiết di sản",
+  "물려주기 · {0}": "Để lại · {0}",
+  "상속받기 · {0}": "Thừa kế · {0}",
+  "{0} 한 개를 꺼내 다음 캐릭터에게 남길까? 저장하면 확정되며 한 번만 가능하다.": "Lấy một {0} cho nhân vật tiếp theo? Bạn chỉ có thể tặng một lần và quà tặng sẽ được xác nhận khi lưu.",
+  "{0} 한 개를 이 캐릭터로 받을까?": "Nhận một {0} cho nhân vật này?",
+  "가방에 빈 칸이 없다.": "Túi đã đầy.",
+  "가방에 일반 원목이나 주괴를 넣고 손과 단축바에서 뺀다.": "Đặt một khúc gỗ hoặc thỏi kim loại thường vào túi. Bỏ nó khỏi tay và thanh phím tắt.",
+  "물건 한 개를 옮겼다. 게임을 저장하면 확정된다.": "Đã chuyển một vật phẩm. Lưu trò chơi để xác nhận.",
+  "물건을 옮긴 캐릭터의 저장을 기다린다.": "Đang chờ nhân vật đã chuyển vật phẩm lưu trò chơi.",
+  "물건이나 유산 기록을 확인할 수 없다.": "Không thể xác minh vật phẩm hoặc hồ sơ di sản.",
+  "이 캐릭터를 먼저 저장한 뒤 유산을 받는다.": "Lưu nhân vật này trước khi nhận di sản.",
+  "이미 다른 캐릭터에게 배정된 유산이다.": "Một nhân vật khác đã được chọn để thừa kế.",
+  "이미 유산을 남겼다.": "Bạn đã để lại di sản.",
+  "이후 새로 만든 캐릭터로 유산을 받을 수 있다.": "Nhân vật tiếp theo bạn tạo có thể nhận di sản này."
+}

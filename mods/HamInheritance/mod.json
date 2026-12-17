@@ -1,0 +1,10 @@
+{
+  "name": "Ham Inheritance",
+  "version": "0.1",
+  "assembly": "HamInheritance",
+  "namespace": "HamInheritance",
+  "resourcePrefix": "HamInheritance",
+  "packageFolder": "HamInheritance",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}
