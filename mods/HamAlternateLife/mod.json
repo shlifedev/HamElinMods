@@ -1,0 +1,10 @@
+{
+  "name": "Ham Alternate Life",
+  "version": "0.1",
+  "assembly": "HamAlternateLife",
+  "namespace": "HamAlternateLife",
+  "resourcePrefix": "HamAlternateLife",
+  "packageFolder": "HamAlternateLife",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu", "HamOptions"]
+}
