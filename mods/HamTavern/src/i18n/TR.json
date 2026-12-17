@@ -1,0 +1,20 @@
+{
+ "우리 식당": "Lokantam",
+ "거점이나 텐트에서 식당을 열 수 있다.": "Lokantayı üssünde veya çadırında aç.",
+ "신선도 75% 초과": "Tazelik %75 üstü",
+ "수치가 양수인 음식 특성 2개 이상": "En az 2 olumlu yemek özelliği",
+ "가치 100 이상": "En az 100 değerinde",
+ "축복받은 요리": "Kutsanmış yemek",
+ "평판 {0} / 오늘의 메뉴 (+25) {1}": "İtibar {0} / Günün yemeği (+25) {1}",
+ "장날 / 추가 보수 40 오렌": "Pazar günü / +40 oren",
+ "축제 / 추가 평판 1": "Festival / +1 itibar",
+ "평판 {0}부터 미식가가 오늘의 메뉴를 주문한다.": "İtibar {0} olunca eleştirmen günün yemeğini ister.",
+ "미식가": "Eleştirmen",
+ "완료": "Tamamlandı",
+ "가방에 내놓을 요리가 없다.": "Çantanda uygun yemek yok.",
+ "{0} 오렌 / 평판 +{1}": "{0} oren / +{1} itibar",
+ "{0}에게 {1} 1개를 내놓을까?": "{0} için {1} ×1 sunulsun mu?",
+ "주문이나 소지품이 바뀌었다. 다시 확인하자.": "Sipariş veya envanter değişti. Tekrar kontrol et.",
+ "이전": "Önceki",
+ "다음": "Sonraki"
+}

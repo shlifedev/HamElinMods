@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Tavern</title>
+  <id>HamTavern</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility</tags>
+  <description>Serve daily guests at your base or tent, earn orens and attract a food critic.</description>
+</Meta>

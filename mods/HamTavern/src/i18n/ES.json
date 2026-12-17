@@ -1,0 +1,20 @@
+{
+ "우리 식당": "Mi taberna",
+ "거점이나 텐트에서 식당을 열 수 있다.": "Abre la taberna en tu base o en la tienda de campaña.",
+ "신선도 75% 초과": "Frescura superior al 75 %",
+ "수치가 양수인 음식 특성 2개 이상": "2 o más rasgos positivos de comida",
+ "가치 100 이상": "Valor de 100 o más",
+ "축복받은 요리": "Plato bendecido",
+ "평판 {0} / 오늘의 메뉴 (+25) {1}": "Reputación {0} / Plato del día (+25) {1}",
+ "장날 / 추가 보수 40 오렌": "Día de mercado / +40 orens",
+ "축제 / 추가 평판 1": "Festival / +1 de reputación",
+ "평판 {0}부터 미식가가 오늘의 메뉴를 주문한다.": "A partir de {0} de reputación, la crítica pide el plato del día.",
+ "미식가": "Crítica",
+ "완료": "Hecho",
+ "가방에 내놓을 요리가 없다.": "No tienes platos adecuados en la bolsa.",
+ "{0} 오렌 / 평판 +{1}": "{0} orens / +{1} de reputación",
+ "{0}에게 {1} 1개를 내놓을까?": "¿Servir {1} ×1 a {0}?",
+ "주문이나 소지품이 바뀌었다. 다시 확인하자.": "El pedido o el inventario ha cambiado. Revísalo.",
+ "이전": "Anterior",
+ "다음": "Siguiente"
+}

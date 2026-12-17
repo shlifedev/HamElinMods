@@ -1,0 +1,10 @@
+{
+  "name": "Ham Tavern",
+  "version": "0.1",
+  "assembly": "HamTavern",
+  "namespace": "HamTavern",
+  "resourcePrefix": "HamTavern",
+  "packageFolder": "HamTavern",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}
