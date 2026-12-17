@@ -1,0 +1,3 @@
+# Ham Blueprint
+
+@AGENTS.md

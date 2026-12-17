@@ -1,0 +1,11 @@
+{
+  "건축 도전": "Défi de construction",
+  "현재 위치 중심 5×5에 한 재질로 벽 15개를 세운다. 180초, 최대 17회. 시작할까?\n# 벽 자리 / O 완성 / X 철거 / . 빈칸": "Construisez 15 murs du même matériau sur 5×5 cases autour de vous. 180 secondes, 17 poses. Commencer ?\n# bâtir / O fait / X retirer / . libre",
+  "도전을 그만둘까? 지은 벽은 남는다.": "Abandonner ? Les murs restent.",
+  "내 거점에서 블록이 없는 5×5 구역의 중앙에 선다.": "Placez-vous au centre de 5×5 cases sans blocs dans votre base.",
+  "구역을 떠나 도전이 끝났다.": "Zone quittée. Défi terminé.",
+  "완성! {0}초 / {1}회": "Terminé ! {0}s / {1} poses",
+  "시간 초과": "Temps écoulé",
+  "벽 재질이 다르다.": "Matériaux de mur différents.",
+  "남은 재료로 완성할 수 없다.": "Il ne reste pas assez de poses."
+}

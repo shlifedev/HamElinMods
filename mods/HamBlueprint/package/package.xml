@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Blueprint</title>
+  <id>HamBlueprint</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Gameplay</tags>
+  <description>Can you build a courtyard at your base in three minutes?
+Bring 15 walls of one material and stand in the middle of a clear 5×5 plot.
+
+[h2]Building challenge[/h2]
+[list]
+[*]Follow the plan on the screen and leave the middle of the last row open as an entrance.
+[*]Place all 15 walls in at most 17 placements. Removing a block does not give a placement back.
+[*]Use the same material as the first wall throughout the challenge.
+[*]Watch the timer even in menus. When the challenge ends, everything you built stays in your world.
+[/list]
+
+[hr][/hr]
+[b]Start[/b] Esc menu → Ham → Building challenge
+[b]Settings[/b] The time and placement limits are fixed.
+[b]Removal[/b] You can remove the mod at any time. It saves no challenge data in your game.
+[b]Languages[/b] Follows your game language with support for 12 languages.</description>
+</Meta>

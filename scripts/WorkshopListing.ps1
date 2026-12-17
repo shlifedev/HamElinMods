@@ -40,8 +40,8 @@ if ($Clip -and $Mod.Count -ne 1) { throw '-Clip needs one mod: -Mod <Name> -Clip
 if ($Report -and !$Compare) { throw '-Report goes with -Compare.' }
 
 # The languages of a listing. Every mod has these five files and no other. Mark ends the title of that
-# language on Steam, and Settings is the way to the mod's page in the settings window, which every
-# description names in the same words. Guide is the way to the guide window, which every description of a
+# language on Steam, and Settings is the way to the mod's page in the settings window, which a mod
+# with HamOptions names in the same words. Guide is the way to the guide window, which every description of a
 # mod with package/Guide names in the same words. When either way changes, change it here: the script
 # then names every description that still has the old one. See "Descriptions" in
 # scripts/docs/workshop-listing.md. Number is Steam's number of the language, which its Web API takes.
@@ -550,7 +550,7 @@ foreach ($name in $Mod) {
         if ($english -and $listing.Title -ne $wanted) {
             Write-Warning "${name}: the title in desc/$language.md is '$($listing.Title)'. It should be '$wanted'."
         }
-        if (!$listing.Description.Contains($languages[$language].Settings)) {
+        if ($config.Shared -contains 'HamOptions' -and !$listing.Description.Contains($languages[$language].Settings)) {
             Write-Warning "${name}: desc/$language.md does not name the way to the settings as '$($languages[$language].Settings)<the mod's page>'."
         }
         if ((Test-Path -LiteralPath (Join-Path $repo "mods/$name/package/Guide/topics.txt")) -and !$listing.Description.Contains($languages[$language].Guide)) {

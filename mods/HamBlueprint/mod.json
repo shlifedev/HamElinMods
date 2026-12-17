@@ -1,0 +1,16 @@
+{
+  "name": "Ham Blueprint",
+  "version": "0.1",
+  "assembly": "HamBlueprint",
+  "namespace": "HamBlueprint",
+  "resourcePrefix": "HamBlueprint",
+  "packageFolder": "HamBlueprint",
+  "packageFiles": [
+    "package.xml",
+    "USAGE.md"
+  ],
+  "shared": [
+    "HamCore",
+    "HamMenu"
+  ]
+}

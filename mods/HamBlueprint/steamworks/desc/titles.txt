@@ -1,0 +1,5 @@
+english    Ham Blueprint
+koreana    Ham Blueprint (한글지원)
+japanese   Ham Blueprint (JP Support)
+schinese   Ham Blueprint (CN Support)
+tchinese   Ham Blueprint (CN Support)
