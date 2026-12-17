@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Legacy</title>
+  <id>HamLegacy</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Gameplay</tags>
+  <description>Remember past lives, share them with a friend and invite a former character to your settlement as a merchant or trainer.</description>
+</Meta>

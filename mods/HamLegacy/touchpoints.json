@@ -1,0 +1,6 @@
+{
+  "entries": [
+    { "assembly": "Plugins.UI", "type": "UIContextMenuManager", "member": "Create", "kind": "method", "unique": true, "params": ["menuName"], "usedIn": "src/Plugin.cs Menu", "why": "Show records and invitations in the Ham menu" },
+    { "assembly": "Elin", "type": "DramaCustomSequence", "member": "Build", "kind": "method", "unique": true, "params": ["c"], "usedIn": "src/Plugin.cs Talk", "why": "Let invited residents tell their stories" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Ham Legacy",
+  "version": "0.1",
+  "assembly": "HamLegacy",
+  "namespace": "HamLegacy",
+  "resourcePrefix": "HamLegacy",
+  "packageFolder": "HamLegacy",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}
