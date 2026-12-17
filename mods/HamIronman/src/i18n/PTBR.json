@@ -1,0 +1,15 @@
+{
+  "철인 도전": "Desafio Ironman",
+  "제작 감지를 사용할 수 없다.": "Detecção de fabricação indisponível.",
+  "300턴 생존, 지역 3곳 방문. 사망, 거점·텐트 진입, 제작, 미장착 짐 12묶음 초과 시 실패. 가방 속도 센다.": "Sobreviva 300 turnos e visite 3 áreas. Morrer, entrar em base ou tenda, fabricar ou levar mais de 12 pilhas não equipadas, incluindo o conteúdo de bolsas, encerra o desafio.",
+  "포기할까?": "Desistir?",
+  "현재 {0}묶음. 시작할까?": "Você leva {0} pilhas. Começar?",
+  "규칙에 맞는 상태에서 시작한다.": "Cumpra as regras antes de começar.",
+  "철인 도전 성공": "Desafio Ironman concluído",
+  "실패 / 사망": "Falha / morte",
+  "실패 / 짐 초과": "Falha / pilhas em excesso",
+  "실패 / 거점 또는 텐트": "Falha / base ou tenda",
+  "실패 / 제작": "Falha / fabricação",
+  "도전 포기": "Desafio abandonado",
+  "{0}턴 / 지역 {1}곳 / 짐 {2}묶음": "{0} turnos / {1} áreas / {2} pilhas"
+}

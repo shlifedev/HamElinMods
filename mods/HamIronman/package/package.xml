@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Ironman</title>
+  <id>HamIronman</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Gameplay</tags>
+  <description>Survive 300 turns in three places with a twelve-stack pack, no base visits and no crafting.</description>
+</Meta>

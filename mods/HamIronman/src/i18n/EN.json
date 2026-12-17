@@ -1,0 +1,15 @@
+{
+  "철인 도전": "Ironman challenge",
+  "제작 감지를 사용할 수 없다.": "Craft detection is unavailable.",
+  "300턴 생존, 지역 3곳 방문. 사망, 거점·텐트 진입, 제작, 미장착 짐 12묶음 초과 시 실패. 가방 속도 센다.": "Survive 300 turns and visit 3 areas. Death, a base or tent visit, crafting or more than 12 unequipped stacks including bag contents end the run.",
+  "포기할까?": "Abandon this run?",
+  "현재 {0}묶음. 시작할까?": "Carrying {0} stacks. Start?",
+  "규칙에 맞는 상태에서 시작한다.": "Meet the rules before starting.",
+  "철인 도전 성공": "Ironman complete",
+  "실패 / 사망": "Failed / death",
+  "실패 / 짐 초과": "Failed / too many stacks",
+  "실패 / 거점 또는 텐트": "Failed / base or tent",
+  "실패 / 제작": "Failed / crafting",
+  "도전 포기": "Run abandoned",
+  "{0}턴 / 지역 {1}곳 / 짐 {2}묶음": "{0} turns / {1} areas / {2} stacks"
+}

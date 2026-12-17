@@ -1,0 +1,15 @@
+{
+  "철인 도전": "Ironman mücadelesi",
+  "제작 감지를 사용할 수 없다.": "Üretim algılanamıyor.",
+  "300턴 생존, 지역 3곳 방문. 사망, 거점·텐트 진입, 제작, 미장착 짐 12묶음 초과 시 실패. 가방 속도 센다.": "300 tur hayatta kal ve 3 bölgeyi gez. Ölüm, üs veya çadıra giriş, üretim ya da çanta içeriği dahil kuşanılmamış 12 yığını aşmak yenilgidir.",
+  "포기할까?": "Vazgeçmek ister misin?",
+  "현재 {0}묶음. 시작할까?": "Şu an {0} yığın. Başla?",
+  "규칙에 맞는 상태에서 시작한다.": "Önce koşulları karşıla.",
+  "철인 도전 성공": "Ironman tamamlandı",
+  "실패 / 사망": "Başarısız / ölüm",
+  "실패 / 짐 초과": "Başarısız / fazla yığın",
+  "실패 / 거점 또는 텐트": "Başarısız / üs veya çadır",
+  "실패 / 제작": "Başarısız / üretim",
+  "도전 포기": "Vazgeçildi",
+  "{0}턴 / 지역 {1}곳 / 짐 {2}묶음": "{0} tur / {1} bölge / {2} yığın"
+}

@@ -1,0 +1,15 @@
+{
+  "철인 도전": "Ironman-Herausforderung",
+  "제작 감지를 사용할 수 없다.": "Herstellungserkennung nicht verfügbar.",
+  "300턴 생존, 지역 3곳 방문. 사망, 거점·텐트 진입, 제작, 미장착 짐 12묶음 초과 시 실패. 가방 속도 센다.": "Überlebe 300 Züge und besuche 3 Gebiete. Tod, Basis- oder Zeltbesuch, Herstellung oder mehr als 12 nicht ausgerüstete Stapel samt Tascheninhalt beenden den Lauf.",
+  "포기할까?": "Aufgeben?",
+  "현재 {0}묶음. 시작할까?": "Aktuell {0} Stapel. Starten?",
+  "규칙에 맞는 상태에서 시작한다.": "Erfülle zuerst die Bedingungen.",
+  "철인 도전 성공": "Ironman geschafft",
+  "실패 / 사망": "Gescheitert / Tod",
+  "실패 / 짐 초과": "Gescheitert / zu viele Stapel",
+  "실패 / 거점 또는 텐트": "Gescheitert / Basis oder Zelt",
+  "실패 / 제작": "Gescheitert / Herstellung",
+  "도전 포기": "Aufgegeben",
+  "{0}턴 / 지역 {1}곳 / 짐 {2}묶음": "{0} Züge / {1} Gebiete / {2} Stapel"
+}

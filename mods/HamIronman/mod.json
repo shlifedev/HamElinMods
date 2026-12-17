@@ -1,0 +1,16 @@
+{
+  "name": "Ham Ironman",
+  "version": "0.1",
+  "assembly": "HamIronman",
+  "namespace": "HamIronman",
+  "resourcePrefix": "HamIronman",
+  "packageFolder": "HamIronman",
+  "packageFiles": [
+    "package.xml",
+    "USAGE.md"
+  ],
+  "shared": [
+    "HamCore",
+    "HamMenu"
+  ]
+}

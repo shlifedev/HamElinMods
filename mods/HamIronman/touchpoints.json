@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "assembly": "Plugins.UI",
+      "type": "UIContextMenuManager",
+      "member": "Create",
+      "kind": "method",
+      "unique": true,
+      "params": [
+        "menuName"
+      ],
+      "usedIn": "src/Plugin.cs SystemMenu",
+      "why": "Open Ham Ironman from the Ham submenu"
+    },
+    {
+      "assembly": "Elin",
+      "type": "Chara",
+      "member": "SetAI",
+      "kind": "method",
+      "unique": true,
+      "params": [
+        "g"
+      ],
+      "usedIn": "src/Plugin.cs BeforeSetAI",
+      "why": "Observe player crafting actions, including those completed before the next update"
+    }
+  ]
+}

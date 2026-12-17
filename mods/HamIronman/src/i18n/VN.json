@@ -1,0 +1,15 @@
+{
+  "철인 도전": "Thử thách Ironman",
+  "제작 감지를 사용할 수 없다.": "Không thể phát hiện chế tạo.",
+  "300턴 생존, 지역 3곳 방문. 사망, 거점·텐트 진입, 제작, 미장착 짐 12묶음 초과 시 실패. 가방 속도 센다.": "Sống sót 300 lượt và đến 3 khu vực. Chết, vào căn cứ hoặc lều, chế tạo hay mang quá 12 chồng đồ chưa trang bị kể cả trong túi đều khiến bạn thất bại.",
+  "포기할까?": "Bỏ cuộc?",
+  "현재 {0}묶음. 시작할까?": "Đang mang {0} chồng. Bắt đầu?",
+  "규칙에 맞는 상태에서 시작한다.": "Đáp ứng điều kiện trước khi bắt đầu.",
+  "철인 도전 성공": "Hoàn thành Ironman",
+  "실패 / 사망": "Thất bại / tử vong",
+  "실패 / 짐 초과": "Thất bại / quá nhiều chồng đồ",
+  "실패 / 거점 또는 텐트": "Thất bại / căn cứ hoặc lều",
+  "실패 / 제작": "Thất bại / chế tạo",
+  "도전 포기": "Đã bỏ cuộc",
+  "{0}턴 / 지역 {1}곳 / 짐 {2}묶음": "{0} lượt / {1} khu vực / {2} chồng"
+}
