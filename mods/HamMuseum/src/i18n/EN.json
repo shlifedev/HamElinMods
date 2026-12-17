@@ -1,0 +1,14 @@
+{
+  "수집 박물관": "Collection museum",
+  "박물관 기록을 읽거나 저장하지 못했다.": "Could not read or save the museum records.",
+  "가방과 주변 5칸 조사": "Survey bag and a 5-tile radius",
+  "전시실": "Gallery",
+  "물건": "Items",
+  "생물": "Creatures",
+  "새 기록 {0}개": "New records: {0}",
+  "기록이 없다.": "No records yet.",
+  "첫 기록 {0} / {1}턴": "First recorded at {0} / turn {1}",
+  "전시 해제": "Remove from gallery",
+  "전시하기": "Exhibit",
+  "전시실이 가득 찼다.": "The gallery is full."
+}

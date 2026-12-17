@@ -1,0 +1,16 @@
+{
+  "name": "Ham Museum",
+  "version": "0.1",
+  "assembly": "HamMuseum",
+  "namespace": "HamMuseum",
+  "resourcePrefix": "HamMuseum",
+  "packageFolder": "HamMuseum",
+  "packageFiles": [
+    "package.xml",
+    "USAGE.md"
+  ],
+  "shared": [
+    "HamCore",
+    "HamMenu"
+  ]
+}

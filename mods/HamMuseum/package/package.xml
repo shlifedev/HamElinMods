@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Museum</title>
+  <id>HamMuseum</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Gameplay</tags>
+  <description>Catalog carried items and nearby creatures and curate a five-piece exhibition for each save.</description>
+</Meta>
