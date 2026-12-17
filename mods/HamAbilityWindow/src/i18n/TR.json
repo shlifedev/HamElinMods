@@ -1,4 +1,10 @@
 {
+ "비상 MP 지정": "MP ayır",
+ "비상 MP 해제": "Ayırmayı kaldır",
+ "사용 후 MP {0}": "Kalan MP {0}",
+ "비상 MP {0} / {1}": "Ayrılan {0} MP / {1}",
+ "비상 MP 대기 / {0}": "Ayırma beklemede / {0}",
+ "사용 후 예상 MP는 {0}이다. {1}에 필요한 비상 MP {2}보다 적다.": "Geriye {0} MP kalır. {1} için {2} MP gerekli.",
  "Ham 가이드": "Ham Rehberi",
  "이 모드는 설치되어 있지 않아요": "Bu mod yüklü değil",
  "게임 언어": "Oyun dili",

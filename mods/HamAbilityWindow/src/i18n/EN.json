@@ -1,4 +1,10 @@
 {
+ "비상 MP 지정": "Reserve MP",
+ "비상 MP 해제": "Clear reserve",
+ "사용 후 MP {0}": "MP after use {0}",
+ "비상 MP {0} / {1}": "Reserve {0} MP / {1}",
+ "비상 MP 대기 / {0}": "Reserve inactive / {0}",
+ "사용 후 예상 MP는 {0}이다. {1}에 필요한 비상 MP {2}보다 적다.": "This would leave {0} MP. {1} needs {2} MP.",
  "Ham 가이드": "Ham Guide",
  "이 모드는 설치되어 있지 않아요": "This mod is not installed",
  "게임 언어": "Game language",

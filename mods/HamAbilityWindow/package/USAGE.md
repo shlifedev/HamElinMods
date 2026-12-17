@@ -40,6 +40,25 @@ The window closes and the ability works as it does from the game's ability list.
 
 When your character is busy with another action, the window stays open and says the ability cannot be used now.
 
+## Reserving MP
+
+Select a healing spell or another ability with a positive MP cost and press **Reserve MP**.
+The window remembers one ability by alias across saves.
+Choose another to replace it, press **Clear reserve** on the marked ability or press **×** beside its name.
+When this character lacks the ability, its cost is unknown or its stock runs out, the reserve stays inactive until the ability is available again.
+
+The detail panel estimates the MP left after using the selected ability once.
+The estimate includes the single-target MP saving.
+A question mark means the ability could not quote its cost.
+The forecast turns red when another ability would leave too little MP for the reserve.
+For example, with 12 MP and a reserve of 5 MP, a cost of 7 is safe and a cost of 8 triggers a warning.
+
+Choosing **Use** in this window, pressing **Enter**, double-clicking or right-clicking checks the estimate again.
+A warning goes to the game log and you can still use the ability.
+For targeted abilities the warning comes when you start choosing a target, so the final cost may vary or you may cancel.
+Using the reserved ability itself, spending SP or using a free ability never triggers a reserve warning.
+The reserve leaves your MP untouched and only applies to actions started in this window.
+
 ## Placing an ability
 
 Drag a card or a row out of the window and release it on a slot of the game, as you place an ability from the game's own ability list:
@@ -102,6 +121,7 @@ The same key and the rest are in `BepInEx/config/ham.elin.improveabilitywindow.c
 | `ToggleKey` | The key that opens and closes the window. `K` by default. A combination such as `K + LeftShift` works too. |
 | `View` | `grid` (Icons) or `list`. The buttons in the window change it. |
 | `Tab` | The tab the window opens with. The tabs in the window change it. |
+| `ReserveAbility` | Alias of the ability marked with **Reserve MP**. Empty by default. |
 | `IconSize` | The icon size of the cards, 36 to 96. The slider in the window changes it. |
 
 If another mod already uses **K**, change the key in the settings window or the key of the other mod. The key answers only while exactly its modifiers are held, so **K** does nothing while Shift is down.

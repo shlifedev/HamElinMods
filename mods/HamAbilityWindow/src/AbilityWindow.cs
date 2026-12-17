@@ -237,7 +237,7 @@ namespace HamAbilityWindow {
             int result;
             switch (key) {
                 case "lv": result = a.Element.Value.CompareTo(b.Element.Value); break;
-                case "cost": result = a.Cost.cost.CompareTo(b.Cost.cost); break;
+                case "cost": result = a.Cost.CompareTo(b.Cost); break;
                 case "stock": result = (a.IsSpell ? a.Stock : int.MaxValue).CompareTo(b.IsSpell ? b.Stock : int.MaxValue); break;
                 case "source": result = string.Compare(a.Origin.Vanilla ? "" : a.Origin.Title, b.Origin.Vanilla ? "" : b.Origin.Title, StringComparison.OrdinalIgnoreCase); break;
                 default: result = string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase); break;
@@ -356,6 +356,25 @@ namespace HamAbilityWindow {
             }
         }
 
+        internal string ReserveAlias => Plugin.Instance.ReserveAbility.Value;
+        Entry Reserved => string.IsNullOrEmpty(ReserveAlias) ? null : Find(ReserveAlias);
+
+        internal void ToggleReserve() {
+            var choice = Find(selected);
+            if (choice == null) return;
+            if (choice.Alias == ReserveAlias) { ClearReserve(); return; }
+            if (!choice.CanReserve) return;
+            Plugin.Instance.ReserveAbility.Value = choice.Alias;
+            SE.Click();
+            ShowReserve(choice);
+        }
+
+        internal void ClearReserve() {
+            Plugin.Instance.ReserveAbility.Value = "";
+            SE.Click();
+            ShowReserve(Find(selected));
+        }
+
         // Uses the ability the way the game's widget does: on oneself at once, or by picking a target.
         internal void Use(string alias) {
             var entry = Find(alias);
@@ -366,15 +385,31 @@ namespace HamAbilityWindow {
                 return;
             }
             var row = entry.Row;
+            var reserve = Reserved;
             Close();
-            EClass.core.actionsNextFrame.Add(() => Plugin.Guard("use " + row.alias, () => Perform(row)));
+            EClass.core.actionsNextFrame.Add(() => Plugin.Guard("use " + row.alias, () => Perform(row, entry, reserve)));
         }
 
-        internal static void Perform(SourceElement.Row row) {
+        // This is an estimate at the time of the request. A target may still be cancelled on the map.
+        static void WarnReserve(Entry choice, Entry reserve) {
+            if (reserve == null || choice.Alias == reserve.Alias) return;
+            var pc = EClass.pc;
+            if (pc.elements.GetElement(choice.Element.id) != choice.Element || pc.elements.GetElement(reserve.Element.id) != reserve.Element
+                || choice.Element.Value == 0 || reserve.Element.Value == 0) return;
+            int divisor = Entry.ManaDivisor();
+            choice.ReadCost(divisor);
+            reserve.ReadCost(divisor);
+            var forecast = new ManaForecast(choice, reserve, pc.mana.value);
+            if (forecast.Warn)
+                Msg.SayRaw(Tr.T("사용 후 예상 MP는 {0}이다. {1}에 필요한 비상 MP {2}보다 적다.", forecast.Left, reserve.Name, forecast.Needed));
+        }
+
+        static void Perform(SourceElement.Row row, Entry choice, Entry reserve) {
             var act = ACT.Create(row);
             if (act == null) { Plugin.Warn("No act for " + row.alias); return; }
             bool onSelf = act.TargetType.CanSelectSelf && (!EClass._zone.IsRegion || !act.LocalAct);
             Plugin.Note("Use " + row.alias + (onSelf ? " on self" : " with a target"));
+            Plugin.Guard("reserve warning", () => WarnReserve(choice, reserve));
             if (onSelf) ButtonAbility.TryUse(act);
             else {
                 EClass.player.SetCurrentHotItem(new HotItemAct(row));

@@ -7,7 +7,9 @@ namespace HamAbilityWindow {
         internal Element Element;
         internal Act Act;
         internal Origin Origin;
-        internal Act.Cost Cost;
+        internal Act.CostType CostType;
+        internal int Cost;
+        internal bool CostKnown;
         internal string Name;
         internal int Order;
 
@@ -16,15 +18,57 @@ namespace HamAbilityWindow {
         internal bool IsSpell => Element is Spell;
         internal int Stock => Element.vPotential;
 
+        internal bool InStock => (!Element.PotentialAsStock || Stock > 0 || EClass.pc.ability.Has(Element.id))
+            && (Stock >= 0 || Element.HasTag("dontForget"));
+        internal int Mana => CostType == Act.CostType.MP ? Cost : 0;
+        internal bool CanReserve => CostKnown && Mana > 0 && InStock;
+
+        // The single-target reduction from Chara.UseAbility, also used by Elin Kit's ct.ability.cast.
+        // A target-dependent change is not known while the player is still choosing an ability.
+        internal static int ManaDivisor() {
+            if (EClass.debug.godMode) return 0;
+            int saving = EClass.pc.Evalue(483);
+            return saving > 0 ? 100 + (int)UnityEngine.Mathf.Sqrt(saving * 10) * 3 : 100;
+        }
+
+        internal void ReadCost(int divisor) {
+            CostKnown = false;
+            Cost = 0;
+            CostType = Act.CostType.None;
+            try {
+                var price = Element.GetCost(EClass.pc);
+                if (price.type == Act.CostType.MP) {
+                    Cost = divisor == 0 ? 0 : (int)(Math.Max(0, price.cost) * 100L / divisor);
+                } else if (price.type == Act.CostType.SP) Cost = Math.Max(0, price.cost);
+                else if (price.type != Act.CostType.None) return;
+                CostType = price.type;
+                CostKnown = true;
+            } catch (Exception) {
+                // A mod may not be able to quote its cost. Never promise a free cast in that case.
+            }
+        }
+
         // Mana can be overdrawn at the cost of HP, so a short ability stays usable; the window only warns.
         internal bool Short {
             get {
                 var pc = EClass.pc;
-                if (Cost.cost <= 0) return false;
-                if (Cost.type == Act.CostType.MP) return pc.mana.value < Cost.cost;
-                if (Cost.type == Act.CostType.SP) return pc.stamina.value < Cost.cost;
+                if (Cost <= 0) return false;
+                if (CostType == Act.CostType.MP) return pc.mana.value < Cost;
+                if (CostType == Act.CostType.SP) return pc.stamina.value < Cost;
                 return false;
             }
+        }
+    }
+
+    internal struct ManaForecast {
+        internal readonly long? Left;
+        internal readonly int Needed;
+        internal readonly bool Warn;
+
+        internal ManaForecast(Entry choice, Entry reserve, int mana) {
+            Left = choice != null && choice.CostKnown ? (long)mana - choice.Mana : (long?)null;
+            Needed = reserve != null && reserve.CanReserve ? reserve.Mana : 0;
+            Warn = choice != null && Needed > 0 && Left < Needed && choice.Mana > 0 && choice.Alias != reserve.Alias && choice.InStock;
         }
     }
 
@@ -39,18 +83,22 @@ namespace HamAbilityWindow {
             var list = new List<Entry>();
             var pc = EClass.pc;
             var player = EClass.player;
+            int divisor = Entry.ManaDivisor();
             bool hideDepleted = player.layerAbilityConfig != null && player.layerAbilityConfig.hideDepletedSpell;
             foreach (Element element in pc.elements.dict.Values) {
                 if (element?.source == null || element.Value == 0 || !(element is Act)) continue;
                 // A mod's ability is listed even when its category is not one of the widget's tabs.
                 if (Array.IndexOf(Groups, element.source.categorySub) < 0 && !player.favAbility.Contains(element.id) && Origins.Of(element.source).Vanilla) continue;
-                if (hideDepleted && !((!element.PotentialAsStock || element.vPotential > 0 || pc.ability.Has(element.id)) && (element.vPotential >= 0 || element.HasTag("dontForget")))) continue;
+                var entry = new Entry { Element = element };
+                if (hideDepleted && !entry.InStock) continue;
                 if (element.id == 6020 && !pc.HasElement(1216)) continue;
                 Act act;
                 try { act = ACT.Create(element.source); } catch (Exception) { act = null; }
                 if (act == null) continue;
-                var entry = new Entry { Element = element, Act = act, Name = element.Name, Origin = Origins.Of(element.source) };
-                try { entry.Cost = element.GetCost(pc); } catch (Exception) { }
+                entry.Act = act;
+                entry.Name = element.Name;
+                entry.Origin = Origins.Of(element.source);
+                entry.ReadCost(divisor);
                 list.Add(entry);
             }
             var mode = player.pref.sortAbility;

@@ -50,6 +50,19 @@ call|HamAbilityWindow.Automation|Run|select|ActSmartCraft
 call|HamAbilityWindow.Automation|Run|expect|Ham Smart Crafting
 wait|20
 shot|02-mod-tab
+# Mark, replace and clear a reserve. Check exact and one-short balances.
+call|HamAbilityWindow.Automation|Run|tab|all
+call|HamAbilityWindow.Automation|Run|reserve-check
+wait|10
+shot|02b-reserve
+# Filtering out the reserve and selecting a free ability never triggers a warning.
+call|HamAbilityWindow.Automation|Run|tab|mod
+call|HamAbilityWindow.Automation|Run|select|ActSmartCraft
+call|HamAbilityWindow.Automation|Run|expect|warn=False
+call|HamAbilityWindow.Automation|Run|reserve|clear
+call|HamAbilityWindow.Automation|Run|expect|reserve=[] need=0
+call|HamAbilityWindow.Automation|Run|reserve|toggle
+call|HamAbilityWindow.Automation|Run|expect|reserve=[] need=0
 # The list view, sorted by cost.
 call|HamAbilityWindow.Automation|Run|tab|all
 call|HamAbilityWindow.Automation|Run|view|list

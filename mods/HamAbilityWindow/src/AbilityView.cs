@@ -42,6 +42,9 @@ namespace HamAbilityWindow {
         Slider iconSlider;
         Text counts, vitals, status, hints, gridLabel, listLabel, favLabel, noteFallback, title, kind, originLabel, originTagText;
         Image headIcon, originTag;
+        Button reserveButton, clearReserve;
+        Text reserveButtonText, reserveLine, forecastLine;
+        internal ManaForecast Forecast { get; private set; }
         UINote note;
         readonly Dictionary<string, Action<bool>> marks = new Dictionary<string, Action<bool>>();
 
@@ -228,7 +231,18 @@ namespace HamAbilityWindow {
             chips = Ui.Node("Chips", window).At(rightX, Top + HeadIcon + 8, rightWidth, ChipHeight);
 
             float noteTop = Top + HeadIcon + 8 + ChipHeight + 6;
-            var area = Ui.Node("Note", window).At(rightX, noteTop, rightWidth, useY - 18 - noteTop);
+            const float reserveWidth = 114;
+            float reserveY = useY - 76;
+            reserveButton = Ui.PaperButton(window, "", 13, ToggleReserve, out reserveButtonText);
+            ((RectTransform)reserveButton.transform).At(rightX, reserveY, reserveWidth, 30);
+            forecastLine = Ui.Cell(window, "", 14, Ui.ManaInk, TextAnchor.MiddleRight);
+            forecastLine.rectTransform.At(rightX + reserveWidth + 6, reserveY, rightWidth - reserveWidth - 6, 30);
+            reserveLine = Ui.Cell(window, "", 13, Ui.Dim);
+            reserveLine.rectTransform.At(rightX, reserveY + 32, rightWidth - 32, 28);
+            clearReserve = Ui.PaperButton(window, "×", 16, ClearReserve, out _);
+            ((RectTransform)clearReserve.transform).At(rightX + rightWidth - 28, reserveY + 32, 28, 28);
+
+            var area = Ui.Node("Note", window).At(rightX, noteTop, rightWidth, reserveY - 6 - noteTop);
             noteScroll = Ui.Scroll(area, out noteContent, 0, true);
             var source = Ui.NoteSource;
             if (source) {
@@ -374,14 +388,16 @@ namespace HamAbilityWindow {
         }
 
         static string CostText(Entry entry) {
-            if (entry.Cost.cost <= 0 || entry.Cost.type == Act.CostType.None) return "";
-            return (entry.Cost.type == Act.CostType.MP ? "MP " : "SP ") + entry.Cost.cost;
+            if (!entry.CostKnown) return "?";
+            if (entry.Cost <= 0 || entry.CostType == Act.CostType.None) return "";
+            return (entry.CostType == Act.CostType.MP ? "MP " : "SP ") + entry.Cost;
         }
 
         // Mana in blue and stamina in amber, as on the game's bars; red when the character is short.
         static Color CostColor(Entry entry, bool onDark) {
+            if (!entry.CostKnown) return onDark ? Color.white : Ui.Dim;
             if (entry.Short) return onDark ? Ui.Empty : Ui.Bad;
-            if (entry.Cost.type == Act.CostType.MP) return onDark ? Ui.Mana : Ui.ManaInk;
+            if (entry.CostType == Act.CostType.MP) return onDark ? Ui.Mana : Ui.ManaInk;
             return onDark ? Ui.Stamina : Ui.StaminaInk;
         }
 
@@ -640,8 +656,34 @@ namespace HamAbilityWindow {
             ShowLines();
         }
 
+        void ShowReserve(Entry entry) {
+            var reserve = Reserved;
+            Forecast = new ManaForecast(entry, reserve, EClass.pc.mana.value);
+            bool marked = entry != null && entry.Alias == ReserveAlias;
+            reserveButton.interactable = marked || (entry != null && entry.CanReserve);
+            reserveButtonText.text = marked ? Tr.T("비상 MP 해제") : Tr.T("비상 MP 지정");
+            reserveButtonText.color = reserveButton.interactable ? Ui.Heading : Ui.Dim;
+            reserveButtonText.fontSize = 13;
+            Ui.Fit(reserveButtonText, reserveButtonText.rectTransform.rect.width - 8, 10);
+
+            forecastLine.text = entry == null ? "" : Tr.T("사용 후 MP {0}", Forecast.Left?.ToString() ?? "?");
+            forecastLine.color = Forecast.Warn || Forecast.Left < 0 ? Ui.Bad : Ui.ManaInk;
+            forecastLine.fontSize = 14;
+            Ui.Fit(forecastLine, forecastLine.rectTransform.rect.width, 10);
+
+            bool set = !string.IsNullOrEmpty(ReserveAlias);
+            clearReserve.gameObject.SetActive(set && !marked);
+            reserveLine.text = !set ? "" : Forecast.Needed > 0
+                ? Tr.T("비상 MP {0} / {1}", Forecast.Needed, reserve.Name)
+                : Tr.T("비상 MP 대기 / {0}", reserve?.Name ?? ReserveAlias);
+            reserveLine.color = Forecast.Warn ? Ui.Bad : Forecast.Needed > 0 ? Ui.ManaInk : Ui.Dim;
+            reserveLine.fontSize = 13;
+            Ui.Fit(reserveLine, reserveLine.rectTransform.rect.width, 10);
+        }
+
         void ShowDetail() {
             var entry = Find(selected);
+            ShowReserve(entry);
             Ui.Clear(chips);
             if (note) {
                 if (entry == null) { note.Clear(); note.Build(); }

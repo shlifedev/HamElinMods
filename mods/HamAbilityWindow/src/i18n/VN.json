@@ -1,4 +1,10 @@
 {
+ "비상 MP 지정": "Dự trữ MP",
+ "비상 MP 해제": "Bỏ dự trữ",
+ "사용 후 MP {0}": "MP sau khi dùng {0}",
+ "비상 MP {0} / {1}": "Dự trữ {0} MP / {1}",
+ "비상 MP 대기 / {0}": "Tạm ngưng dự trữ / {0}",
+ "사용 후 예상 MP는 {0}이다. {1}에 필요한 비상 MP {2}보다 적다.": "Dự kiến còn {0} MP. {1} cần {2} MP.",
  "Ham 가이드": "Hướng dẫn Ham",
  "이 모드는 설치되어 있지 않아요": "Mod này chưa được cài đặt",
  "게임 언어": "Ngôn ngữ trò chơi",

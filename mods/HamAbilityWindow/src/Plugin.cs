@@ -24,7 +24,7 @@ namespace HamAbilityWindow {
         // shared ones in shared/HamCore.
         internal static List<string> HookFailures { get { return HamHooks.Failures; } }
         internal ConfigEntry<KeyboardShortcut> ToggleKey;
-        internal ConfigEntry<string> View, Tab;
+        internal ConfigEntry<string> View, Tab, ReserveAbility;
         internal ConfigEntry<int> IconSize;
         Harmony harmony;
 
@@ -33,6 +33,7 @@ namespace HamAbilityWindow {
             ToggleKey = Config.Bind("General", "ToggleKey", new KeyboardShortcut(KeyCode.K), "Opens and closes the ability window. A key alone or with Shift, Ctrl and Alt, written as \"K + LeftShift\". The settings window of the Ham mods changes it: Esc menu, Ham.");
             View = Config.Bind("General", "View", "grid", "How the window lists abilities: grid (icons) or list (rows).");
             Tab = Config.Bind("General", "Tab", "all", "The category the window opens with: all, attack, defense, util, ability, favAbility or mod.");
+            ReserveAbility = Config.Bind("General", "ReserveAbility", "", "Ability alias to keep one cast of MP for. Set or clear it in the ability window.");
             IconSize = Config.Bind("General", "IconSize", 60, new ConfigDescription("Icon size of the cards in the Icons view. The slider in the window changes it.",
                 new AcceptableValueRange<int>(AbilityWindow.IconMin, AbilityWindow.IconMax)));
             // Plugins load before the game imports the sheets of other mods, so the element table holds

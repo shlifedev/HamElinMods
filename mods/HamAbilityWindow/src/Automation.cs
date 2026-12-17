@@ -132,6 +132,37 @@ namespace HamAbilityWindow {
             if (!window) return "ERROR the window is not open";
             switch (p[0]) {
                 case "state": return State(window);
+                case "reserve": {
+                    if (arg == "clear") window.ClearReserve();
+                    else if (arg == "toggle") window.ToggleReserve();
+                    else return "ERROR reserve expects clear or toggle";
+                    return State(window);
+                }
+                case "reserve-check": {
+                    var pair = window.Shown.Where(e => e.CanReserve).Take(2).ToArray();
+                    if (pair.Length != 2) return "ERROR need two abilities with positive MP costs";
+                    window.ClearReserve();
+                    window.Select(pair[0].Alias);
+                    window.ToggleReserve();
+                    if (window.ReserveAlias != pair[0].Alias || window.Forecast.Warn || window.Forecast.Needed != pair[0].Mana)
+                        return "ERROR reserved ability warned or was not marked";
+                    window.Select(pair[1].Alias);
+                    window.RevealSelected();
+                    long left = (long)EClass.pc.mana.value - pair[1].Mana;
+                    if (window.Forecast.Left != left || window.Forecast.Warn != (left < pair[0].Mana))
+                        return "ERROR wrong MP preview";
+                    int exact = pair[0].Mana + pair[1].Mana;
+                    if (new ManaForecast(pair[1], pair[0], exact).Warn || !new ManaForecast(pair[1], pair[0], exact - 1).Warn)
+                        return "ERROR wrong MP threshold";
+                    window.ToggleReserve();
+                    if (window.ReserveAlias != pair[1].Alias) return "ERROR reserve not replaced";
+                    window.ToggleReserve();
+                    if (window.ReserveAlias != "" || window.Forecast.Needed != 0) return "ERROR reserve not cleared";
+                    window.ToggleReserve();
+                    window.Select(pair[0].Alias);
+                    window.RevealSelected();
+                    return State(window);
+                }
                 case "expect": {
                     string state = State(window);
                     return (state.Contains(arg) ? "" : "ERROR expected " + arg + " in ") + state;
@@ -284,6 +315,7 @@ namespace HamAbilityWindow {
             string box = !field ? "-" : field.isFocused ? "typing" : system && system.currentSelectedGameObject == field.gameObject ? "held" : "off";
             return "tab=" + window.Tab + " view=" + (window.RowsView ? "list" : "grid") + " icon=" + window.IconSize + " drag=" + (window.DragAlias ?? "-") + " shown=" + window.Shown.Count + "/" + window.Entries.Count
                 + " selected=" + (window.Selected ?? "-") + (entry != null ? " (" + entry.Name + ", " + (entry.Origin.Vanilla ? "Elin" : entry.Origin.Title) + ")" : "")
+                + " reserve=[" + window.ReserveAlias + "] need=" + window.Forecast.Needed + " after=" + window.Forecast.Left + " warn=" + window.Forecast.Warn
                 + " search=" + box + " query=[" + window.Query + "]"
                 + " tabs=" + string.Join(",", window.TabIds()) + " status=" + window.StatusText;
         }

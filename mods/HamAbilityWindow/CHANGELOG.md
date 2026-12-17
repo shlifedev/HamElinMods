@@ -4,6 +4,9 @@ Player-facing changes to Ham Ability Window+, newest first, in one section per `
 
 ## 1.0
 
+### MP reserve
+- Reserve enough MP for one use of a chosen ability. The detail panel estimates remaining MP and the window warns without blocking use if another ability would leave too little.
+
 ### Workshop
 - Updated the Workshop thumbnail with an arcane blue double frame, radial highlight, and a wizard-hat hamster peering behind the ability window.
 

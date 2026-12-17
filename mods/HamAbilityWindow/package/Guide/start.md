@@ -7,6 +7,7 @@ Press <kbd>K</kbd> on the map to open or close it, or open it from <kbd>Esc</kbd
 - **Use**: double-click an ability, or select it and press <kbd>Enter</kbd> or **Use**.
 - **Hot bar**: drag an ability onto a hot bar slot, or select it and press a number key from <kbd>1</kbd> to <kbd>9</kbd>.
 - **Mod abilities**: abilities added by a mod carry a tag with the mod's initials and show their source mod.
+- Select **Reserve MP** to mark one ability. The window warns when another ability would leave too little MP for it.
 
 ![Opening the window with K, searching for a spell and putting it on the hot bar with a number key|500](clips/window.webm)
 

@@ -206,6 +206,7 @@ Its steps, each written as `call|HamAbilityWindow.Automation|Run|<step>`. The fi
 | `search-focus`, `search-key\|Return·Escape` | Give the search box the keyboard as a click does, then end the typing with that key. The box takes the keys at the end of the frame, so put `wait\|5` between the two. `search-key` fails when the box keeps the keyboard, which would leave the window's keys dead. The state shows `search=on·off` and `query=[text]`. |
 | `walk` | Press Down from the first ability until the selection stops. Fails unless it stopped once on every row. |
 | `select\|alias`, `select-first` | Select an ability. |
+| `reserve-check`, `reserve\|toggle`, `reserve\|clear` | Mark one of two visible MP abilities, check forecasts at the exact threshold and one below it, replace and clear the reserve, then leave the second marked for inspection. Toggle the selection or clear the mark from any tab. |
 | `press\|KeyCode` | Press a key of the window, such as `Alpha8`, `Return`, `F`, `PageDown` or `DownArrow`. |
 | `slot\|key`, `fav`, `use\|alias` | Put the selection on a hot bar key, toggle its favorite star, or use an ability. |
 | `right\|alias`, `right\|` | Right-click that ability's card, or the paper. |
