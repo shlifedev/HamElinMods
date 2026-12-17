@@ -1,0 +1,14 @@
+{
+ "상인 수첩": "Tüccar defteri",
+ "상인 수첩에 기록하지 못했다.": "Ziyaret kaydedilemedi.",
+ "상인 수첩을 읽지 못했다.": "Tüccar defteri okunamadı.",
+ "마지막 방문 당시의 기록이다. 현재 재고와 가격은 다를 수 있다.": "Son ziyaretteki bilgiler. Stok ve fiyatlar değişmiş olabilir.",
+ "마을, 상인, 상품 검색": "Kasaba, tüccar veya eşya ara",
+ "상인과 거래 창을 열면 이곳에 기록된다.": "Ziyareti kaydetmek için tüccarın ticaret penceresini aç.",
+ "검색 결과가 없다.": "Sonuç yok.",
+ "마지막 방문 {0}": "Son ziyaret {0}",
+ "판매 상품이 없었다.": "Satılık ürün yoktu.",
+ "상품": "Ürün",
+ "수량": "Adet",
+ "단가 ({0})": "Birim ({0})"
+}

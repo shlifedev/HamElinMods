@@ -1,0 +1,14 @@
+{
+ "상인 수첩": "Carnet des marchands",
+ "상인 수첩에 기록하지 못했다.": "Impossible de noter cette visite.",
+ "상인 수첩을 읽지 못했다.": "Impossible de lire le carnet des marchands.",
+ "마지막 방문 당시의 기록이다. 현재 재고와 가격은 다를 수 있다.": "Données de la dernière visite. Les stocks et les prix ont pu changer.",
+ "마을, 상인, 상품 검색": "Chercher ville, marchand ou objet",
+ "상인과 거래 창을 열면 이곳에 기록된다.": "Ouvre la fenêtre de commerce pour noter une visite.",
+ "검색 결과가 없다.": "Aucun résultat.",
+ "마지막 방문 {0}": "Dernière visite {0}",
+ "판매 상품이 없었다.": "Aucun article en vente.",
+ "상품": "Objet",
+ "수량": "Qté",
+ "단가 ({0})": "Unité ({0})"
+}

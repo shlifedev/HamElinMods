@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Merchant</title>
+  <id>HamMerchant</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility,QoL,UI</tags>
+  <description>Remember the goods, quantities and prices at shops you visited. Open the Merchant notebook under Ham in the Esc menu and search by town, merchant or item.</description>
+</Meta>

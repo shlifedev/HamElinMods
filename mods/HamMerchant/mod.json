@@ -1,0 +1,10 @@
+{
+  "name": "Ham Merchant",
+  "version": "1.0",
+  "assembly": "HamMerchant",
+  "namespace": "HamMerchant",
+  "resourcePrefix": "HamMerchant",
+  "packageFolder": "HamMerchant",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu", "HamOptions"]
+}
