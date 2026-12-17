@@ -1,0 +1,10 @@
+{
+  "name": "Ham One Chest",
+  "version": "0.1",
+  "assembly": "HamOneChest",
+  "namespace": "HamOneChest",
+  "resourcePrefix": "HamOneChest",
+  "packageFolder": "HamOneChest",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}

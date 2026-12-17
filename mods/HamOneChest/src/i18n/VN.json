@@ -1,0 +1,21 @@
+{
+  "도전 현황": "Tiến độ thử thách",
+  "도전 시작": "Bắt đầu thử thách",
+  "도전 포기": "Bỏ cuộc",
+  "도전을 포기할까?": "Bỏ thử thách?",
+  "도전을 포기했다.": "Đã bỏ thử thách.",
+  "사망으로 도전이 끝났다.": "Thử thách kết thúc vì tử vong.",
+  "도전 기록에 접근할 수 없어 도전을 중단했다. 로그를 확인하자.": "Không thể truy cập hồ sơ. Tạm dừng thử thách. Hãy xem nhật ký.",
+  "지정한 상자를 사용할 수 없다.": "Không dùng được rương đã chọn.",
+  "다른 보관함에 물건이 있다. {0}": "Có vật phẩm trong vật chứa khác. {0}",
+  "바닥에 소지품을 내려놓았다. {0}": "Bạn đã để đồ trên đất. {0}",
+  "소지품과 보관품이 상자의 칸 수를 넘었다.": "Đồ mang theo và cất giữ vượt quá số ô của rương.",
+  "자정에 일행의 짐이 남았다.": "Nhóm vẫn còn mang đồ lúc nửa đêm.",
+  "착용 장비 외의 짐은 자정 전에 모두 보관하자.": "Cất hết đồ trừ trang bị đang mặc trước nửa đêm.",
+  "보관 {0} + 휴대 {1} / {2}칸": "Đã cất {0} + mang theo {1} / {2} ô",
+  "생존 {0}일": "Số ngày sống sót {0}",
+  "도전 종료": "Thử thách kết thúc",
+  "내 거점에서 일반 상자 한 개 옆에 서자.": "Đứng cạnh một rương thường duy nhất tại căn cứ của bạn.",
+  "이 상자만 사용한다. 짐도 한 칸씩 차지하며 자정까지 넣어야 한다. 시작할까?": "Chỉ dùng rương này. Mỗi chồng đồ chiếm một ô và phải được cất trước nửa đêm. Bắt đầu?",
+  "거점과 텐트 바닥에 짐을 놓아도 실패한다.": "Để đồ trên nền căn cứ hoặc lều cũng làm bạn thua."
+}

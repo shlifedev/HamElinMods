@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham One Chest</title>
+  <id>HamOneChest</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility</tags>
+  <description>Keep everything in one chest and empty your packs by midnight to survive another day.</description>
+</Meta>
