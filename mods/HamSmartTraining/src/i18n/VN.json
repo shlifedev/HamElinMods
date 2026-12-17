@@ -1,4 +1,11 @@
 {
+ "전부 Pt로 계약 시 잔액 {0} Pt / {1} 오렌": "Ký tất cả bằng Pt, còn {0} Pt / {1} oren",
+ "전부 오렌으로 계약 시 잔액 {0} Pt / {1} 오렌": "Ký tất cả bằng oren, còn {0} Pt / {1} oren",
+ "수련 계획표 ({0})": "Kế hoạch luyện tập ({0})",
+ "Shift+클릭으로 수련 계획표에 추가하거나 뺀다.": "Shift+nhấp để thêm hoặc xóa kỹ năng khỏi kế hoạch.",
+ "수련 가능": "Có thể luyện tập",
+ "수련 {0} Pt / 계약 {1}건 (오렌 우선) {2} Pt + {3} 오렌": "Học phí {0} Pt / Hợp đồng {1} (ưu tiên oren) {2} Pt + {3} oren",
+ "예상 잔액 {0} Pt / {1} 오렌": "Số dư dự kiến {0} Pt / {1} oren",
  "Ham 가이드": "Hướng dẫn Ham",
  "이 모드는 설치되어 있지 않아요": "Mod này chưa được cài đặt",
  "게임 언어": "Ngôn ngữ trò chơi",

@@ -164,6 +164,7 @@ Ham Smart Training steps, each written as `call|HamSmartTraining.Automation|Run|
 | `train-use`, `train-open` | Open the window through the ability, as the player does, or directly. |
 | `train-kinds`, `train-state`, `train-expect\|text` | Log every kind of trainer with its state, skill count, town and the trainer on this map; log the window state; or fail unless the window state contains the text, such as `state=Far` or `button=go`. |
 | `train-kind\|kindId` | Click a sidebar row: `combat`, `weapon`, `general`, `craft`, `labor`, `mind`, `stealth`, `guild_fighter`, `guild_mage`, `guild_thief` or `guild_merchant`. |
+| `train-mark\|skillId`, `train-plan` | Shift-click a skill by id or alias and check that neither currency changed, or switch the sidebar between trainers and the plan. Window state checks current prices and balances and reports marks, contracts and tuition. Use an unmarked save for `smart-training.txt`. |
 | `train-click\|skillId\|paid·free` | Click a skill row, by element id or alias. With the third argument, fail unless platinum coins were paid, or were not. |
 | `train-contract\|kindId\|on·off`, `train-require\|on·off`, `train-give\|currency\|amount` | Set a contract without the conversation, set the contract rule of the settings page, or add `plat` or `money`. |
 | `train-go` | Press the button that walks to the trainer of the selected kind. |

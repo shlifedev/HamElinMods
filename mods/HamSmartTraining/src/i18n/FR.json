@@ -1,4 +1,11 @@
 {
+ "전부 Pt로 계약 시 잔액 {0} Pt / {1} 오렌": "Solde si tous les contrats sont en Pt : {0} Pt / {1} orens",
+ "전부 오렌으로 계약 시 잔액 {0} Pt / {1} 오렌": "Solde si tous les contrats sont en orens : {0} Pt / {1} orens",
+ "수련 계획표 ({0})": "Plan d’entraînement ({0})",
+ "Shift+클릭으로 수련 계획표에 추가하거나 뺀다.": "Maj+clic ajoute ou retire une compétence du plan.",
+ "수련 가능": "Disponible",
+ "수련 {0} Pt / 계약 {1}건 (오렌 우선) {2} Pt + {3} 오렌": "Cours {0} Pt / Contrats {1} (orens d’abord) {2} Pt + {3} orens",
+ "예상 잔액 {0} Pt / {1} 오렌": "Solde prévu {0} Pt / {1} orens",
  "Ham 가이드": "Guide Ham",
  "이 모드는 설치되어 있지 않아요": "Ce mod n'est pas installé",
  "게임 언어": "Langue du jeu",

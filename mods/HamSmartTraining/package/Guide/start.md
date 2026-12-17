@@ -7,3 +7,5 @@ Open it with **Smart Training** next to **Quick Craft** in the ability list. You
 ![The Smart Training window: picking trainers on the left and training a skill|540](clips/window.webm)
 
 Only [contracted](#contract) trainers teach here. Uncontracted trainers show their skills faded along with the town where they live.
+
+Shift-click a skill to add it to your **Training plan** or remove it. The estimate updates after each lesson.

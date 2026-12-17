@@ -15,6 +15,7 @@ namespace HamSmartTraining {
         internal static LayerList Layer;
         static string selected;
         static TrainSidebar sidebar;
+        static TrainingPlan plan;
         static RectTransform header;
         static UIButton goButton;
         static Dictionary<TrainerKind, Chara> onMapSnapshot;
@@ -50,7 +51,7 @@ namespace HamSmartTraining {
             layer.ManualList((list, l) => {
                 list.moldItem = Resources.Load<ButtonElement>(RowPrefab).transform;
                 list.callbacks = new UIList.Callback<Element, ButtonElement> {
-                    onClick = (a, b) => Plugin.Guard("training", () => Click(a)),
+                    onClick = (a, b) => Plugin.Guard("training", () => Click(a, EInput.isShiftDown)),
                     onRedraw = (a, b, i) => Plugin.Guard("training row", () => Redraw(a, b)),
                     onInstantiate = (a, b) => { },
                     onList = mode => { foreach (var row in Trainers.Skills(Kind)) list.Add(Element.Create(row.id)); }
@@ -85,15 +86,23 @@ namespace HamSmartTraining {
             if (!Layer) return;
             if (rescan) RefreshSnapshot();
             else rowCacheFrame = -1;
+            plan = TrainingPlan.Read();
             if (relist) Layer.list.List();
             Plugin.Guard("training header", RefreshHeader);
-            if (sidebar != null) Plugin.Guard("training sidebar", sidebar.Refresh);
+            if (sidebar != null) Plugin.Guard("training sidebar", () => sidebar.Refresh(plan));
         }
 
         // ---- the list -----------------------------------------------------------------------------
 
-        static void Click(Element a) {
+        static void Click(Element a, bool mark = false) {
             var kind = Kind;
+            if (mark) {
+                TrainingPlan.Toggle(kind, a.id);
+                SE.Click();
+                Refresh(false, false);
+                Layer.list.Redraw();
+                return;
+            }
             var state = Trainers.State(kind);
             if (state != TrainState.Open) {
                 SE.Beep();
@@ -107,7 +116,7 @@ namespace HamSmartTraining {
             // The same two calls as the game's own training list.
             if (pc.elements.HasBase(a.id)) pc.elements.Train(a.id);
             else pc.elements.Learn(a.id);
-            rowCacheFrame = -1;
+            Refresh(false, false);
             Layer.list.Redraw();
             UIButton.TryShowTip();
         }
@@ -126,7 +135,7 @@ namespace HamSmartTraining {
             b.SetElement(pc.elements.GetElement(a.id) ?? a, pc.elements);
             int plat = cachedPlat;
             int cost = Trainers.Cost(a, kind);
-            b.mainText.text = b.mainText.text + " " + (known ? "" : "notLearned".lang() + " ");
+            b.mainText.text = (TrainingPlan.Marked(kind, a.id) ? "★ " : "") + b.mainText.text + " " + (known ? "" : "notLearned".lang() + " ");
             b.subText2.text = (cost == 0 ? "-" : cost.ToString()).TagColor(() => plat >= cost && cost != 0);
             var fade = b.GetComponent<CanvasGroup>();
             if (!fade) fade = b.gameObject.AddComponent<CanvasGroup>();
@@ -163,7 +172,21 @@ namespace HamSmartTraining {
             // The caption names the trainer; the sidebar carries the name of the ability.
             window.SetCaption(kind.Name);
             headNote.color = state == TrainState.Open ? Ui.Ink : Ui.Warn;
-            headNote.text = Note(kind, state, home);
+            headNote.text = Note(kind, state, home) + "\n" + TrainText.T("Shift+클릭으로 수련 계획표에 추가하거나 뺀다.");
+            if (plan.Lessons.Count > 0) {
+                string balance = TrainText.T("예상 잔액 {0} Pt / {1} 오렌", plan.PlatinumLeft.ToString("#,0"), plan.OrensLeft.ToString("#,0"));
+                headNote.text += "\n" + TrainText.T("수련 {0} Pt / 계약 {1}건 (오렌 우선) {2} Pt + {3} 오렌",
+                    plan.Tuition, plan.Contracts, plan.ContractPlat, plan.ContractOrens.ToString("#,0"))
+                    + "\n" + balance.TagColor(() => plan.PlatinumLeft >= 0);
+                if (plan.Contracts > 0) {
+                    string platinum = TrainText.T("전부 Pt로 계약 시 잔액 {0} Pt / {1} 오렌",
+                        plan.PlatinumIfAllPlatinum.ToString("#,0"), plan.OrensBeforeContracts.ToString("#,0"));
+                    string orens = TrainText.T("전부 오렌으로 계약 시 잔액 {0} Pt / {1} 오렌",
+                        plan.PlatinumAfterLessons.ToString("#,0"), plan.OrensIfAllOrens.ToString("#,0"));
+                    headNote.text += "\n" + platinum.TagColor(() => plan.PlatinumIfAllPlatinum >= 0)
+                        + "\n" + orens.TagColor(() => plan.PlatinumAfterLessons >= 0 && plan.OrensIfAllOrens >= 0);
+                }
+            }
             // As tall as the note needs: one line for a trainer who teaches, more for directions.
             float width = Width - 20f - NoteMargin * 2f;
             float lines = headNote.cachedTextGeneratorForLayout.GetPreferredHeight(headNote.text, headNote.GetGenerationSettings(new Vector2(width, 0))) / headNote.pixelsPerUnit;
@@ -227,7 +250,7 @@ namespace HamSmartTraining {
                         + "/" + (Trainers.Home(k)?.Name ?? "-") + (Trainers.OnMap(k) != null ? "/here:" + Trainers.OnMap(k).Name : "")));
                 case "train-expect": {
                     string state = State();
-                    return state.Contains(p[1]) ? state : "ERROR expected " + p[1] + " in: " + state;
+                    return !state.StartsWith("ERROR") && state.Contains(p[1]) ? state : "ERROR expected " + p[1] + " in: " + state;
                 }
                 case "train-contract": {
                     // train-contract|<kind>|on or off: sets the contract without the conversation.
@@ -242,6 +265,12 @@ namespace HamSmartTraining {
                     Refresh(true);
                     return "require-contract=" + Trainers.RequireContract;
                 }
+                case "train-plan": {
+                    if (!Layer || sidebar == null) return "ERROR no sidebar";
+                    sidebar.Switch();
+                    return State();
+                }
+                case "train-mark":
                 case "train-click": {
                     // train-click|<skill alias or id>: the same handler as a click on the row.
                     if (!Layer) return "ERROR window closed";
@@ -249,6 +278,14 @@ namespace HamSmartTraining {
                     if (element == null) return "ERROR no row " + p[1];
                     var pc = EClass.pc;
                     int plat = pc.GetCurrency("plat");
+                    if (p[0] == "train-mark") {
+                        int orens = pc.GetCurrency("money");
+                        bool wasMarked = TrainingPlan.Marked(Kind, element.id);
+                        Click(element, true);
+                        if (TrainingPlan.Marked(Kind, element.id) == wasMarked) return "ERROR mark unchanged";
+                        if (pc.GetCurrency("plat") != plat || pc.GetCurrency("money") != orens) return "ERROR marking charged currency";
+                        return State();
+                    }
                     string before = Describe(element);
                     Click(element);
                     int paid = plat - pc.GetCurrency("plat");
@@ -355,7 +392,15 @@ namespace HamSmartTraining {
             if (!Layer) return "closed";
             var kind = Kind;
             var state = Trainers.State(kind);
+            if (plan.PlatinumLeft != EClass.pc.GetCurrency("plat") - plan.Tuition - plan.ContractPlat
+                || plan.OrensLeft != EClass.pc.GetCurrency("money") - plan.ContractOrens
+                || plan.PlatinumIfAllPlatinum != EClass.pc.GetCurrency("plat") - plan.Tuition - plan.Contracts * Trainers.ContractPlat
+                || plan.OrensIfAllOrens != EClass.pc.GetCurrency("money") - plan.Contracts * Trainers.ContractMoney
+                || plan.Lessons.Any(l => l.Price != (StateOf(l.Kind) == TrainState.GuildOnly ? 0 : Trainers.Cost(l.Skill, l.Kind))))
+                return "ERROR stale training plan";
             return "kind=" + kind.Id + " state=" + state + " rows=" + Layer.list.items.Count + " button=" + (goButton ? "go" : "none")
+                + " marked=" + plan.Lessons.Count + " contracts=" + plan.Contracts + " tuition=" + plan.Tuition
+                + " left=" + plan.PlatinumLeft + "/" + plan.OrensLeft
                 + " note=" + Note(kind, state, Trainers.Home(kind)).Replace("\n", " / ");
         }
 
@@ -397,6 +442,10 @@ namespace HamSmartTraining {
         static float scrollY;
         internal RectTransform Root;
         RectTransform content;
+        Text switchLabel;
+        bool planning;
+        float planScroll;
+        TrainingPlan plan;
 
         internal static TrainSidebar Attach(RectTransform window) {
             var panel = new TrainSidebar();
@@ -413,8 +462,14 @@ namespace HamSmartTraining {
             rule.raycastTarget = false;
             rule.rectTransform.Place(new Vector2(0, 1), new Vector2(1, 1), new Vector2(.5f, 1), new Vector2(0, -41), new Vector2(-40, 1));
 
+            var toggle = Ui.Box(root, "Plan", Ui.Tint);
+            toggle.rectTransform.Place(new Vector2(0, 1), new Vector2(1, 1), new Vector2(.5f, 1), new Vector2(0, -44), new Vector2(-36, 26));
+            Ui.Clickable(toggle, panel.Switch, true);
+            panel.switchLabel = Ui.Label(toggle.transform, "", 13, Ui.Heading, TextAnchor.MiddleCenter);
+            panel.switchLabel.rectTransform.Stretch(4, 0, 4, 0);
+
             var scroll = Ui.Node("Scroll", root);
-            scroll.Stretch(14, 20, 12, 50);
+            scroll.Stretch(14, 20, 12, 74);
             scroll.gameObject.AddComponent<RectMask2D>();
             var catcher = scroll.gameObject.AddComponent<Image>();
             catcher.color = new Color(0, 0, 0, 0);
@@ -430,17 +485,73 @@ namespace HamSmartTraining {
             view.horizontal = false; view.vertical = true;
             view.movementType = ScrollRect.MovementType.Clamped;
             view.scrollSensitivity = 30f;
-            view.onValueChanged.AddListener(_ => { if (content) scrollY = content.anchoredPosition.y; });
+            view.onValueChanged.AddListener(_ => {
+                if (!content) return;
+                if (panel.planning) panel.planScroll = content.anchoredPosition.y;
+                else scrollY = content.anchoredPosition.y;
+            });
             return panel;
         }
 
-        internal void Refresh() {
+        internal void Switch() {
+            SE.Click();
+            planning = !planning;
+            Refresh(plan);
+        }
+
+        internal void Refresh(TrainingPlan current) {
             if (!content) return;
+            plan = current;
+            switchLabel.text = planning ? TrainText.T("트레이너") : TrainText.T("수련 계획표 ({0})", plan.Lessons.Count);
             for (int i = content.childCount - 1; i >= 0; i--) {
                 var old = content.GetChild(i);
                 old.SetParent(null, false);
                 UnityEngine.Object.Destroy(old.gameObject);
             }
+            if (planning) ShowPlan();
+            else ShowTrainers();
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            float limit = Mathf.Max(0, content.rect.height - ((RectTransform)content.parent).rect.height);
+            content.anchoredPosition = new Vector2(0, Mathf.Clamp(planning ? planScroll : scrollY, 0, limit));
+        }
+
+        void ShowPlan() {
+            if (plan.Lessons.Count == 0) {
+                var hint = Ui.Label(Row(64), TrainText.T("Shift+클릭으로 수련 계획표에 추가하거나 뺀다."), 12, Ui.Dim, TextAnchor.MiddleCenter, true);
+                hint.rectTransform.Stretch(8, 0, 8, 0);
+            }
+            foreach (var group in plan.Lessons.GroupBy(lesson => lesson.Kind)) {
+                var kind = group.Key;
+                var state = group.First().State;
+                string status = state == TrainState.GuildOnly ? TrainText.T("길드원 전용")
+                    : state == TrainState.Open ? TrainText.T("수련 가능") : TrainText.T("계약하지 않은 트레이너");
+                PlanRow(kind, kind.ShortName, status, true, state == TrainState.Open ? Ui.Good : Ui.Warn);
+                foreach (var lesson in group) {
+                    string price = lesson.Price == 0 ? "-" : lesson.Price + " Pt";
+                    string name = lesson.Skill.Name + (EClass.pc.elements.HasBase(lesson.Skill.id) ? "" : " " + "notLearned".lang());
+                    PlanRow(kind, name, price, false, lesson.Price > 0 ? Ui.Ink : Ui.Dim);
+                }
+            }
+        }
+
+        // A click here only selects a trainer. Payment still needs a click on a skill in the game list.
+        void PlanRow(TrainerKind kind, string name, string value, bool heading, Color ink) {
+            var row = Row(heading ? 44 : RowHeight);
+            Ui.Clickable(row.gameObject.AddComponent<Image>(), () => SmartTrain.Select(kind.Id), heading);
+            var title = Ui.Label(row, name, 13, heading ? Ui.Heading : Ui.Ink);
+            var right = Ui.Label(row, value, 12, ink, heading ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight);
+            right.rectTransform.Stretch(6, 0, 6, heading ? 20 : 0);
+            title.rectTransform.Stretch(heading ? 6 : 14, heading ? 20 : 0, heading ? 6 : right.preferredWidth + 12, 0);
+            foreach (var text in new[] { title, right }) {
+                text.horizontalOverflow = HorizontalWrapMode.Wrap;
+                text.verticalOverflow = VerticalWrapMode.Truncate;
+                text.resizeTextForBestFit = true;
+                text.resizeTextMinSize = 9;
+                text.resizeTextMaxSize = text.fontSize;
+            }
+        }
+
+        void ShowTrainers() {
             var states = new Dictionary<TrainerKind, TrainState>(Trainers.All.Length);
             var open = new List<TrainerKind>();
             var closed = new List<TrainerKind>();
@@ -459,9 +570,6 @@ namespace HamSmartTraining {
                 Section(TrainText.T("트레이너"), open, states);
                 Section(TrainText.T("길드원 전용"), closed, states);
             }
-            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
-            float limit = Mathf.Max(0, content.rect.height - ((RectTransform)content.parent).rect.height);
-            content.anchoredPosition = new Vector2(0, Mathf.Clamp(scrollY, 0, limit));
         }
 
         void Section(string title, List<TrainerKind> kinds, Dictionary<TrainerKind, TrainState> states) {

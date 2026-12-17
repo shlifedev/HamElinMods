@@ -4,6 +4,9 @@ Player-facing changes to Ham Smart Training, newest first, in one section per `<
 
 ## 1.0
 
+### Training plan
+- Shift-click skills to plan your next lessons across trainers. The sidebar lists marked skills and the window estimates contract fees, lesson costs and balances with different ways to pay for contracts.
+
 ### Performance
 - Scans trainers on the current map once when opening or refreshing the window instead of repeating the scan for each trainer check and sidebar row, looks up home towns only when needed, and reuses platinum count and unlock state across rows drawn in the same frame (included since 1.0.6 with no behavior changes).
 

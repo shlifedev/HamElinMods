@@ -33,6 +33,16 @@ call|HamSmartTraining.Automation|Run|train-expect|button=none
 call|HamSmartTraining.Automation|Run|train-click|123|free
 wait|20
 shot|01-far
+# Planning on locked rows does not pay. Both kinds need a contract until the rule changes.
+call|HamSmartTraining.Automation|Run|train-mark|123
+call|HamSmartTraining.Automation|Run|train-expect|marked=1 contracts=1
+call|HamSmartTraining.Automation|Run|train-kind|weapon
+call|HamSmartTraining.Automation|Run|train-mark|101
+call|HamSmartTraining.Automation|Run|train-expect|marked=2 contracts=2
+call|HamSmartTraining.Automation|Run|train-plan
+wait|20
+shot|01b-plan
+call|HamSmartTraining.Automation|Run|train-plan
 # A guild trainer teaches members only.
 call|HamSmartTraining.Automation|Run|train-kind|guild_fighter
 call|HamSmartTraining.Automation|Run|train-expect|state=GuildOnly
@@ -42,7 +52,10 @@ shot|02-guild
 call|HamSmartTraining.Automation|Run|train-require|off
 call|HamSmartTraining.Automation|Run|train-kind|combat
 call|HamSmartTraining.Automation|Run|train-expect|state=Open
+call|HamSmartTraining.Automation|Run|train-expect|marked=2 contracts=0
 call|HamSmartTraining.Automation|Run|train-click|123|paid
+call|HamSmartTraining.Automation|Run|train-expect|marked=2 contracts=0
+call|HamSmartTraining.Automation|Run|train-mark|123
 wait|20
 shot|03-open
 call|HamSmartTraining.Automation|Run|train-require|on
@@ -53,6 +66,7 @@ wait|400
 call|HamSmartTraining.Automation|Run|train-open
 call|HamSmartTraining.Automation|Run|train-kind|weapon
 call|HamSmartTraining.Automation|Run|train-expect|state=Here
+call|HamSmartTraining.Automation|Run|train-expect|marked=1 contracts=1
 call|HamSmartTraining.Automation|Run|train-expect|button=go
 wait|20
 shot|04-here
@@ -88,7 +102,11 @@ call|HamSmartTraining.Automation|Run|train-open
 call|HamSmartTraining.Automation|Run|train-kind|weapon
 call|HamSmartTraining.Automation|Run|train-expect|state=Open
 # 101 is the Long Sword skill.
+call|HamSmartTraining.Automation|Run|train-expect|marked=1 contracts=0
 call|HamSmartTraining.Automation|Run|train-click|101|paid
+call|HamSmartTraining.Automation|Run|train-expect|marked=1 contracts=0
+call|HamSmartTraining.Automation|Run|train-mark|101
+call|HamSmartTraining.Automation|Run|train-expect|marked=0 contracts=0 tuition=0
 wait|20
 shot|08-contracted
 close-layer

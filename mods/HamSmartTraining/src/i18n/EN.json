@@ -1,4 +1,11 @@
 {
+ "전부 Pt로 계약 시 잔액 {0} Pt / {1} 오렌": "Balance if all contracts use Pt: {0} Pt / {1} orens",
+ "전부 오렌으로 계약 시 잔액 {0} Pt / {1} 오렌": "Balance if all contracts use orens: {0} Pt / {1} orens",
+ "수련 계획표 ({0})": "Training plan ({0})",
+ "Shift+클릭으로 수련 계획표에 추가하거나 뺀다.": "Shift-click a skill to add it to the plan or remove it.",
+ "수련 가능": "Ready to train",
+ "수련 {0} Pt / 계약 {1}건 (오렌 우선) {2} Pt + {3} 오렌": "Lessons {0} Pt / Contracts {1} (orens first) {2} Pt + {3} orens",
+ "예상 잔액 {0} Pt / {1} 오렌": "Projected balance {0} Pt / {1} orens",
  "Ham 가이드": "Ham Guide",
  "이 모드는 설치되어 있지 않아요": "This mod is not installed",
  "게임 언어": "Game language",

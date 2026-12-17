@@ -15,6 +15,24 @@ Smart Training opens the game's training list with one extra panel on the left. 
 | Skill list | The skills of the selected trainer with their price. Click a skill to learn it or to train it. Without a contract the skills are listed faded, so you can see what the trainer offers. |
 | Purse | Your platinum coins and orens, left of the sidebar. |
 
+## Training plan
+
+**Shift-click** a skill in the main list to mark it with a star or remove its star.
+You can mark a skill before meeting the trainer.
+This saves your choice without spending coins or training.
+Open **Training plan** in the sidebar to see the marked skills by trainer.
+Click a planned row to show that trainer’s skills, then click a skill in the main list as usual to pay for one lesson.
+**Trainers** returns to the full sidebar.
+
+The estimate covers the next lesson for each marked skill and one missing contract per trainer kind.
+Skills at maximum potential and lessons for guilds you have not joined show a dash and cost nothing in the plan.
+The estimate uses orens for as many whole contracts as possible and platinum coins (Pt) for the rest.
+When a contract is missing, two more lines compare paying all contract fees in platinum with paying all of them in orens.
+These lines include the lessons in platinum either way.
+A negative balance shows how much more of that currency you need.
+You still choose how to pay when you meet the trainer.
+After each lesson your marks stay in place and the window recalculates prices and balances.
+
 ## The contract
 
 A trainer teaches you through this window only after you have made a contract. You do that once for each kind of trainer.
@@ -42,4 +60,4 @@ Press **Esc**, open **Ham** and choose its first entry. The settings window of t
 
 ## Removing the mod
 
-You can remove the mod at any time. Saves made with it still load, and the ability disappears from the list. A hot bar slot that held Smart Training becomes a **Quick Craft** slot, and turns back when you install the mod again. Skills you learned or trained stay. Your contracts stay in the save and count again when you install the mod again.
+You can remove the mod at any time. Saves made with it still load, and the ability disappears from the list. A hot bar slot that held Smart Training becomes a **Quick Craft** slot, and turns back when you install the mod again. Skills you learned or trained stay. Your contracts and marks stay in the save and count again when you install the mod again.

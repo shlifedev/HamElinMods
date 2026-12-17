@@ -1,4 +1,11 @@
 {
+ "전부 Pt로 계약 시 잔액 {0} Pt / {1} 오렌": "Saldo com contratos em Pt: {0} Pt / {1} orens",
+ "전부 오렌으로 계약 시 잔액 {0} Pt / {1} 오렌": "Saldo com contratos em orens: {0} Pt / {1} orens",
+ "수련 계획표 ({0})": "Plano de treino ({0})",
+ "Shift+클릭으로 수련 계획표에 추가하거나 뺀다.": "Shift+clique adiciona ou remove uma habilidade do plano.",
+ "수련 가능": "Disponível",
+ "수련 {0} Pt / 계약 {1}건 (오렌 우선) {2} Pt + {3} 오렌": "Aulas {0} Pt / Contratos {1} (orens primeiro) {2} Pt + {3} orens",
+ "예상 잔액 {0} Pt / {1} 오렌": "Saldo previsto {0} Pt / {1} orens",
  "Ham 가이드": "Guia Ham",
  "이 모드는 설치되어 있지 않아요": "Este mod não está instalado",
  "게임 언어": "Idioma do jogo",
