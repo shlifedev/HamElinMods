@@ -101,18 +101,30 @@ namespace HamNpcTags {
         }
 
         void LateUpdate() {
-            // Fallback in case the Scene.OnLateUpdate hook failed to attach.
-            if (LastRenderFrame != Time.frameCount) {
-                LastRenderFrame = Time.frameCount;
-                Guard("overlay fallback", TagOverlay.Refresh);
-            }
+            // Fallback only when the Scene.OnLateUpdate hook failed to attach. Unity does not
+            // order this LateUpdate against Core.LateUpdate, so running it beside a working hook
+            // could draw every tag twice a frame, the first time from the frame before.
+            if (Hooks.SceneHooked || LastRenderFrame == Time.frameCount) return;
+            LastRenderFrame = Time.frameCount;
+            GuardFrame("overlay fallback", TagOverlay.Refresh);
         }
 
-        internal void Hook(Type type, string method, string prefix = null, string postfix = null, Type[] args = null) {
-            HamHooks.Patch(harmony, type, method, typeof(Hooks), prefix, postfix, args: args);
+        internal bool Hook(Type type, string method, string prefix = null, string postfix = null, Type[] args = null) {
+            return HamHooks.Patch(harmony, type, method, typeof(Hooks), prefix, postfix, args: args);
         }
 
         internal static void Guard(string what, Action action) { HamLog.Guard(what, action); }
+
+        // For callbacks that run every frame: each kind of error goes to the log once instead of
+        // sixty times a second, and the next frame tries again.
+        static readonly HashSet<string> frameErrors = new HashSet<string>();
+        internal static void GuardFrame(string what, Action action) {
+            try { action(); }
+            catch (Exception e) {
+                if (frameErrors.Count < 32 && frameErrors.Add(what + "|" + e.GetType().Name + "|" + e.Message))
+                    Warn(what + " failed (logged once): " + e);
+            }
+        }
         internal static void Warn(string text) { HamLog.Warn(text); }
         internal static void Note(string text) { HamLog.Note(text); }
     }
@@ -120,9 +132,11 @@ namespace HamNpcTags {
     internal static class Hooks {
         static Func<string> L(string korean) { return () => TagText.T(korean); }
 
+        internal static bool SceneHooked;
+
         internal static void Install(Plugin plugin) {
             plugin.Hook(typeof(UIContextMenuManager), "Create", postfix: nameof(AfterCreateMenu));
-            plugin.Hook(typeof(Scene), "OnLateUpdate", postfix: nameof(AfterSceneLateUpdate));
+            SceneHooked = plugin.Hook(typeof(Scene), "OnLateUpdate", postfix: nameof(AfterSceneLateUpdate));
         }
 
         internal static void RegisterOptions(Plugin plugin) {
@@ -185,7 +199,7 @@ namespace HamNpcTags {
 
         static void AfterSceneLateUpdate() {
             Plugin.LastRenderFrame = Time.frameCount;
-            Plugin.Guard("overlay update", TagOverlay.Refresh);
+            Plugin.GuardFrame("overlay update", TagOverlay.Refresh);
         }
     }
 }
