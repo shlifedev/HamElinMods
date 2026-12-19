@@ -7,35 +7,39 @@ namespace HamElinKit {
     // Tools panel: a category rail on the left and the pages of the selected category on the right,
     // each with its description. Every top-level page belongs to exactly one category; child pages
     // follow their parent. "All" keeps the group tree, and a search always uses the tree.
+    // A category has a colour of its own (Tint). Its icon in the rail, the icons of its pages in every
+    // list and the header of a page in the Inspector carry it, so a page shows where it is found.
     public sealed partial class Lab {
-        sealed class ToolCat { internal string Id,Label,Icon,Summary; internal string[] Pages; }
+        sealed class ToolCat { internal string Id,Label,Icon,Summary; internal string[] Pages; internal Color32 Tint=kPlainTint; }
+        static readonly Color32 kPlainTint=new Color32(170,196,222,255);
         const string CatFav="fav",CatAll="all",CatFirst="start",CatOther="data";
         // Pages are listed in the order shown. A page missing here falls back to groupCats,
         // so a new page appears without touching this table.
         static readonly ToolCat[] toolCats={
             new ToolCat{Id=CatAll,Label="전체",Icon=IcList,Summary="모든 페이지를 묶음별로 보기"},
-            new ToolCat{Id=CatFav,Label="즐겨찾기",Icon=IcStarOn,Summary="별표한 페이지와 작업"},
-            new ToolCat{Id=CatFirst,Label="시작",Icon=IcHome,Summary="빠른 조작, 치트, 세이브 실험과 설정",
+            new ToolCat{Id=CatFav,Label="즐겨찾기",Icon=IcStarOn,Summary="별표한 페이지와 작업",Tint=new Color32(255,196,40,255)},
+            new ToolCat{Id=CatFirst,Label="시작",Icon=IcHome,Summary="빠른 조작, 치트, 세이브 실험과 설정",Tint=new Color32(104,168,248,255),
                 Pages=new[]{"overview","editor.quick","editor.cheats","sandbox","mods"}},
-            new ToolCat{Id="items",Label="아이템",Icon=IcBox,Summary="아이템 생성, 가방과 장비, 제작",
+            new ToolCat{Id="items",Label="아이템",Icon=IcBox,Summary="아이템 생성, 가방과 장비, 제작",Tint=new Color32(244,158,76,255),
                 Pages=new[]{"content.items","content.inventory","content.craft"}},
-            new ToolCat{Id="people",Label="인물",Icon=IcPerson,Summary="인물 생성, 상태, 관계, 전투와 주문",
+            new ToolCat{Id="people",Label="인물",Icon=IcPerson,Summary="인물 생성, 상태, 관계, 전투와 주문",Tint=new Color32(240,128,174,255),
                 Pages=new[]{"content.actors","content.states","content.social","content.combat","content.magic"}},
-            new ToolCat{Id="map",Label="지도",Icon=IcMap,Summary="타일과 범위 편집, 높이, 경로와 던전",
+            new ToolCat{Id="map",Label="지도",Icon=IcMap,Summary="타일과 범위 편집, 높이, 경로와 던전",Tint=new Color32(124,206,124,255),
                 Pages=new[]{"world.tile","world.area","world.height","world.map","world.path","world.dungeon"}},
-            new ToolCat{Id="world",Label="세계",Icon=IcWorld,Summary="지역 이동, 날씨, 퀘스트, 이벤트, 신앙과 세력",
+            new ToolCat{Id="world",Label="세계",Icon=IcWorld,Summary="지역 이동, 날씨, 퀘스트, 이벤트, 신앙과 세력",Tint=new Color32(80,202,216,255),
                 Pages=new[]{"world.zone","world.weather","world.quest","world.event","world.faith","world.faction","activities.minigames"}},
-            new ToolCat{Id="home",Label="거점",Icon=IcFlag,Summary="거점 운영, 건축, 농사와 낚시, 상점",
+            new ToolCat{Id="home",Label="거점",Icon=IcFlag,Summary="거점 운영, 건축, 농사와 낚시, 상점",Tint=new Color32(196,210,96,255),
                 Pages=new[]{"world.home","world.civic","world.build","world.farm","world.fish","world.trade"}},
-            new ToolCat{Id="view",Label="화면",Icon=IcEye,Summary="장면 미리보기, 효과와 소리, 프레임 시간",
+            new ToolCat{Id="view",Label="화면",Icon=IcEye,Summary="장면 미리보기, 효과와 소리, 프레임 시간",Tint=new Color32(174,150,248,255),
                 Pages=new[]{"render.scene","render.media","render.compare","render.frames"}},
-            new ToolCat{Id=CatOther,Label="데이터",Icon=IcTable,Summary="시나리오와 게임 원본 데이터",
+            new ToolCat{Id=CatOther,Label="데이터",Icon=IcTable,Summary="시나리오와 게임 원본 데이터",Tint=new Color32(160,176,198,255),
                 Pages=new[]{"scenarios","content.database","tables"}},
         };
         static readonly Dictionary<string,string> groupCats=new Dictionary<string,string>{
             {"작업 공간",CatFirst},{"콘텐츠","items"},{"인물","people"},{"전투","people"},{"지도·월드","map"},{"생활·거점","home"},
             {"이야기","world"},{"화면과 소리","view"},{"성능","view"},{"데이터·진단",CatOther}};
         readonly Dictionary<string,List<Section>> catPages=new Dictionary<string,List<Section>>();
+        readonly Dictionary<string,ToolCat> pageCats=new Dictionary<string,ToolCat>();
 
         void BuildToolNav() {
             if(catPages.Count>0)return;
@@ -48,6 +52,24 @@ namespace HamElinKit {
                 }
             foreach(var p in pages.Where(p=>p.Parent==null&&!placed.Contains(p.Id)))
                 catPages[groupCats.TryGetValue(p.Group,out var id)?id:CatOther].Add(p);
+            foreach(var c in toolCats)
+                foreach(var p in catPages[c.Id]) {
+                    pageCats[p.Id]=c;
+                    foreach(var child in ChildPages(p))pageCats[child.Id]=c;
+                }
+        }
+        // The category that lists a page, for its colour and its name; null for a page outside the lists.
+        ToolCat CatFor(Section p) {
+            BuildToolNav();
+            return p!=null&&pageCats.TryGetValue(p.Id,out var c)?c:null;
+        }
+        Color PageTint(Section p)=>CatFor(p)?.Tint??kPlainTint;
+        // Shows the tools panel on the category of a page, from the page header in the Inspector.
+        void RevealCategory(ToolCat c) {
+            if(c==null)return;
+            treeFilter="";
+            if(prefs.ToolCategory!=c.Id)SetToolCat(c.Id);
+            ShowPanel("tools");
         }
         ToolCat CurrentCat()=>toolCats.FirstOrDefault(c=>c.Id==prefs.ToolCategory)??toolCats.First(c=>c.Id==CatFirst);
         void SetToolCat(string id) {
@@ -79,7 +101,7 @@ namespace HamElinKit {
         struct NavRow { public Section Page; public bool Child,Kids; public float Y,H,TextH; public string Text; }
         readonly List<NavRow> navRows=new List<NavRow>();
         Vector2 navScroll;
-        float navHeight,railLabelWidth,railLabelScale;
+        float navHeight,navTextWidth,railLabelWidth,railLabelScale;
         string navBuilt,railLabelProbe;
         GUIStyle sNavDesc,sNavCap,navStyleBase;
         void NavStyles() {
@@ -130,9 +152,11 @@ namespace HamElinKit {
                 var r=new Rect(rail.x,rail.y+i*h,rail.width-1,h);
                 if(r.yMax>rail.yMax+1)break;
                 bool on=c==current;
-                if(on){Fill(r,new Color32(64,64,64,255));Fill(new Rect(r.x,r.y,S(2),r.height),kAccent);}
-                else if(Over(r))Fill(r,kHover);
-                Color ink=c.Id==CatFav?(Color)(on||prefs.Stars.Count>0?kWarn:kDim):on?Color.white:(Color)new Color32(170,196,222,255);
+                bool hover=!on&&Over(r);
+                if(on){Fill(r,new Color32(66,66,66,255));Fill(new Rect(r.x,r.y,S(3),r.height),c.Tint);}
+                else if(hover)Fill(r,kHover);
+                // The colour is the category; it is held back until the category is selected or pointed at.
+                Color ink=c.Id==CatFav&&!on&&prefs.Stars.Count==0?(Color)kDim:on||hover?(Color)c.Tint:Color.Lerp(c.Tint,new Color32(150,150,150,255),0.38f);
                 if(!hasIcons)Text(r,Fit(c.Label,sCenter,r.width),sCenter,on?Color.white:(Color)kText);
                 else if(!labels)Glyph(r,c.Icon,ink);
                 else {
@@ -144,11 +168,14 @@ namespace HamElinKit {
             }
         }
         Rect NavHeader(Rect list,ToolCat cat) {
-            var head=new Rect(list.x,list.y,list.width,S(22));
+            var head=new Rect(list.x,list.y,list.width,S(24));
             Fill(head,new Color32(52,52,52,255));Fill(new Rect(head.x,head.yMax-1,head.width,1),kLine);
-            float lw=Mathf.Min(TextWidth(cat.Label,sBold),head.width-S(12));
-            Text(new Rect(head.x+S(6),head.y,lw+S(4),head.height),Fit(cat.Label,sBold,lw+S(4)),sBold);
-            float sx=head.x+S(12)+lw,sw=head.xMax-sx-S(4);
+            Fill(new Rect(head.x,head.yMax-S(2),head.width,S(2)-1),new Color(cat.Tint.r/255f,cat.Tint.g/255f,cat.Tint.b/255f,0.55f));
+            float ix=hasIcons?S(22):0;
+            Glyph(new Rect(head.x+S(4),head.y,S(18),head.height-S(2)),cat.Icon,cat.Tint);
+            float lw=Mathf.Min(TextWidth(cat.Label,sBold),head.width-S(12)-ix);
+            Text(new Rect(head.x+S(6)+ix,head.y,lw+S(4),head.height-S(2)),Fit(cat.Label,sBold,lw+S(4)),sBold);
+            float sx=head.x+S(12)+ix+lw,sw=head.xMax-sx-S(4);
             if(sw>S(40))Text(new Rect(sx,head.y+S(1),sw,head.height),Fit(cat.Summary,sSmall,sw),sSmall);
             Tip(head,cat.Summary);
             return new Rect(list.x,head.yMax,list.width,list.yMax-head.yMax);
@@ -158,13 +185,14 @@ namespace HamElinKit {
             string built=cat.Id+"|"+(int)list.width+"|"+KitText.Code;
             if(Event.current.type==EventType.Layout||navBuilt!=built||navRows.Count==0) {
                 navRows.Clear();navBuilt=built;
-                float y=0,textWidth=Mathf.Max(S(60),list.width-bar-NavTextX(false)-S(6));
+                // The descriptions are measured and drawn at one width, with or without the scroll bar.
+                float y=0,textWidth=navTextWidth=Mathf.Max(S(60),list.width-bar-NavTextX(false)-S(6));
                 foreach(var p in catPages[cat.Id]) {
                     var kids=ChildPages(p).ToList();
                     // Two lines of the description; the tooltip has all of it.
                     string text=FitLines(p.Description,sNavDesc,textWidth,2);
                     float dh=text.Length==0?0:Mathf.Ceil(sNavDesc.CalcHeight(new GUIContent(text),textWidth));
-                    float h=S(21)+dh+S(dh>0?5:1);
+                    float h=S(dh>0?21:26)+dh+S(dh>0?6:1);
                     navRows.Add(new NavRow{Page=p,Kids=kids.Count>0,Y=y,H=h,Text=text,TextH=dh});y+=h;
                     if(kids.Count==0||prefs.ClosedGroups.Contains(TreeNodeKey(p.Id)))continue;
                     foreach(var c in kids){navRows.Add(new NavRow{Page=c,Child=true,Y=y,H=S(20)});y+=S(20);}
@@ -181,7 +209,7 @@ namespace HamElinKit {
             }
             UnityEngine.GUI.EndScrollView();
         }
-        float NavTextX(bool child)=>S(child?(hasIcons?50:30):(hasIcons?34:16));
+        float NavTextX(bool child)=>S(child?(hasIcons?54:30):(hasIcons?42:16));
         // Returns true when the click changed the rows, so the caller stops drawing this pass.
         bool DrawNavRow(NavRow row,Rect r) {
             var p=row.Page;
@@ -208,14 +236,16 @@ namespace HamElinKit {
                     MarkPrefs();navRows.Clear();return true;
                 }
             }
-            Glyph(new Rect(tx-S(20),r.y,S(18),line),p.Icon,selected?Color.white:(Color)new Color32(170,196,222,255));
+            Color tint=PageTint(p);
+            if(row.Child)Glyph(new Rect(tx-S(20),r.y,S(18),line),p.Icon,selected?Color.white:Color.Lerp(tint,kText,0.35f));
+            else IconTile(new Rect(tx-S(28),r.y+S(2),S(24),S(22)),p.Icon,tint,IconSize,selected);
             int count=p.Commands.Count+(row.Kids?ChildPages(p).Sum(c=>c.Commands.Count):0);
             string tally=count>0&&!showStar&&!showPop?count.ToString():null;
             float tail=(showStar?S(21):0)+(showPop?S(19):0)+(tally!=null?S(22):0)+S(4);
             Text(new Rect(tx,r.y,r.xMax-tx-tail,line),Fit(p.Title,row.Child?sLabel:sBold,r.xMax-tx-tail),row.Child?sLabel:sBold,ink);
             if(tally!=null)Text(new Rect(r.x,r.y,r.width-S(6),line),tally,sRight,new Color32(110,110,110,255));
             if(row.TextH>0)
-                DrawLiteral(new Rect(tx,r.y+S(19),r.xMax-tx-S(6),row.TextH+1),row.Text,sNavDesc,selected?(Color)new Color32(205,222,240,255):(Color)kDim);
+                DrawLiteral(new Rect(tx,r.y+S(19),navTextWidth,row.TextH+1),row.Text,sNavDesc,selected?(Color)new Color32(205,222,240,255):(Color)kDim);
             Tip(r,p.Title+"\n"+p.Description);
             if(showPop) {
                 Glyph(pop,IcExpand,Over(pop)?(Color)kBright:(Color)kDim);

@@ -49,15 +49,15 @@ namespace HamElinKit {
             void Add(string id,string title,string icon,Dock home,Action<Rect> draw) {
                 panels.Add(new Panel{Id=id,Title=title,Icon=icon,Home=home,Draw=draw,TabColor=tabColors[panels.Count%tabColors.Length]});
             }
-            Add("tools","도구",IcList,Dock.Primary,DrawTools);
+            Add("tools","도구",IcTools,Dock.Primary,DrawTools);
             Add("hierarchy","계층",IcLayers,Dock.Primary,DrawHierarchy);
-            Add("cheats","치트",IcBolt,Dock.Primary,DrawCheats);
+            Add("cheats","치트",IcWand,Dock.Primary,DrawCheats);
             Add("inspector","인스펙터",IcInfo,Dock.Secondary,DrawInspector);
             void AddWide(Section p)=>Add(p.Id,p.Title,p.Icon,Dock.Bottom,p.Id=="tables"?(Action<Rect>)DrawTables:r=>DrawWidePanel(p,r));
-            Add("assets","에셋",IcGrid,Dock.Bottom,DrawBrowser);
+            Add("assets","에셋",IcCategory,Dock.Bottom,DrawBrowser);
             // Terrain height options sit next to the assets they are used with.
             AddWide(pages.First(p=>p.Id==HeightPage));
-            Add("console","콘솔",IcList,Dock.Bottom,DrawConsole);
+            Add("console","콘솔",IcTerminal,Dock.Bottom,DrawConsole);
             foreach(var page in pages.Where(p=>p.Wide&&p.Id!=HeightPage))AddWide(page);
             foreach(var page in pages.Where(CanOpenWindow)) {
                 var owner=page;
@@ -169,11 +169,14 @@ namespace HamElinKit {
             innerDivider=default;
             if(first&&second)innerDivider=prefs.StackedSidebar?new Rect(0,secondaryRect.y-g/2,side,g):new Rect(secondaryRect.x-g/2,th,g,space);
             bottomDivider=bh>0?new Rect(side,bottomRect.y-g/2,w-side,g):default;
+            // Names on the tools only while the brush chip still fits beside them.
+            paletteLabels=hasIcons;
+            if(paletteLabels&&viewRect.width<PaletteBaseWidth()+S(150))paletteLabels=false;
             float cw=PaletteChipWidth();
             float pw=PaletteBaseWidth()+(cw>0?cw+S(5):0);
             paletteRect=new Rect(Mathf.Round(viewRect.center.x-pw/2),viewRect.yMax-S(38),pw,S(30));
         }
-        float PaletteBaseWidth()=>S(8)+6*(S(hasIcons?28:42)+S(2))+S(5)+(WorldReady?2*S(28):0);
+        float PaletteBaseWidth()=>S(8)+PaletteToolsWidth()+S(5)+(WorldReady?2*S(28):0);
         float PaletteChipWidth() {
             string name=tool==Tool.Terrain?HeightSummary():brush?.Name;
             if(name==null)return 0;
@@ -252,7 +255,7 @@ namespace HamElinKit {
                 var close=menu;menu=new Rect(close.x-S(23),bar.y,S(23),head);
                 if(IconButton(close,IcClose,"×","창 닫기")){prefs.OpenWindows.Remove(active.Id);MarkPrefs();}
             }
-            if(IconButton(menu,IcDown,"▾","탭 선택 · 도킹 위치"))PanelMenu(active,tabs,new Vector2(menu.x,menu.yMax));
+            if(IconButton(menu,IcChevronDown,"▾","탭 선택 · 도킹 위치"))PanelMenu(active,tabs,new Vector2(menu.x,menu.yMax));
             float end=menu.x;
             if(active.Id=="inspector" && selBack.Count>0) {
                 var back=new Rect(end-S(23),bar.y,S(23),head);end=back.x;

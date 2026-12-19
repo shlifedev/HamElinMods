@@ -4,6 +4,14 @@ Player-facing changes to Elin Kit, newest first, in one section per `<major>.<mi
 
 ## 2.1
 
+### Interface
+- New icons: the kit now carries its own icon set (Tabler Icons), so the icons are sharp at every scale and look the same on every system. Pages, tabs, asset kinds and weather each have an icon of their own instead of sharing a few.
+- Every category of the Tools panel has a colour, and its pages carry it in the lists, the search, the Inspector header and the start page, so you can see where a page belongs. **All** and the search now list pages under the same categories as the rail.
+- The start page has a card for each category that opens it in the Tools panel, and the controls are short lines with icons instead of one paragraph.
+- The map tools at the bottom of the view show their names, and a line above them says what a click on the map does with the tool you picked.
+- The Inspector names the category of the page it shows; click the name to see that category. The Save lab page shows at a glance whether commands go to the original save or to a test copy.
+- Middle dots in titles and separators, such as **날씨·시간**, are visible again with the game's font.
+
 ### Scenarios
 - Invalid time, hunger, sleepiness or charge values no longer leave weather, character stats or inventory partially changed.
 - Load external JSON scenario presets from `ElinDevTools/scenarios/` (with `scenarios/repo/` marked read-only), grouped by mod with scope checks (`[Flat]`, `[Base]`, `[Local]`), localized `EN`/`KR` labels with English fallback, one-click run and folder reload buttons, relative `(Dx, Dz)` step offsets, travel waiting for the flat test map, batched execution with no `run-*.json` output for setup presets, and generic write-gated `scenario.*` layout and supply commands.

@@ -25,8 +25,25 @@ namespace HamElinKit {
             return true;
         }
 
+        // The middle dot of the source text, and what the interface shows for it. The game's own font
+        // draws U+00B7 as a speck nobody can see, so the skin picks a dot that font does draw (BuildSkin).
+        internal const char MiddleDot='·';
+        internal static char Dot=MiddleDot;
+        static readonly Dictionary<string,string> dotted=new Dictionary<string,string>(StringComparer.Ordinal);
+        static string Dots(string text) {
+            if(Dot==MiddleDot || text==null || text.IndexOf(MiddleDot)<0)return text;
+            if(dotted.TryGetValue(text,out var cached))return cached;
+            if(dotted.Count>=4096)dotted.Clear();
+            return dotted[text]=text.Replace(MiddleDot,Dot);
+        }
+        internal static void SetDot(char dot) {
+            if(dot==Dot)return;
+            Dot=dot;dotted.Clear();
+        }
+
         static bool Hangul(char c)=>c>='가' && c<='힣';
-        internal static string Display(string text) {
+        internal static string Display(string text)=>Dots(Translate(text));
+        static string Translate(string text) {
             if(messages==null || string.IsNullOrEmpty(text))return text;
             if(messages.TryGetValue(text,out var exact))return exact;
             bool hasKorean=false;

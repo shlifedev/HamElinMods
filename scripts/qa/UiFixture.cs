@@ -179,6 +179,13 @@ public sealed class UiFixture : BaseUnityPlugin {
                     EClass.ui.widgets.DeactivateWidget(widget);
                     Report("WIDGET OFF "+p[1]);break;
                 }
+                // hour|n sets the hour of the save copy, so a capture or a clip shows the map by day whatever
+                // time the save was written at.
+                case "hour": {
+                    EClass.world.date.hour=int.Parse(p[1]);EClass.world.date.min=0;
+                    EClass.scene.OnChangeHour();EClass.screen.RefreshAll();
+                    Report("HOUR "+EClass.world.date.hour);break;
+                }
                 // call|Namespace.Type|Method|argument: a public static string Method(string) of another mod under test.
                 case "call": {
                     var type=AccessTools.TypeByName(p[1]);

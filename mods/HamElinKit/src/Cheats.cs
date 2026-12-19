@@ -38,7 +38,7 @@ namespace HamElinKit {
             AddCheatCategory(CheatCombatPage, "cheat.combat", "전투", IcSwords, "현재 지도의 인물을 처치하고, 허수아비나 고른 인물이 받는 피해를 잽니다.", DrawCheatCombat,
                 () => meterTarget != null ? "측정 중" : null);
             AddCheatCategory(CheatWorldPage, "cheat.world", "지도·시간", IcMap, "주변을 밝히고 시간·날씨·턴을 넘기며, 평지 실험장을 오갑니다.", DrawCheatWorld);
-            AddCheatCategory(MedalPage, "cheat.medals", "메달", IcSearch, "지역마다 숨겨진 메달을 줍고, 메달이 남은 지역을 목록으로 봅니다.", DrawCheatMedals,
+            AddCheatCategory(MedalPage, "cheat.medals", "메달", IcMedal, "지역마다 숨겨진 메달을 줍고, 메달이 남은 지역을 목록으로 봅니다.", DrawCheatMedals,
                 () => medalsHere > 0 ? string.Format(KitText.Display("여기 {0}"), medalsHere) : null);
             AddCheatCategory(CheatLogsPage, "cheat.logs", "판정 기록", IcBug, "게임이 개발용으로 남기는 전투 AI·판정 기록을 콘솔로 받습니다.", l => DrawCheatLogs(),
                 () => forwardGameLog ? "켜짐" : null);

@@ -109,6 +109,7 @@ namespace HamElinKit {
         void DrawSandbox() {
             if (!WorldReady) { Help("불러온 세계가 없습니다.", IcInfo); return; }
             bool clone = SandboxGuard.Active(EClass.game);
+            SaveStateCard();
             ReadRow("현재 슬롯", SlotLabel, clone ? (Color)kGood : SandboxOriginalAllowed ? (Color)kWarn : (Color)kText);
             ReadRow("저장 경로", GameIO.pathCurrentSave);
             if (SandboxGuard.InstallError != null) Help("격리 기능 초기화 실패 · " + SandboxGuard.InstallError, IcError, kBad);
@@ -153,7 +154,7 @@ namespace HamElinKit {
                 Hint("지도 임시 파일·자동 저장·백업은 복제 슬롯을 사용합니다. 실험 중 게임 환경설정은 임시 사본을 사용하며 Steam 도전과제와 게임의 온라인 게시 기능은 차단됩니다. 다른 모드의 외부 저장 기능은 해당 모드의 설정을 따릅니다.\n\n원본으로 돌아가려면 게임의 불러오기 목록에서 위에 표시된 원본 슬롯을 선택하세요.");
             } else if (!SandboxGuard.Isolated && !SandboxGuard.Reserved(Game.id)) {
                 Hint("세이브를 바꾸는 작업은 기본으로 잠겨 있습니다. 복제본에서 실험하거나, 이번 세션에 한해 원본 수정을 허용하세요. 복제본은 로컬·클라우드 세계의 미저장 진행까지 담습니다.");
-                ButtonRow((IcSave, "로컬 실험 복제본 만들기", "현재 진행을 새 로컬 슬롯에 복제해 엽니다.", () => ArmSandbox(SandboxOperation.Clone), 1, SandboxGuard.InstallError == null));
+                ButtonRow((IcFlask, "로컬 실험 복제본 만들기", "현재 진행을 새 로컬 슬롯에 복제해 엽니다.", () => ArmSandbox(SandboxOperation.Clone), 1, SandboxGuard.InstallError == null));
                 if (SandboxOriginalAllowed) ButtonRow((IcLock, "원본 다시 잠그기", "원본 수정 허용을 해제합니다.", () => { originalGrant = null; Note("원본 수정을 잠갔습니다."); }, 0, true));
                 else ButtonRow((IcUnlock, "원본 수정 허용…", "이번 세션에 한해 원본 세이브에 직접 적용합니다.", () => ArmSandbox(SandboxOperation.Unlock), 0, true));
             } else Help("이 세계의 로컬 복제본 정보를 확인할 수 없어 명령 실행을 잠갔습니다. 게임의 로컬 불러오기 목록에서 복제본을 다시 여세요.", IcWarn, kWarn);

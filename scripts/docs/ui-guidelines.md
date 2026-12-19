@@ -60,7 +60,13 @@ Popups suppress tooltips. The picker's bottom information row describes the hove
 
 ## Icons and thumbnails
 
-Toolbar and header icons use Segoe MDL2 Assets glyphs (the `Ic*` constants in `Ui.cs`). Verify each new code point visually. When `hasIcons == false`, icon-only buttons need a text `fallback` in `IconButton`.
+The icons are [Tabler Icons](https://tabler.io/icons) (MIT), which the kit carries itself, so they look the same on every system. `src/assets/icons/icons.json` names each icon and the Tabler icon behind it; `pwsh scripts/KitIcons.ps1` (Node.js) writes `src/UiIconSet.cs` from it, with the `Ic*` constants and the outlines, and `-Preview` also writes `work/kit-icons/preview.html` to look at them. To add an icon, add a line to the list, run the script and use the new constant; the script refuses a name Tabler does not have. Unity builds a dynamic font neither from bytes nor from a file of the mod, so `UiIconRaster.cs` fills the outlines into textures of the exact pixel size shown, per icon and size, and the skin drops them when the scale changes. The package ships `tabler-icons-LICENSE.txt`.
+
+Draw an icon with `Glyph(rect, IcName, color)`, which centres it in the rectangle at 16 units; `Glyph(rect, IcName, color, size)` takes another size. `IconTile` puts an icon on a rounded plate of its own colour and `Plate` draws the plate alone. When `hasIcons == false`, which happens only when the outlines cannot be read, icon-only buttons need a text `fallback` in `IconButton`.
+
+One meaning has one icon: before you give a page, a tab or a button an icon, look at `pageIcons` in `Editor.cs`, the tabs in `Docking.cs` and the asset kinds in `Browser.cs`, and do not reuse an icon that already stands for something else. Colour says where a page belongs: every category of the Tools panel has a `Tint` (`toolCats` in `ToolNav.cs`), and `PageTint(page)` gives it for the icon of a page in a list, a header or a card. Keep other icons in the neutral text colours, and yellow, red and green for warnings, errors and success.
+
+The game's own font draws the middle dot (U+00B7) of the Korean source text as a speck that cannot be seen. `BuildSkin` measures it and `KitText.Display` shows a dot the font does draw in its place (`KitText.Dot`), so keep writing `·` in source text and catalogs.
 
 Use `ThumbFor(source, id)` for data, `CardThumb(card)` for a live object and `DrawThumb(rect, thumb)` to render. At or above 1×, snap sprites to half-scale increments to preserve pixel art. Add catalog cases to `BuildThumb`, with a meaningful fallback glyph when an image is missing.
 

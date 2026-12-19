@@ -163,14 +163,16 @@ namespace HamElinKit {
         void SetVisible(bool value) {
             visible=value; swallowThrough=Time.frameCount+1;
             popup=null; dragAsset=null; CancelDockDrag();
-            if(value) { RefreshMenuKey(); hierarchyAt=0; }
+            if(value) { RefreshMenuKey(); hierarchyAt=0; hintArmed=false; }
             else { RestorePreview(); ReleaseInput(); tool=Tool.Select; DropFocus(); }
         }
         // Opens a page: wide pages live in the bottom dock, the rest in the inspector.
         void Go(string id) {
             var page=pages.FirstOrDefault(p=>p.Id==id);
             if(page==null)return;
-            selectedPage=id; prefs.ClosedGroups.Remove(page.Group);
+            selectedPage=id;
+            var cat=CatFor(page);
+            if(cat!=null)prefs.ClosedGroups.Remove(CatKey(cat));
             if(page.Parent!=null)prefs.ClosedGroups.Remove(TreeNodeKey(page.Parent));
             if(page.Wide)ShowPanel(id);
             else Select(new Sel{Kind=SelKind.Page,Page=id});

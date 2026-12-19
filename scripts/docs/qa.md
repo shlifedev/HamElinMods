@@ -53,6 +53,7 @@ Files under `scripts/qa/scenarios/` contain one step per line. A pipe separates 
 | `language\|code` | Switch the game language, such as `EN`, `JP` or `CN`. |
 | `close-layer` | Close the top game window or dialog. |
 | `widget-off\|id` | Close a widget of the game's screen, such as `QuestTracker`, whose text would stand beside a window in a capture. It fails when the widget is not shown. |
+| `hour\|n` | Set the hour of the save copy, so a capture or a clip shows the map by day whatever time the save was written at. |
 | `call\|Namespace.Type\|Method\|argument…` | Call `public static string Method(string)` of another loaded mod and log its answer. See [Test another mod](#test-another-mod). |
 | `until\|Namespace.Type\|Method\|argument…\|text\|maxFrames` | Make the same call every 10 frames until its answer contains the text. It fails after `maxFrames`. Use it to wait for a job to end, such as `until\|HamAutoExploreWork.Automation\|Run\|state\|idle\|6000`. |
 | `record\|name\|fps\|x\|y\|w\|h`, `record-stop` | Capture a part of the screen, in pixels from its top left, at `fps` frames a second until `record-stop`, as raw frames in `name.rgb` and their size in `name.txt`. See [Record a clip](#record-a-clip). |
@@ -101,7 +102,7 @@ The verbs call the same handlers as the UI. For example, `act` calls `SceneAct` 
 | `window-traits.txt` | Feats, attributes, skills and conditions with steppers, the duration slider, removal and apply, an NPC, English, a narrow window and 125% scale |
 | `window-spells.txt` | Cooldown reset, refill, casts at a tile and the caster, granting and revoking an ability, the item menu, an NPC caster, English and a narrow window |
 
-Most window scenarios click fixed positions of the 1600×900 player with the window at its default place. Pass `-SourceSlot` with a save copy whose party is in a town, such as Palmia, because several scenarios need merchants, a request board or travel from a town.
+Most window scenarios click fixed positions of the 1600×900 player with the window at its default place. The player reads a copy of the installed game's `config.txt`, which stands beside the save: with `"fullScreen": true` there, the game opens at the size of the desktop whatever `-Width` and `-Height` say, the log shows another size after each `SHOT`, and the clicks of these scenarios miss. Run them from a copy of the save with a `config.txt` beside it that says `"fullScreen": false`. `window-traits.txt` also expects the player's first condition to have a duration. Pass `-SourceSlot` with a save copy whose party is in a town, such as Palmia, because several scenarios need merchants, a request board or travel from a town.
 | `cheat-tree.txt` | Nested cheat pages in the tool tree, a category page with folded command forms, collecting a planted hidden medal, the medal zone list, the terrain height tab and English labels |
 | `docking.txt` | Column bounds, divider dragging, width persistence, split orientation, docking into an empty second column, 100% and 125% scale and bottom map tools |
 | `cheats.txt` | Cheats dock, every tile on the flat map, invalid hour handling, wall placement/fast drag/erase alignment, hostile versus friendly characters, individual and grouped rule switches and reset, combat logging, karma, fame, feat points, survival stats, ether disease, companion healing/recruitment/death/revival, waiting turns, dummy damage, English and Japanese captures, automatic switch reset after reload, save/reload and return to the entry tile |
@@ -350,7 +351,7 @@ The window is as large as the main screen allows at 16:9 (2240×1260 on a 2560×
 
 - Synthetic mouse messages reach IMGUI but do not move `Input.mousePosition`. Verify physical hover, tile hit testing, map drop targets, clicks through to game windows, and the transition between docks and the viewport in a live game. `act` supplies a tile directly.
 - A step that calls the handler of a button passes even when no pointer can get to the button. The entry of the settings window once lay under the background of its menu: it showed, every step passed, and it did not answer the mouse. For uGUI, ask the event system what a pointer would hit (`EventSystem.RaycastAll`), as the `menu-click` and `options|hit` steps of Ham Auto do, and add such a check when a step stands for a click.
-- Korean IME composition in search fields, other PCs and mod sets, and systems missing the icon font require separate checks.
+- Korean IME composition in search fields and other PCs and mod sets require separate checks.
 - Unity skips rendering and `OnGUI` in a hidden window. `UiShots.ps1` places its window off-screen without focus. `Verify.ps1` runs hidden and its captures can be black.
 - The isolated player loads other installed mods unless `-OnlyRepoMods` is given. Check the source of red error banners, including unrelated patch failures and rejected user-folder copies. Inspect glyphs, thumbnails, clipping, overlap, selection and hover colors, and popup placement.
 - Compare the status bar with the text after `=>` in `ui.log`. The script returns a nonzero exit code on `ERROR` or `FAILED`. Report manual checks separately from automated results.

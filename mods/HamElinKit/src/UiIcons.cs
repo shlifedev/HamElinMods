@@ -86,7 +86,11 @@ namespace HamElinKit {
         }
         static string WeatherGlyph(string id) {
             id=(id??"").ToLowerInvariant();
-            return id.Contains("snow")||id.Contains("blizzard")?"":id.Contains("rain")||id.Contains("storm")||id.Contains("cloud")||id.Contains("ether")?IcCloud:IcSun;
+            if(id.Contains("snow")||id.Contains("blizzard"))return id.Contains("heavy")||id.Contains("blizzard")?IcBlizzard:IcSnow;
+            if(id.Contains("rain")||id.Contains("storm"))return id.Contains("heavy")||id.Contains("storm")?IcStorm:IcRain;
+            if(id.Contains("ether"))return IcSparkles;
+            if(id.Contains("blossom")||id.Contains("flower"))return IcFlower;
+            return id.Contains("cloud")?IcCloud:IcSun;
         }
         Thumb BuildThumb(string source,string id) {
             if(string.IsNullOrEmpty(id)||!EClass.core||!EClass.core.sources||!EClass.sources.initialized)return default(Thumb);

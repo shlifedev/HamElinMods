@@ -37,7 +37,7 @@ namespace HamElinKit {
                     }
                     else if(A(1)=="layout-option")m=new Vector2(popup.Rect.center.x,popup.Rect.yMax-S(3)-RH/2);
                     else if(A(1)=="target")m=DropTarget((Dock)Enum.Parse(typeof(Dock),A(2))).center;
-                    else if(A(1)=="palette")m=new Vector2(paletteRect.x+S(4)+(S(hasIcons?28:42)+S(2))*N(2)+S(13),paletteRect.center.y);
+                    else if(A(1)=="palette")m=PaletteToolCenter(N(2));
                     else {var panel=PanelById(A(1));m=panel.TabBounds.center;}
                     return Mathf.RoundToInt(m.x)+","+Mathf.RoundToInt(m.y);
                 }
