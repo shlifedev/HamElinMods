@@ -172,14 +172,22 @@ namespace HamAutoExploreWork {
                 HamKeyDialog.Tick();
                 Auto.Tick();
                 Indicator.Tick();
-                WaterPot.Tick();
             } catch (Exception e) {
                 // A broken frame must not leave the character working unattended.
                 faults++;
                 Auto.Abort();
                 Logger.LogWarning("Update failed (" + faults + "/5): " + e);
-                if (faults >= 5) Logger.LogWarning("Ham Auto Explore & Work is switched off until the game restarts.");
+                if (faults >= 5) SwitchOff();
+                return;
             }
+            // The depth button of the Bottomless Pot only shows a choice: a fault there hides the
+            // button and leaves running work and the rest of the mod alone.
+            WaterPot.SafeTick();
+        }
+
+        void SwitchOff() {
+            Logger.LogWarning("Ham Auto Explore & Work is switched off until the game restarts.");
+            WaterPot.Shutdown();
         }
 
         void LateUpdate() {
@@ -192,7 +200,7 @@ namespace HamAutoExploreWork {
                 faults++;
                 Auto.Abort();
                 Logger.LogWarning("Status line failed (" + faults + "/5): " + e);
-                if (faults >= 5) Logger.LogWarning("Ham Auto Explore & Work is switched off until the game restarts.");
+                if (faults >= 5) SwitchOff();
             }
         }
     }

@@ -121,6 +121,27 @@ namespace HamAutoExploreWork {
             }
         }
 
+        static bool broken;
+
+        // Runs the button every frame. A fault hides it for the rest of the session instead of counting
+        // toward the mod's own switch-off and stopping running work; the depth limit keeps working.
+        internal static void SafeTick() {
+            if (broken) return;
+            try {
+                Tick();
+            } catch (Exception e) {
+                broken = true;
+                Plugin.Warn("WaterPot depth button switched off until the game restarts: " + e);
+                try { DestroyBar(); } catch { }
+            }
+        }
+
+        // The mod switched itself off: take the button away so no dead control stays on screen.
+        internal static void Shutdown() {
+            broken = true;
+            try { DestroyBar(); } catch { }
+        }
+
         internal static void Tick() {
             if (!ShouldShow()) {
                 HideBar();

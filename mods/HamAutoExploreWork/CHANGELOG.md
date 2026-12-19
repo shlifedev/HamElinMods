@@ -17,6 +17,7 @@ Player-facing changes to Ham Auto Explore & Work, newest first, in one section p
 - With **The stamina rule also ends fishing, watering, cleaning and music** switched off, fishing no longer stops at the stamina line. Before, the switch left watering, cleaning and music alone but still ended fishing.
 - With **Include targets in places not seen yet** switched off, work in a marked area skips tiles the character has not seen. Before, the switch only held for repeating.
 - When the mod turns itself off after repeated errors, it also stops regrowing fruit and no longer adds its growth line to plants.
+- When the mod turns itself off after repeated errors, the Bottomless Pot depth button no longer stays beside the hotbar doing nothing. An error in that button now only hides the button: it no longer stops the work in progress or counts toward turning the whole mod off.
 
 ### Guide
 - Shortened and tightened the in-game guide pages in English, Korean, Japanese, Simplified Chinese, and Traditional Chinese into a plainer, more direct tone, and adjusted preview clip display widths (included since 0.1.12).
