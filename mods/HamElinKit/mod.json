@@ -5,7 +5,7 @@
   "namespace": "HamElinKit",
   "resourcePrefix": "HamElinKit",
   "packageFolder": "ElinDevTools",
-  "packageFiles": ["package.xml", "preview.jpg", "USAGE.md", "flag-icons-LICENSE.txt"],
+  "packageFiles": ["package.xml", "preview.jpg", "USAGE.md", "flag-icons-LICENSE.txt", "tabler-icons-LICENSE.txt"],
   "packageFolders": ["Guide"],
   "workshopItemId": "3850632655",
   "shared": ["HamMenu", "HamCore", "HamOptions", "HamMarkdown"]

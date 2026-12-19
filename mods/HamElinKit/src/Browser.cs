@@ -22,9 +22,9 @@ namespace HamElinKit {
         }
         readonly List<AssetKind> assetKinds=new List<AssetKind>{
             new AssetKind{Id="thing",Title="아이템",Icon=IcBox},new AssetKind{Id="chara",Title="인물",Icon=IcPerson},
-            new AssetKind{Id="floor",Title="바닥",Icon=IcTiles},new AssetKind{Id="block",Title="벽",Icon=IcGrid},
-            new AssetKind{Id="obj",Title="오브젝트",Icon=IcSun},new AssetKind{Id="element",Title="주문·기술",Icon=IcBolt},
-            new AssetKind{Id="stat",Title="상태",Icon=IcPulse},new AssetKind{Id="effect",Title="효과",Icon=IcStarOn},
+            new AssetKind{Id="floor",Title="바닥",Icon=IcTiles},new AssetKind{Id="block",Title="벽",Icon=IcWall},
+            new AssetKind{Id="obj",Title="오브젝트",Icon=IcTree},new AssetKind{Id="element",Title="주문·기술",Icon=IcSparkles},
+            new AssetKind{Id="stat",Title="상태",Icon=IcHeartbeat},new AssetKind{Id="effect",Title="효과",Icon=IcFlare},
             new AssetKind{Id="sound",Title="소리",Icon=IcSound}};
         string browserKind="thing",browserQuery="",browserShown;
         readonly Dictionary<string,string> browserFacet=new Dictionary<string,string>();

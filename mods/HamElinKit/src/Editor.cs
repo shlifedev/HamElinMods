@@ -20,17 +20,18 @@ namespace HamElinKit {
         bool layoutDirty,prefsDirty;
         float prefsSaveAt;
         int guiHot,guiKeyboard;
+        // A page without an entry here takes the icon of its group.
         static readonly Dictionary<string,string> groupIcons=new Dictionary<string,string>{
-            {"작업 공간",IcHome},{"콘텐츠",IcBox},{"인물",IcPerson},{"전투",IcShield},{"지도·월드",IcWorld},{"생활·거점",IcBulb},
-            {"이야기",IcBook},{"화면과 소리",IcEye},{"성능",IcChart},{"데이터·진단",IcChip}};
+            {"작업 공간",IcHome},{"콘텐츠",IcBox},{"인물",IcPerson},{"전투",IcSwords},{"지도·월드",IcMap},{"생활·거점",IcFlag},
+            {"이야기",IcBook},{"화면과 소리",IcEye},{"성능",IcGauge},{"데이터·진단",IcDatabase}};
         static readonly Dictionary<string,string> pageIcons=new Dictionary<string,string>{
-            {"overview",IcHome},{"sandbox",IcSave},{"scenarios",IcChecklist},{"editor.quick",IcBolt},{"editor.cheats",IcBolt},{"content.items",IcBox},{"content.inventory",IcBag},
-            {"content.craft",IcWrench},{"content.data",IcLibrary},{"activities.minigames",IcGamepad},{"content.actors",IcPerson},{"content.states",IcPulse},
-            {"content.social",IcPeople},{"content.combat",IcShield},{"content.magic",IcBolt},{"world.map",IcMap},{"world.tile",IcTiles},{"world.area",IcGrid},{"world.height",IcTerrain},
-            {"world.path",IcTarget},{"world.zone",IcWorld},{"world.dungeon",IcLayers},{"world.weather",IcCloud},{"world.farm",IcSun},{"world.fish",IcPin},
-            {"world.build",IcHome},{"world.home",IcFlag},{"world.civic",IcDoc},{"world.trade",IcCart},{"world.faction",IcFlag},{"world.quest",IcBook},
-            {"world.event",IcWarn},{"world.faith",IcSun},{"render.scene",IcEye},{"render.compare",IcPicture},{"render.media",IcSound},{"render.frames",IcChart},
-            {"tables",IcTable},{"mods",IcPuzzle},{"history",IcHistory}};
+            {"overview",IcHome},{"sandbox",IcFlask},{"scenarios",IcChecklist},{"editor.quick",IcBolt},{"editor.cheats",IcWand},{"content.items",IcBox},{"content.inventory",IcBag},
+            {"content.craft",IcHammer},{"content.data",IcLibrary},{"content.database",IcDatabase},{"activities.minigames",IcDice},{"content.actors",IcPerson},{"content.states",IcHeartbeat},
+            {"content.social",IcHandshake},{"content.combat",IcSwords},{"content.magic",IcSparkles},{"world.map",IcMap},{"world.tile",IcTiles},{"world.area",IcArea},{"world.height",IcTerrain},
+            {"world.path",IcRoute},{"world.zone",IcCompass},{"world.dungeon",IcStairs},{"world.weather",IcCloud},{"world.farm",IcSprout},{"world.fish",IcFish},
+            {"world.build",IcWall},{"world.home",IcFlag},{"world.civic",IcBank},{"world.trade",IcStore},{"world.faction",IcCrown},{"world.quest",IcScroll},
+            {"world.event",IcEvent},{"world.faith",IcChurch},{"render.scene",IcCamera},{"render.compare",IcColumns},{"render.media",IcMusic},{"render.frames",IcGauge},
+            {"tables",IcTable},{"mods",IcGear},{"history",IcHistory}};
 
         void DecoratePages() {
             foreach(var p in pages) {
@@ -167,14 +168,12 @@ namespace HamElinKit {
             Fill(new Rect(rx,S(5),1,bar.height-S(10)),new Color32(36,36,36,255));rx-=S(6);
             // slot state
             if(WorldReady) {
-                bool clone=SandboxGuard.Active(EClass.game),open=SandboxOriginalAllowed;
-                string label=clone?"실험 복제본":open?"원본 · 수정 허용":"원본 · 읽기 전용";
-                Color tint=clone?(Color)kGood:open?(Color)kWarn:(Color)kDim;
+                SaveState(out string label,out string detail,out string stateIcon,out Color tint);
                 float bw=TextWidth(label,sLabel)+S(hasIcons?26:10);
                 var badge=new Rect(rx-bw,y,bw,bh);rx=badge.x-S(6);
-                Tip(badge,SlotLabel+"\n"+(clone?"명령이 복제 슬롯에만 기록됩니다.":open?"명령이 원본 세이브에 직접 적용됩니다.":"변경 명령을 실행하면 복제본을 만들지, 원본을 수정할지 묻습니다.")+"\n클릭: 세이브 실험실");
+                Tip(badge,SlotLabel+"\n"+detail+"\n클릭: 세이브 실험실");
                 if(UnityEngine.GUI.Button(badge,"",sMini))Go("sandbox");
-                Glyph(new Rect(badge.x+S(2),y,S(20),bh),clone?IcSave:open?IcUnlock:IcLock,tint);
+                Glyph(new Rect(badge.x+S(2),y,S(20),bh),stateIcon,tint);
                 Text(new Rect(badge.x+S(hasIcons?22:5),y,bw,bh),label,sLabel,tint);
                 if(activeRuleCount>0) {
                     // Rule switches stay on across zones; keep them visible while the tool is open.
@@ -183,7 +182,7 @@ namespace HamElinKit {
                     var cr=new Rect(rx-cw,y,cw,bh);rx=cr.x-S(6);
                     Tip(cr,"켜진 치트 스위치\n"+activeRuleNames+"\n클릭: 치트 탭");
                     if(UnityEngine.GUI.Button(cr,"",sMini))ShowPanel("cheats");
-                    Glyph(new Rect(cr.x+S(2),y,S(20),bh),IcBolt,kWarn);
+                    Glyph(new Rect(cr.x+S(2),y,S(20),bh),IcWand,kWarn);
                     Text(new Rect(cr.x+S(hasIcons?22:5),y,cw,bh),cheat,sLabel,kWarn);
                 }
                 string zone=EClass._zone.NameWithLevel;
@@ -194,16 +193,96 @@ namespace HamElinKit {
                 Text(new Rect(rx-zw,y,zw,bh),"타이틀 화면",sDim);
             }
         }
+        // What a command that changes the save does right now: the three states of the write gate, in
+        // the words, the icon and the colour that the toolbar badge and the Save lab page share.
+        void SaveState(out string label,out string detail,out string icon,out Color tint) {
+            bool clone=SandboxGuard.Active(EClass.game),open=SandboxOriginalAllowed;
+            label=clone?"실험 복제본":open?"원본 · 수정 허용":"원본 · 읽기 전용";
+            detail=clone?"명령이 복제 슬롯에만 기록됩니다.":open?"명령이 원본 세이브에 직접 적용됩니다.":"변경 명령을 실행하면 복제본을 만들지, 원본을 수정할지 묻습니다.";
+            icon=clone?IcFlask:open?IcUnlock:IcLock;
+            tint=clone?(Color)kGood:open?(Color)kWarn:(Color)kDim;
+        }
+        // The same state as a card at the top of the Save lab page.
+        void SaveStateCard() {
+            SaveState(out string label,out string detail,out string icon,out Color tint);
+            if(tint==(Color)kDim)tint=kPlainTint;
+            var content=new GUIContent(KitText.Display(detail));
+            var r=GUILayoutUtility.GetRect(content,sStateCard,GUILayout.ExpandWidth(true));
+            var card=new Rect(r.x+S(4),r.y+S(3),r.width-S(8),r.height-S(5));
+            Plate(card,new Color(tint.r,tint.g,tint.b,0.12f));
+            IconTile(new Rect(card.x+S(6),card.y+S(6),S(30),S(30)),icon,tint,20f);
+            Text(new Rect(r.x+S(46),card.y+S(3),r.width-S(54),S(20)),Fit(label,sBold,r.width-S(54)),sBold,tint);
+            if(Painting)UnityEngine.GUI.Label(r,content,sStateCard);
+        }
+        // ── map tools ──
+        struct PaletteTool { public Tool Tool; public string Icon,Label,Tip; }
+        // The second line of a tip says what a click on the map does; DrawToolHint shows it.
+        static readonly PaletteTool[] paletteTools={
+            new PaletteTool{Tool=Tool.Play,Icon=IcGamepad,Label="조작",Tip="게임 조작 통과\n지도 클릭이 게임에 그대로 전달됩니다."},
+            new PaletteTool{Tool=Tool.Select,Icon=IcCursor,Label="선택",Tip="선택 도구\n좌클릭: 인물·물건·칸 선택 (같은 칸을 다시 누르면 다음 대상)\n우클릭: 빠른 메뉴"},
+            new PaletteTool{Tool=Tool.Place,Icon=IcAdd,Label="배치",Tip="배치 도구\n에셋 브라우저에서 고른 아이템·인물을 클릭한 칸에 만듭니다."},
+            new PaletteTool{Tool=Tool.Paint,Icon=IcBrush,Label="칠하기",Tip="칠하기 도구\n고른 바닥·벽·오브젝트를 끌어서 칠합니다."},
+            new PaletteTool{Tool=Tool.Erase,Icon=IcErase,Label="지우기",Tip="지우기 도구\n클릭한 칸의 오브젝트, 없으면 벽을 지웁니다."},
+            new PaletteTool{Tool=Tool.Terrain,Icon=IcTerrain,Label="높이",Tip="지형 높이 도구\n누르고 있으면 브러시 범위의 땅을 평탄화하거나 올리고 내립니다.\n끌기: 브러시 이동 · Shift: 한 단계씩"}};
+        // The tools carry their names while the view has room for them (ComputeLayout); a narrow view
+        // keeps the icons alone. BuildSkin forgets the widths, which follow the language and the scale.
+        bool paletteLabels;
+        float[] paletteLabelWidths;
+        float PaletteToolWidth(int i) {
+            if(!hasIcons)return S(42);
+            if(!paletteLabels)return S(28);
+            if(paletteLabelWidths==null)paletteLabelWidths=paletteTools.Select(t=>Mathf.Ceil(TextWidth(t.Label,sLabel))).ToArray();
+            return S(26)+paletteLabelWidths[i]+S(4);
+        }
+        float PaletteToolsWidth() {
+            float w=0;
+            for(int i=0;i<paletteTools.Length;i++)w+=PaletteToolWidth(i)+S(2);
+            return w;
+        }
+        // The middle of the n-th button of the palette, for the test steps: the tools, then the two
+        // buttons behind the brush chip.
+        Vector2 PaletteToolCenter(int n) {
+            float x=paletteRect.x+S(4);
+            for(int i=0;i<n&&i<paletteTools.Length;i++)x+=PaletteToolWidth(i)+S(2);
+            if(n<paletteTools.Length)return new Vector2(x+PaletteToolWidth(n)/2,paletteRect.center.y);
+            float chip=PaletteChipWidth();
+            x+=(chip>0?chip+S(5):0)+S(5)+(n-paletteTools.Length)*S(28);
+            return new Vector2(x+S(13),paletteRect.center.y);
+        }
+        // What a click on the map does with the current tool, above the palette for a few seconds
+        // after the kit opens or the tool changes. It is painted only and takes no pointer.
+        Tool hintTool;
+        float hintUntil;
+        bool hintArmed;
+        void DrawToolHint() {
+            if(!Painting)return;
+            float now=Time.realtimeSinceStartup;
+            if(!hintArmed||hintTool!=tool){hintArmed=true;hintTool=tool;hintUntil=now+6f;}
+            float left=hintUntil-now;
+            if(left<=0)return;
+            int k=Array.FindIndex(paletteTools,p=>p.Tool==tool);
+            if(k<0)return;
+            string tip=KitText.Display(paletteTools[k].Tip);
+            int a=tip.IndexOf('\n');
+            if(a<0)return;
+            int b=tip.IndexOf('\n',a+1);
+            string line=(b<0?tip.Substring(a+1):tip.Substring(a+1,b-a-1)).Trim();
+            float room=viewRect.width-S(16);
+            float w=Mathf.Min(Mathf.Ceil(sLabel.CalcSize(new GUIContent(line)).x)+S(34),room);
+            if(line.Length==0||w<S(90))return;
+            float alpha=Mathf.Clamp01(left/0.6f);
+            var r=new Rect(Mathf.Clamp(Mathf.Round(paletteRect.center.x-w/2),viewRect.x+S(8),viewRect.xMax-S(8)-w),paletteRect.y-S(27),w,S(22));
+            Plate(r,new Color(0.09f,0.09f,0.09f,0.88f*alpha));
+            Color accent=kAccent;accent.a=alpha;
+            Glyph(new Rect(r.x+S(5),r.y,S(20),r.height),paletteTools[k].Icon,accent);
+            DrawLiteral(new Rect(r.x+S(27),r.y,r.width-S(31),r.height),FitLiteral(line,sLabel,r.width-S(31)),sLabel,new Color(0.88f,0.88f,0.88f,alpha));
+        }
         void DrawPalette() {
             var bar=paletteRect;
+            DrawToolHint();
             Fill(bar,kBar);Outline(bar,kLine);
             float x=bar.x+S(4),y=bar.y+S(3),bh=bar.height-S(6);
-            ToolButton(ref x,Tool.Play,IcGamepad,"조작","게임 조작 통과\n지도 클릭이 게임에 그대로 전달됩니다.");
-            ToolButton(ref x,Tool.Select,IcCursor,"선택","선택 도구\n좌클릭: 인물·물건·칸 선택 (같은 칸을 다시 누르면 다음 대상)\n우클릭: 빠른 메뉴");
-            ToolButton(ref x,Tool.Place,IcAdd,"배치","배치 도구\n에셋 브라우저에서 고른 아이템·인물을 클릭한 칸에 만듭니다.");
-            ToolButton(ref x,Tool.Paint,IcBrush,"칠하기","칠하기 도구\n고른 바닥·벽·오브젝트를 끌어서 칠합니다.");
-            ToolButton(ref x,Tool.Erase,IcErase,"지우기","지우기 도구\n클릭한 칸의 오브젝트, 없으면 벽을 지웁니다.");
-            ToolButton(ref x,Tool.Terrain,IcTerrain,"높이","지형 높이 도구\n누르고 있으면 브러시 범위의 땅을 평탄화하거나 올리고 내립니다.\n끌기: 브러시 이동 · Shift: 한 단계씩");
+            for(int i=0;i<paletteTools.Length;i++)ToolButton(ref x,i);
             if(PaletteChipWidth()>0) {
                 if(tool==Tool.Terrain) {
                     int hit=PaletteChip(ref x,y,bh,r=>Glyph(r,IcTerrain,kAccent),HeightSummary(),"지형 높이 도구\n클릭하면 아래 지형 높이 탭에서 모드와 브러시 반경을 바꿉니다.");
@@ -238,10 +317,21 @@ namespace HamElinKit {
             x=chip.xMax;
             return Pressed(close)?2:Pressed(chip)?1:0;
         }
-        void ToolButton(ref float x,Tool t,string glyph,string fallback,string tip) {
-            var r=new Rect(x,paletteRect.y+S(3),S(hasIcons?28:42),paletteRect.height-S(6));
+        void ToolButton(ref float x,int index) {
+            var def=paletteTools[index];var t=def.Tool;
+            var r=new Rect(x,paletteRect.y+S(3),PaletteToolWidth(index),paletteRect.height-S(6));
             bool usable=t==Tool.Play||t==Tool.Select||t==Tool.Erase||t==Tool.Terrain||(brush!=null&&(t==Tool.Place)==(brush.Kind=="thing"||brush.Kind=="chara")&&(brush.Kind=="thing"||brush.Kind=="chara"||brush.Kind=="floor"||brush.Kind=="block"||brush.Kind=="obj"));
-            if(IconButton(r,glyph,fallback,tip+(usable?"":"\n\n먼저 에셋 브라우저에서 "+(t==Tool.Place?"아이템이나 인물":"바닥·벽·오브젝트")+"을 고르세요."),tool==t,usable?(Color?)null:new Color32(110,110,110,255))) {
+            string tip=def.Tip+(usable?"":"\n\n먼저 에셋 브라우저에서 "+(t==Tool.Place?"아이템이나 인물":"바닥·벽·오브젝트")+"을 고르세요.");
+            bool on=tool==t,hit;
+            Color ink=!usable?(Color)new Color32(110,110,110,255):on?Color.white:(Color)kText;
+            if(!hasIcons||!paletteLabels)hit=IconButton(r,def.Icon,def.Label,tip,on,usable?(Color?)null:ink);
+            else {
+                Tip(r,tip);
+                hit=UnityEngine.GUI.Button(r,"",on?sMiniOn:sMini);
+                Glyph(new Rect(r.x+S(3),r.y,S(20),r.height),def.Icon,ink);
+                Text(new Rect(r.x+S(24),r.y,r.width-S(24),r.height),def.Label,sLabel,ink);
+            }
+            if(hit) {
                 if(usable){tool=t;if(t==Tool.Terrain)Go(HeightPage);}
                 else{ShowPanel("assets");SetBrowserKind(t==Tool.Place?"thing":"floor");}
             }
@@ -335,8 +425,24 @@ namespace HamElinKit {
             float fw=Mathf.Min(TextWidth("명령 양식",sLabel)+S(hasIcons?28:12),Mathf.Max(0,pop.x-bar.x-S(8)));
             var forms=new Rect(pop.x-S(3)-fw,bar.y+S(2),fw,S(20));
             if(fw>S(30)&&IconTextButton(forms,IcList,"명령 양식","버튼에 없는 값으로 실행하거나 시나리오 단계에 넣을 때 씁니다.")){pageForms.Add(page.Id);inspectorScroll=Vector2.zero;}
-            float dw=forms.x-bar.x-S(10);
-            if(dw>S(40)){Text(new Rect(bar.x+S(6),bar.y,dw,bar.height),Fit(page.Description,sSmall,dw),sSmall);Tip(new Rect(bar.x,bar.y,dw,bar.height),page.Description);}
+            // Where the page is found: its category, which a click shows in the tools panel.
+            float left=bar.x+S(4);
+            var cat=CatFor(page);
+            if(cat!=null) {
+                float cw=Mathf.Ceil(TextWidth(cat.Label,sSmall))+S(hasIcons?24:8);
+                var crumb=new Rect(left,bar.y+S(2),cw,S(20));
+                if(crumb.xMax+S(50)<forms.x) {
+                    Color tint=cat.Tint;
+                    Plate(crumb,new Color(tint.r,tint.g,tint.b,Over(crumb)?0.36f:0.18f));
+                    Glyph(new Rect(crumb.x+S(2),crumb.y,S(18),crumb.height),cat.Icon,tint);
+                    Text(new Rect(crumb.x+S(hasIcons?20:4),crumb.y,cw,crumb.height),cat.Label,sSmall,tint);
+                    Tip(crumb,cat.Label+"\n"+cat.Summary);
+                    if(Pressed(crumb))RevealCategory(cat);
+                    left=crumb.xMax+S(2);
+                }
+            }
+            float dw=forms.x-left-S(8);
+            if(dw>S(40)){Text(new Rect(left+S(2),bar.y,dw,bar.height),Fit(page.Description,sSmall,dw),sSmall);Tip(new Rect(left,bar.y,dw,bar.height),page.Description);}
             DrawWindowBody(page,new Rect(body.x,bar.yMax,body.width,body.yMax-bar.yMax));
         }
         void DrawWidePanel(Section page,Rect body) {
@@ -364,19 +470,23 @@ namespace HamElinKit {
         // ── tool tree ──
         // Kids: the page has child pages and draws an expand arrow in the gutter left of its icon.
         // Star: the row is drawn in the favorites list, where its menu can reorder it.
-        struct TreeRow { public int Depth; public string Group; public Section Page; public Command Cmd; public bool Star, Kids; }
+        // Cat: the row is the header of a category.
+        struct TreeRow { public int Depth; public ToolCat Cat; public Section Page; public Command Cmd; public bool Star, Kids; }
+        // A closed category in the list of every page; ClosedGroups also holds the closed pages (TreeNodeKey).
+        static string CatKey(ToolCat c)=>"cat:"+c.Id;
         readonly List<TreeRow> treeRows=new List<TreeRow>();
         // Pages with children are open by default; the closed ones share ClosedGroups with the groups.
         static string TreeNodeKey(string pageId)=>"page:"+pageId;
-        bool PageHit(Section p,string f)=>f.Length==0||Matches(p.Title,f)||Matches(p.Group,f)||p.Commands.Any(c=>Matches(c.Label,f)||Matches(c.Id,f));
+        bool PageHit(Section p,string f)=>f.Length==0||Matches(p.Title,f)||Matches(p.Group,f)||Matches(CatFor(p)?.Label,f)||p.Commands.Any(c=>Matches(c.Label,f)||Matches(c.Id,f));
         IEnumerable<Section> ChildPages(Section p)=>pages.Where(c=>c.Parent==p.Id);
         void AddTreePage(Section p,int depth,string f,bool kids) {
             treeRows.Add(new TreeRow{Depth=depth,Page=p,Kids=kids});
             if(f.Length!=0)foreach(var c in p.Commands.Where(c=>Matches(c.Label,f)||Matches(c.Id,f)))treeRows.Add(new TreeRow{Depth=depth+1,Page=p,Cmd=c});
         }
         // The single-line list of the tools panel (ToolNav.cs): the favorites in their saved order,
-        // or every page by group, narrowed by the search.
+        // or every page under its category, narrowed by the search.
         void DrawTreeList(Rect list,bool stars) {
+            BuildToolNav();
             if(Event.current.type==EventType.Layout||treeRows.Count==0) {
                 treeRows.Clear();
                 string f=stars?"":treeFilter.Trim();
@@ -385,17 +495,17 @@ namespace HamElinKit {
                     if(page!=null)treeRows.Add(new TreeRow{Page=page,Star=true});
                     else if(commands.TryGetValue(id,out var cmd))treeRows.Add(new TreeRow{Cmd=cmd,Page=pages.First(p=>p.Id==cmd.Page),Star=true});
                 }
-                else foreach(var group in pages.Where(p=>p.Parent==null).GroupBy(p=>p.Group)) {
-                    var hits=group.Where(p=>PageHit(p,f)||ChildPages(p).Any(c=>PageHit(c,f))).ToList();
+                else foreach(var cat in toolCats.Where(c=>c.Pages!=null)) {
+                    var hits=catPages[cat.Id].Where(p=>PageHit(p,f)||ChildPages(p).Any(c=>PageHit(c,f))).ToList();
                     if(hits.Count==0)continue;
-                    treeRows.Add(new TreeRow{Group=group.Key});
-                    if(f.Length==0&&prefs.ClosedGroups.Contains(group.Key))continue;
+                    treeRows.Add(new TreeRow{Cat=cat});
+                    if(f.Length==0&&prefs.ClosedGroups.Contains(CatKey(cat)))continue;
                     foreach(var p in hits) {
                         var kids=ChildPages(p).ToList();
                         AddTreePage(p,1,f,kids.Count>0);
                         if(kids.Count==0||(f.Length==0&&prefs.ClosedGroups.Contains(TreeNodeKey(p.Id))))continue;
                         // A search that names the parent itself lists all of its children.
-                        bool all=f.Length==0||Matches(p.Title,f)||Matches(p.Group,f);
+                        bool all=f.Length==0||Matches(p.Title,f)||Matches(p.Group,f)||Matches(cat.Label,f);
                         foreach(var c in kids)if(all||PageHit(c,f))AddTreePage(c,2,f,false);
                     }
                 }
@@ -405,13 +515,15 @@ namespace HamElinKit {
                 if(i>=treeRows.Count)return;
                 var row=treeRows[i];
                 float x=r.x+S(4)+row.Depth*S(14);
-                if(row.Group!=null) {
-                    bool open=treeFilter.Trim().Length>0||!prefs.ClosedGroups.Contains(row.Group);
+                if(row.Cat!=null) {
+                    string catKey=CatKey(row.Cat);
+                    bool open=treeFilter.Trim().Length>0||!prefs.ClosedGroups.Contains(catKey);
                     if(Over(r))Fill(r,kHover);
                     Tri(new Rect(x,r.y,S(12),r.height),open,kText);
-                    Glyph(new Rect(x+S(13),r.y,S(18),r.height),groupIcons.TryGetValue(row.Group,out var gi)?gi:IcFolder,new Color32(170,196,222,255));
-                    Text(new Rect(x+S(hasIcons?32:14),r.y,r.xMax-x-S(34),r.height),row.Group,sBold);
-                    if(Pressed(r)){if(!prefs.ClosedGroups.Remove(row.Group))prefs.ClosedGroups.Add(row.Group);MarkPrefs();treeRows.Clear();}
+                    Glyph(new Rect(x+S(13),r.y,S(18),r.height),row.Cat.Icon,row.Cat.Tint);
+                    Text(new Rect(x+S(hasIcons?32:14),r.y,r.xMax-x-S(34),r.height),row.Cat.Label,sBold);
+                    Tip(r,row.Cat.Summary);
+                    if(Pressed(r)){if(!prefs.ClosedGroups.Remove(catKey))prefs.ClosedGroups.Add(catKey);MarkPrefs();treeRows.Clear();}
                     return;
                 }
                 // Pages and commands show a star at the right edge: always when starred, otherwise on hover.
@@ -444,7 +556,7 @@ namespace HamElinKit {
                         MarkPrefs();treeRows.Clear();return;
                     }
                 }
-                Glyph(new Rect(x+S(2),r.y,S(16),r.height),row.Page.Icon,selected?Color.white:(Color)kText);
+                Glyph(new Rect(x+S(2),r.y,S(16),r.height),row.Page.Icon,selected?Color.white:Color.Lerp(PageTint(row.Page),kText,0.2f));
                 Text(new Rect(x+S(hasIcons?21:2),r.y,r.xMax-x-S(24)-tail,r.height),Fit(row.Page.Title,sLabel,r.xMax-x-S(24)-tail),sLabel,selected?Color.white:(Color)kText);
                 int count=row.Page.Commands.Count+(row.Kids?ChildPages(row.Page).Sum(c=>c.Commands.Count):0);
                 if(count>0&&!selected)Text(new Rect(r.x,r.y,r.width-S(6)-tail,r.height),count.ToString(),sRight,new Color32(110,110,110,255));
@@ -493,15 +605,17 @@ namespace HamElinKit {
         }
 
         // ── page inspector and command forms ──
-        void InspectorHeader(Thumb thumb,string title,string line1,string line2,Action<Rect> corner=null,bool gameName=false) {
+        void InspectorHeader(Thumb thumb,string title,string line1,string line2,Action<Rect> corner=null,bool gameName=false,Color? line1Tint=null) {
             var r=GUILayoutUtility.GetRect(10,S(58),GUILayout.ExpandWidth(true));
             Fill(r,new Color32(60,60,60,255));Fill(new Rect(r.x,r.yMax-1,r.width,1),kLine);
             var box=new Rect(r.x+S(6),r.y+S(5),S(48),S(48));
-            Fill(box,new Color32(38,38,38,255));Outline(box,new Color32(28,28,28,255));
+            // An icon stands on a plate of its own colour, a picture from the game in a dark frame.
+            if(thumb.Glyph!=null&&!thumb.Sprite&&!thumb.Swatch&&hasIcons)Plate(box,new Color(thumb.Tint.r,thumb.Tint.g,thumb.Tint.b,0.17f));
+            else{Fill(box,new Color32(38,38,38,255));Outline(box,new Color32(28,28,28,255));}
             DrawThumb(new Rect(box.x+S(3),box.y+S(3),box.width-S(6),box.height-S(6)),thumb);
             float x=box.xMax+S(8),w=r.xMax-x-S(6)-(corner==null?0:S(30));
             DrawName(new Rect(x,r.y+S(4),w,S(20)),gameName?title:KitText.Display(title),sTitle);
-            Text(new Rect(x,r.y+S(23),r.xMax-x-S(6),S(16)),Fit(line1??"",sSmall,r.xMax-x-S(6)),sSmall,kText);
+            Text(new Rect(x,r.y+S(23),r.xMax-x-S(6),S(16)),Fit(line1??"",sSmall,r.xMax-x-S(6)),sSmall,line1Tint??(Color)kText);
             Text(new Rect(x,r.y+S(38),r.xMax-x-S(6),S(16)),Fit(line2??"",sSmall,r.xMax-x-S(6)),sSmall);
             corner?.Invoke(new Rect(r.xMax-S(30),r.y+S(4),S(26),S(22)));
         }
@@ -511,7 +625,18 @@ namespace HamElinKit {
             return on;
         }
         void DrawPageInspector(Section p) {
-            InspectorHeader(Icon(p.Icon,new Color32(170,196,222,255)),p.Title,p.Group,p.Commands.Count>0?"작업 "+p.Commands.Count+"개":"",r=>StarButton(r,p.Id,"이 페이지"));
+            // The line under the title says where the page is found; a click shows that category in the tools panel.
+            var cat=CatFor(p);
+            Color tint=PageTint(p);
+            var parent=p.Parent==null?null:pages.FirstOrDefault(x=>x.Id==p.Parent);
+            string place=cat==null?p.Group:parent==null?cat.Label:cat.Label+"  /  "+parent.Title;
+            InspectorHeader(Icon(p.Icon,tint),p.Title,place,p.Commands.Count>0?"작업 "+p.Commands.Count+"개":"",r=>StarButton(r,p.Id,"이 페이지"),false,cat!=null?(Color?)tint:null);
+            if(cat!=null) {
+                var head=GUILayoutUtility.GetLastRect();
+                var crumb=new Rect(head.x+S(62),head.y+S(23),Mathf.Min(TextWidth(place,sSmall)+S(6),head.width-S(70)),S(16));
+                Tip(crumb,cat.Label+"\n"+cat.Summary);
+                if(Pressed(crumb))RevealCategory(cat);
+            }
             Hint(p.Description);
             if(p.Window!=null) {
                 // Back to the purpose-built view that this page normally shows.
@@ -584,48 +709,75 @@ namespace HamElinKit {
         }
 
         // ── start page ──
-        void BigButton(Rect r,string icon,string title,string sub,System.Action run,bool enabled=true) {
+        // A card of the start page: an icon on a plate of the colour of the category it leads to,
+        // a title and a line of what it does.
+        void StartCard(Rect r,string icon,Color tint,string title,string sub,System.Action run,bool enabled=true) {
             UnityEngine.GUI.enabled=enabled;
-            var st=new GUIStyle(sButton){fixedHeight=r.height};
-            bool hit=UnityEngine.GUI.Button(r,"",st);
+            bool hit=UnityEngine.GUI.Button(r,"",sCard);
             UnityEngine.GUI.enabled=true;
             Color c=enabled?(Color)kBright:(Color)new Color32(120,120,120,255);
-            Glyph(new Rect(r.x+S(4),r.y,S(30),r.height),icon,enabled?(Color)new Color32(170,200,232,255):c,true);
-            float x=r.x+S(hasIcons?36:8);
+            float side=Mathf.Min(S(32),r.height-S(8)),x=r.x+S(8);
+            if(hasIcons){IconTile(new Rect(r.x+S(5),Mathf.Round(r.center.y-side/2),side,side),icon,enabled?tint:c,20f);x=r.x+side+S(11);}
             Text(new Rect(x,r.y+S(4),r.xMax-x-S(4),S(18)),Fit(title,sBold,r.xMax-x-S(4)),sBold,c);
             Text(new Rect(x,r.y+S(21),r.xMax-x-S(4),S(16)),Fit(sub,sSmall,r.xMax-x-S(4)),sSmall);
             if(hit)run();
+        }
+        // One line of the controls: the text of a bullet of the old paragraph beside an icon.
+        // The bullets a help line can start with, in every shape KitText.Display draws the middle dot as.
+        static readonly char[] kBullets={'·','･','⋅','ㆍ','・','•','-','–',' ','　'};
+        void GuideRow(string icon,string line) {
+            string text=KitText.Display(line).Trim().TrimStart(kBullets).TrimStart(KitText.Dot,' ');
+            GUILayout.Label(text,sGuideRow);
+            var r=GUILayoutUtility.GetLastRect();
+            IconTile(new Rect(r.x+S(6),r.y+S(3),S(24),S(22)),icon,kPlainTint);
         }
         void DrawOverview() {
             InspectorHeader(Icon(IcWrench,kAccent),"Elin Kit","엘린 인게임 개발도구  ·  "+KeyLabel()+" 키로 열고 닫기",WorldReady?EClass._zone.NameWithLevel+"  ·  "+SlotLabel:"타이틀 화면  ·  세이브를 불러오면 모든 기능이 켜집니다.");
             if(buildWarning!=null)Help(buildWarning,IcWarn,kWarn);
             if(patchProblems.Count>0||SandboxGuard.InstallError!=null)Help("게임 연결 "+(patchProblems.Count+(SandboxGuard.InstallError!=null?1:0))+"곳이 실패했습니다. 설정·모드의 자가 진단에서 내용을 확인하세요.",IcError,kBad);
+            BuildToolNav();
             SectionLabel("빠른 시작");
-            var actions=new List<(string icon,string title,string sub,System.Action run,bool on)>{
-                (IcBox,"아이템 만들기","그림에서 골라 더블클릭",()=>{ShowPanel("assets");SetBrowserKind("thing");},true),
-                (IcPerson,"인물 소환","골라서 지도에 클릭",()=>{ShowPanel("assets");SetBrowserKind("chara");},true),
-                (IcCursor,"플레이어 편집","능력치·상태·소지품",()=>SelectCard(EClass.pc),WorldReady),
-                (IcTiles,"지형 칠하기","바닥·벽을 끌어서 칠하기",()=>{ShowPanel("assets");SetBrowserKind("floor");},true),
-                (IcCloud,"날씨·시간","날씨 변경, 시간 진행",()=>Go("world.weather"),true),
-                (IcEye,"화면 미리보기","조명·안개·색감 슬라이더",()=>Go("render.scene"),true),
-                (IcSave,"세이브 실험실","복제본·체크포인트",()=>Go("sandbox"),true),
-                (IcBolt,"빠른 조작","회복·순간이동·재화",()=>Go("editor.quick"),true)};
+            var actions=new List<(string icon,string cat,string title,string sub,System.Action run,bool on)>{
+                (IcBox,"items","아이템 만들기","그림에서 골라 더블클릭",()=>{ShowPanel("assets");SetBrowserKind("thing");},true),
+                (IcAddUser,"people","인물 소환","골라서 지도에 클릭",()=>{ShowPanel("assets");SetBrowserKind("chara");},true),
+                (IcUserEdit,"people","플레이어 편집","능력치·상태·소지품",()=>SelectCard(EClass.pc),WorldReady),
+                (IcBrush,"map","지형 칠하기","바닥·벽을 끌어서 칠하기",()=>{ShowPanel("assets");SetBrowserKind("floor");},true),
+                (IcCloud,"world","날씨·시간","날씨 변경, 시간 진행",()=>Go("world.weather"),true),
+                (IcCamera,"view","화면 미리보기","조명·안개·색감 슬라이더",()=>Go("render.scene"),true),
+                (IcFlask,CatFirst,"세이브 실험실","복제본·체크포인트",()=>Go("sandbox"),true),
+                (IcBolt,CatFirst,"빠른 조작","회복·순간이동·재화",()=>Go("editor.quick"),true)};
             for(int i=0;i<actions.Count;i+=2) {
                 var row=GUILayoutUtility.GetRect(10,S(46),GUILayout.ExpandWidth(true));
                 float half=(row.width-S(12))*0.5f;
                 for(int k=0;k<2&&i+k<actions.Count;k++) {
                     var a=actions[i+k];
-                    BigButton(new Rect(row.x+S(4)+k*(half+S(4)),row.y+S(2),half,S(42)),a.icon,a.title,a.sub,a.run,a.on);
+                    StartCard(new Rect(row.x+S(4)+k*(half+S(4)),row.y+S(2),half,S(42)),a.icon,toolCats.First(c=>c.Id==a.cat).Tint,a.title,a.sub,a.run,a.on);
+                }
+            }
+            Gap(4);
+            // Every category of the tools panel with what it holds; a card shows the category there.
+            SectionLabel("분류별 기능");
+            var cats=toolCats.Where(c=>c.Pages!=null&&c.Id!=CatFirst).Concat(toolCats.Where(c=>c.Id==CatAll)).ToList();
+            for(int i=0;i<cats.Count;i+=2) {
+                var row=GUILayoutUtility.GetRect(10,S(46),GUILayout.ExpandWidth(true));
+                float half=(row.width-S(12))*0.5f;
+                for(int k=0;k<2&&i+k<cats.Count;k++) {
+                    var c=cats[i+k];
+                    var r=new Rect(row.x+S(4)+k*(half+S(4)),row.y+S(2),half,S(42));
+                    Tip(r,c.Label+"\n"+c.Summary);
+                    StartCard(r,c.Icon,c.Tint,c.Label,c.Summary,()=>RevealCategory(c));
                 }
             }
             Gap(4);
             if(Fold("ov.keys","조작법",IcHelp)) {
-                Hint("· 툴바의 선택 도구로 지도에서 인물·물건·칸을 클릭하면 여기 인스펙터에 표시됩니다. 같은 칸을 다시 누르면 겹친 대상이 차례로 선택됩니다.\n"+
-                     "· 지도 우클릭: 순간이동, 아이템 놓기, 처치 같은 빠른 메뉴.\n"+
-                     "· 에셋 브라우저: 더블클릭은 즉시 생성, 한 번 클릭 후 지도 클릭은 그 칸에 배치, 지도로 끌어다 놓기도 됩니다.\n"+
-                     "· 숫자 칸: 라벨을 좌우로 끌면 값이 바뀝니다(Shift ×10). −/+ 버튼, 직접 입력도 가능합니다.\n"+
-                     "· ‘조작’ 도구를 켜면 도구 창을 연 채로 평소처럼 플레이할 수 있습니다. 키보드 이동은 어느 도구에서나 됩니다.\n"+
-                     "· Esc: 팝업 닫기 → 도구를 선택으로 되돌리기.");
+                Gap(2);
+                GuideRow(IcCursor,"· 툴바의 선택 도구로 지도에서 인물·물건·칸을 클릭하면 여기 인스펙터에 표시됩니다. 같은 칸을 다시 누르면 겹친 대상이 차례로 선택됩니다.\n");
+                GuideRow(IcMouse,"· 지도 우클릭: 순간이동, 아이템 놓기, 처치 같은 빠른 메뉴.\n");
+                GuideRow(IcCategory,"· 에셋 브라우저: 더블클릭은 즉시 생성, 한 번 클릭 후 지도 클릭은 그 칸에 배치, 지도로 끌어다 놓기도 됩니다.\n");
+                GuideRow(IcSliders,"· 숫자 칸: 라벨을 좌우로 끌면 값이 바뀝니다(Shift ×10). −/+ 버튼, 직접 입력도 가능합니다.\n");
+                GuideRow(IcGamepad,"· ‘조작’ 도구를 켜면 도구 창을 연 채로 평소처럼 플레이할 수 있습니다. 키보드 이동은 어느 도구에서나 됩니다.\n");
+                GuideRow(IcKeyboard,"· Esc: 팝업 닫기 → 도구를 선택으로 되돌리기.");
+                Gap(2);
             }
             if(prefs.Recent.Count>0&&Fold("ov.recent","최근 실행",IcHistory)) {
                 foreach(string id in prefs.Recent.ToArray()) {

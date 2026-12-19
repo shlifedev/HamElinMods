@@ -26,6 +26,7 @@ The user asked for a short guide of the essentials only, as the kit's screens ex
 - Choose IDs and values with image grids, illustrated dropdowns, sliders, draggable labels, segmented buttons or map clicks. Reserve text entry for searches and names. The user explicitly rejected the form-based input of version 1.0.
 - Keep the compact Unity dark theme, with a base row height of 20 and font size of 12. Scale dimensions through `S()`.
 - Build new screens with the widgets documented in `scripts/docs/ui-guidelines.md`. Avoid numeric `GUILayout.TextField` forms.
+- The icons are Tabler Icons that the kit carries itself; the user allowed open-source icons. `src/assets/icons/icons.json` lists them and `pwsh scripts/KitIcons.ps1` writes `src/UiIconSet.cs`, which is generated: never edit it by hand. Give one meaning one icon, and show where a page belongs with the colour of its Tools category (`scripts/docs/ui-guidelines.md`, Icons and thumbnails).
 
 ## Commands and compatibility
 

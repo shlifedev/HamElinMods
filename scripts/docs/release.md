@@ -10,7 +10,7 @@ Every mod in `mods/<Mod>/` is built, packaged and published on its own. The scri
 | `namespace` | C# namespace of the mod's sources and of the generated `BuildInfo` class. Always the folder name | `HamElinKit` |
 | `resourcePrefix` | Prefix of embedded translation and flag resources, which `HamText` reads the catalogs by. Always the folder name | `HamElinKit` |
 | `packageFolder` | Folder name under the game's `Package/` and in `dist/` | `ElinDevTools` |
-| `packageFiles` | Files from `mods/<Mod>/package/` shipped to the Workshop | `package.xml`, `preview.jpg`, `USAGE.md`, `flag-icons-LICENSE.txt` |
+| `packageFiles` | Files from `mods/<Mod>/package/` shipped to the Workshop | `package.xml`, `preview.jpg`, `USAGE.md`, `flag-icons-LICENSE.txt`, `tabler-icons-LICENSE.txt` |
 | `packageFolders` | Optional. Folders of `mods/<Mod>/package/` shipped whole, with everything under them | `Guide` |
 | `workshopItemId` | Numeric Steam Workshop item ID; public, not a secret | `3850632655` |
 | `shared` | Folders under `shared/` compiled into this mod; see "Shared code" in the root `AGENTS.md` | `HamMenu`, `HamCore` |

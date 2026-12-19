@@ -5,7 +5,8 @@
 # second of the clip. Each record step takes the same 1728x972 part of the screen at 10 frames a second,
 # the Inspector and the map with the question of the save clip, which comes to 960x540 like the clips of
 # the other guides. The quest tracker is switched off before each clip, also after the copy loads: its
-# text stands over the map.
+# text stands over the map. The hour is set to noon the same way: a save written at night gives a clip
+# too dark to see what is spawned and painted.
 # The save clip is two recordings around the load of the copy, joined before encoding: put the frames of
 # save2.rgb after those of save1.rgb in save.rgb, write "1728 972 10 <frames of both>" in save.txt, then
 #   pwsh scripts/qa/Clip.ps1 -Run <QA directory> -Name save -Out mods/HamElinKit/package/Guide/clips/save.webm -Width 960
@@ -18,6 +19,7 @@ wait|60
 zone|
 wait|400
 widget-off|QuestTracker
+hour|12
 open
 wait|60
 kind|thing
@@ -38,6 +40,8 @@ open
 wait|60
 assert-state|popup=-
 widget-off|QuestTracker
+hour|12
+wait|10
 shot|c02-copy
 record|save2|10|328|0|1728|972
 wait|70

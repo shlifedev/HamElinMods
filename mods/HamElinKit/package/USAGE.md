@@ -17,10 +17,12 @@ Press **Esc**, open **Ham** and choose **Ham Guide**. Two short pages, each with
 | Location | Controls |
 |---|---|
 | Top bar | Save protection status, dock visibility, UI scale and language |
-| Bottom edge of the map | Play, select, place, paint, erase and terrain height tools, current brush, select player and focus camera |
+| Bottom edge of the map | Play, select, place, paint, erase and terrain height tools with their names, current brush, select player and focus camera. A line above the tools says for a few seconds what a click on the map does with the tool you picked. A narrow map view shows the tools as icons only. |
 | First left column | **Tools** with its categories and search, **Hierarchy** for characters, objects and inventory, **Cheats** for rule switches, player and party actions, combat, damage measurement, map and time tools, the test map, hidden medals and debug logs |
 | Second left column | **Inspector** for the selected asset, character, item or tile. You can use the map with both columns open. |
 | Bottom dock | **Assets**, **Terrain height**, **Console**, scenarios, game data, image comparison and frame times |
+
+Every category of the Tools panel has a colour of its own, and the pages of a category carry it wherever they are listed. The start page, which the **Elin Kit** name in the top bar opens, has a card for each category under **Tools by category**; a card shows that category in the Tools panel. Under the title of a page, the Inspector names its category: click the name to see the other pages of that category. **All** and the search list every page under the same categories.
 
 In the Tools panel, **Home → Cheats** holds one entry per cheat category. Click **Cheats** to see every category in the Inspector, or a category to see only that one. The arrow left of Cheats folds the categories away. The command forms of a category stay folded under **Command forms** at the bottom of its page; use them for values the buttons do not offer or to add scenario steps.
 
@@ -127,5 +129,5 @@ Select a row to expand the full message and stack trace.
 - Shortcut preferences are in `BepInEx/config/local.elin.devtools.cfg`. If a chosen key later conflicts with another binding, open the editor from Esc and assign a new one.
 - After a game update, check the startup build warning. Use **Data & diagnostics → Settings & mods → Run diagnostics** to identify mismatches. The developer procedure is in `scripts/docs/game-update.md`.
 - With PowerShell 7 and the .NET SDK, run `pwsh scripts/Build.ps1 -Install` from the repository root to build and install. Restart a running game to load the replacement DLL. [Source and developer documentation](https://github.com/shlifedev/Ham-Elin-Mods)
-- Icons use the Windows Segoe MDL2 Assets font. Buttons fall back to text when the font is unavailable.
+- The interface icons are [Tabler Icons](https://tabler.io/icons) (MIT, `tabler-icons-LICENSE.txt`). They are part of the mod and look the same on every system.
 - The development installation kept the previous 1.0.0 DLL in `%LOCALAPPDATA%\ElinDevTools\backup`.

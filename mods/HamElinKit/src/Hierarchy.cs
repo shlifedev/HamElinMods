@@ -60,7 +60,11 @@ namespace HamElinKit {
                     bool open=hierarchyFilter.Trim().Length>0||!closedHGroups.Contains(row.Group);
                     if(Over(r))Fill(r,kHover);
                     Tri(new Rect(x,r.y,S(12),r.height),open,kText);
-                    Text(new Rect(x+S(14),r.y,r.width-S(60),r.height),row.Group,sBold);
+                    // Characters carry the colour of the Characters category, things that of Items.
+                    bool thing=row.Group=="설치물"||row.Group=="바닥의 물건";
+                    Glyph(new Rect(x+S(13),r.y,S(18),r.height),row.Group=="플레이어"?IcPerson:row.Group=="동료"?IcHandshake:row.Group=="인물"?IcPeople:row.Group=="설치물"?IcDoor:IcBox,
+                        toolCats.First(c=>c.Id==(thing?"items":"people")).Tint);
+                    Text(new Rect(x+S(hasIcons?33:14),r.y,r.width-S(hasIcons?79:60),r.height),row.Group,sBold);
                     Text(new Rect(r.x,r.y,r.width-S(6),r.height),row.Count.ToString(),sRight,new Color32(120,120,120,255));
                     if(Pressed(r)){if(!closedHGroups.Remove(row.Group))closedHGroups.Add(row.Group);hierarchyAt=0;}
                     return;
