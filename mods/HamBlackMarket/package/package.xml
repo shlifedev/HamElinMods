@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Meta>
+  <title>Ham Black Market</title>
+  <id>HamBlackMarket</id>
+  <author>HolyHamster</author>
+  <version>0.23.362</version>
+  <loadPriority>100</loadPriority>
+  <tags>Utility</tags>
+  <description>Choose one of two daily offers to trade coins for a rotating selection of currency bundles.</description>
+</Meta>

@@ -1,0 +1,10 @@
+{
+  "name": "Ham Black Market",
+  "version": "0.1",
+  "assembly": "HamBlackMarket",
+  "namespace": "HamBlackMarket",
+  "resourcePrefix": "HamBlackMarket",
+  "packageFolder": "HamBlackMarket",
+  "packageFiles": ["package.xml", "USAGE.md"],
+  "shared": ["HamCore", "HamMenu"]
+}
